@@ -1,0 +1,99 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  compatibilityDate: '2024-11-01',
+  future: {
+    compatibilityVersion: 4
+  },
+  devtools: { enabled: false },
+  modules: [
+    '@nuxt/ui',
+    '@nuxtjs/i18n',
+    '@nuxt/test-utils/module'
+  ],
+  css: ['~/assets/css/main.css'],
+  icon: {
+    clientBundle: {
+      scan: true,
+      sizeLimitKb: 512,
+      icons: [
+        'lucide:sun',
+        'lucide:moon',
+        'lucide:monitor',
+        'lucide:check',
+        'lucide:palette',
+        'lucide:languages',
+        'lucide:menu',
+        'lucide:mail',
+        'lucide:arrow-right',
+        'lucide:arrow-left',
+        'lucide:arrow-up',
+        'lucide:external-link',
+        'lucide:check-circle-2',
+        'lucide:map-pin',
+        'lucide:calendar',
+        'lucide:quote',
+        'lucide:graduation-cap',
+        'lucide:shield-check',
+        'lucide:layers',
+        'lucide:server',
+        'lucide:cloud',
+        'lucide:database',
+        'lucide:cpu',
+        'lucide:code-2',
+        'lucide:binary',
+        'lucide:copy',
+        'lucide:send',
+        'lucide:info',
+        'simple-icons:github',
+        'simple-icons:linkedin',
+        'simple-icons:medium'
+      ]
+    }
+  },
+  app: {
+    head: {
+      titleTemplate: '%s · Jugurtha AIT OUFELLA',
+      title: 'Jugurtha AIT OUFELLA · Senior Software Engineer & Lead Developer',
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'description', content: 'Personal developer portfolio of Jugurtha AIT OUFELLA, Senior Backend & Lead Software Engineer specializing in Java, Spring Boot , Reactive Systems, and Cloud Architecture.' },
+        { property: 'og:site_name', content: 'Jugurtha AIT OUFELLA' },
+        { property: 'og:type', content: 'website' }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/favicon.png' }
+      ]
+    }
+  },
+  i18n: {
+    strategy: 'prefix',
+    defaultLocale: 'en',
+    lazy: true,
+    langDir: 'locales',
+    locales: [
+      {
+        code: 'en',
+        name: 'English',
+        language: 'en-US',
+        file: 'en.json'
+      },
+      {
+        code: 'fr',
+        name: 'Français',
+        language: 'fr-FR',
+        file: 'fr.json'
+      }
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'all'
+    }
+  },
+  nitro: {
+    prerender: {
+      routes: ['/', '/en', '/fr', '/en/projects', '/fr/projects']
+    }
+  }
+})

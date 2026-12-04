@@ -1,0 +1,213 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "experience": "Expérience",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "certifications": "Certifications",
+    "articles": "Articles",
+    "contact": "Contact",
+    "switch_lang": "Langue",
+    "theme": "Thème",
+    "accent_color": "Couleur d'accent",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "hero": {
+    "greeting": "Bonjour ! 👋",
+    "im": "Je suis",
+    "name": "Jugurtha AIT OUFELLA",
+    "title": "Ingénieur Logiciel Senior & Lead Développeur",
+    "role_badge": "Lead Backend & Software Craftsman",
+    "subtitle": "Software Craftsman spécialisé en Java, Spring Boot 3, Architectures Réactives (WebFlux), Clean/Hexagonal Architecture et Cloud (GCP & Terraform). Consultant indépendant chez MYSTIOS.",
+    "cta_contact": "Me contacter",
+    "cta_projects": "Découvrir mes projets",
+    "status": "Disponible pour missions freelance",
+    "location": "Lille, France",
+    "experience_stat": "Années d'expérience",
+    "projects_stat": "Systèmes en production",
+    "certifications_stat": "Certifications Cloud & Dev"
+  },
+  "about": {
+    "badge": "À Propos",
+    "title": "Passionné par l'architecture logicielle élégante et la satisfaction utilisateur",
+    "lead": "Je suis un ingénieur logiciel basé à Lille, intervenant en tant que consultant indépendant via mon entité MYSTIOS. J'interviens actuellement en tant que Développeur Web Fullstack freelance pour KIABI.",
+    "p1": "Passionné d'informatique depuis mon plus jeune âge, j'ai développé au cours des 10 dernières années une solide expertise en ingénierie logicielle et backend, plus particulièrement dans l'écosystème Java, Spring et le web moderne. Je suis spécialisé dans la conception de microservices résilients, performants et réactifs.",
+    "p2": "Ma démarche architecturale est guidée par les principes du Software Craftsmanship : le Test-Driven Development (TDD), la Clean Architecture, l'Architecture Hexagonale et la conception API-First. Mon objectif est de concevoir des systèmes découplés, durables et faciles à maintenir.",
+    "fun_fact_title": "Énergie & Équilibre",
+    "fun_fact_desc": "En dehors du code, je pratique la boxe thaïlandaise (Muay Thai). Rien de tel qu'une séance sur le ring pour libérer l'esprit : c'est avec discipline et clarté que j'écris mes meilleures lignes de code !",
+    "quote": "S'efforcer de concevoir des solutions qui apportent une réelle satisfaction aux utilisateurs !",
+    "education_title": "Parcours Académique",
+    "education_degree": "Master en Informatique",
+    "education_school": "Université de Bretagne Occidentale · 2016 - 2018",
+    "education_thesis": "Ingénierie logicielle et conception de systèmes embarqués"
+  },
+  "exp": {
+    "badge": "Parcours",
+    "title": "Expérience Professionnelle",
+    "subtitle": "Une solide expérience dans la conception d'architectures stratégiques et la livraison de plateformes critiques à fort trafic.",
+    "kiabi": {
+      "role": "Développeur Web Fullstack",
+      "desc": "Développement et évolution des fonctionnalités liées au panier et au tunnel de commande au sein de l'écosystème e-commerce de KIABI, avec une intervention sur les couches Frontend et Backend.",
+      "ach1": "Développement et maintenance de fonctionnalités Frontend réactives avec React.",
+      "ach2": "Conception, développement et évolution d'APIs et de services Backend avec Java et Spring Boot 3 / 4.",
+      "ach3": "Participation à l'amélioration et à la fiabilisation du parcours d'achat, du panier jusqu'à la validation de commande.",
+      "ach4": "Conception et optimisation des interactions avec les bases de données PostgreSQL.",
+      "ach5": "Mise en place et amélioration des pipelines CI/CD avec GitLab CI et suivi de la qualité du code via SonarQube."
+    },
+    "decathlon": {
+      "role": "Développeur Backend",
+      "desc": "Client Decathlon (Domaine Logistic Transport & Custom) : Conception et développement du moteur « Dynamic Dates » pour le calcul en temps réel des dates contractuelles et estimées de la supply chain.",
+      "ach1": "Implémentation de modules de calcul des dates multi-sources à travers diverses APIs et flux d'événements Kafka.",
+      "ach2": "Développement d'endpoints API réactifs et de consumers Kafka haute cadence pour orchestrer le calcul des dates.",
+      "ach3": "Mise en place de Kafka Connect afin de streamer en temps réel les mises à jour des dates.",
+      "ach4": "Conception de tests de performance et automatisation de suites de TNR (tests de non-régression) End-to-End.",
+      "ach5": "Industrialisation d'une pipeline de continuous delivery et développement rigoureux des fonctionnalités en BDD et TDD."
+    },
+    "leroymerlin": {
+      "role": "Tech Lead Java",
+      "desc": "Client Leroy Merlin France (Domaine Rénovation Énergétique) : Cadrage technique et pilotage du développement de l'outil de diagnostic énergétique.",
+      "ach1": "Participation au choix de la stack technique cible et mise en place des socles techniques applicatifs.",
+      "ach2": "Implémentation des principes de Clean Architecture et d'Architecture Hexagonale au sein des solutions développées.",
+      "ach3": "Établissement et diffusion des bonnes pratiques de développement, de documentation et de revues de code.",
+      "ach4": "Mise en place de git hooks, tests d'architecture automatisés (ArchUnit), monitoring Datadog et intégration Kobi & DevPortal."
+    },
+    "adeo": {
+      "role": "Développeur Backend & Lead Technique",
+      "desc": "Missions Adeo Productions & Adeo Services (via Unis & SII) : Conception d'APIs API First, transformation du transactionnel commande (Perseus / POPI) et plateforme de référencement produits (Sequoya).",
+      "ach1": "Développement d'APIs en mode API First, maintenance évolutive Front, documentation OpenAPI, AsyncAPI et ADR (Projet Perseus / POPI).",
+      "ach2": "Conception et exposition de données du catalogue produits Leroy Merlin et interface avec la solution PIM Step (Projet Sequoya).",
+      "ach3": "Diffusion des standards de Clean et Hexagonal Architecture auprès des équipes, avec découplage strict du domaine et contrats OpenAPI.",
+      "ach4": "Mise en place d'endpoints réactifs haute cadence avec Spring WebFlux et mise en cache distribuée Redis, réduisant significativement la latence."
+    },
+    "spikeelabs": {
+      "role": "Développeur Backend",
+      "desc": "Conception et développement d'une solution de facturation homemade (BillingLabs pour Covage) au sein d'une équipe Agile.",
+      "ach1": "Conception et développement de microservices distribués avec Java, Spring Boot, Docker et Kubernetes.",
+      "ach2": "Gestion de la CI/CD, automatisation des déploiements et rédaction de documentations techniques et fonctionnelles.",
+      "ach3": "Migration de données et mise en place d'un mode opératoire de redressement de données."
+    },
+    "consulting": {
+      "role": "Ingénieur Logiciel & Consultant Backend",
+      "desc": "Missions d'ingénierie logicielle et d'intégration de systèmes pour des clients grands comptes variés.",
+      "ach1": "Développement d'APIs REST robustes et couches d'accès aux données en Java, Spring et bases relationnelles.",
+      "ach2": "Introduction des pratiques de tests automatisés (TDD/BDD) et revues de code pour accroître la vélocité et la fiabilité logicielle."
+    }
+  },
+  "projects": {
+    "badge": "Portfolio",
+    "title": "Projets & Architectures Phares",
+    "subtitle": "Une sélection de plateformes d'entreprise et de références open source illustrant les principes de conception logicielle propre.",
+    "view_all": "Voir tous les projets",
+    "view_archive": "Archive des projets",
+    "filter_all": "Tous",
+    "filter_enterprise": "Systèmes Entreprise",
+    "filter_opensource": "Open Source",
+    "filter_architecture": "Références Architecture",
+    "github_link": "Code Source",
+    "live_link": "Démonstration",
+    "highlights_label": "Points clés d'architecture",
+    "client_label": "Client / Contexte",
+    "category_label": "Catégorie",
+    "popi": {
+      "desc": "Outil stratégique d'approvisionnement et de gestion des commandes d'achat développé pour Adeo Productions afin de synchroniser les flux avec les fournisseurs mondiaux.",
+      "highlights": "Flux réactifs Spring WebFlux, Architecture Hexagonale, génération de contrats OpenAPI, cache distribué Redis."
+    },
+    "sequoya": {
+      "desc": "Plateforme de catalogue à l'échelle du groupe Adeo, modélisant les structures de produits et services et exposant des APIs normalisées à fort trafic.",
+      "highlights": "Modélisation de domaine propre, persistance MongoDB & Redis, microservices découplés, APIs REST haute disponibilité."
+    },
+    "spikeelabs": {
+      "desc": "Moteur de facturation ad-hoc temps réel, hautement scalable, intégrant une chaîne DevOps complète, orchestration de conteneurs et auto-scaling.",
+      "highlights": "Spring Cloud, déploiement sur cluster Kubernetes, infrastructure-as-code Terraform, traçabilité Datadog."
+    },
+    "cleanarchitecture": {
+      "desc": "Projet de référence open source démontrant l'implémentation de la Clean Architecture en Java 17 avec Spring Boot 3 WebFlux.",
+      "highlights": "Séparation stricte domaine/cas d'usage/adaptateurs, accès réactif aux données (R2DBC), suite de tests JUnit 5 complète."
+    },
+    "hexagonal": {
+      "desc": "Dépôt de démonstration de l'Architecture Hexagonale (Ports et Adaptateurs) en Java moderne, isolant entièrement la logique métier des frameworks externes.",
+      "highlights": "Inversion de dépendance rigoureuse, ports mockables, entités de domaine découplées, tests unitaires et d'intégration."
+    },
+    "apifirstapp": {
+      "desc": "Démonstration concrète d'une approche API-First avec OpenAPI Generator et Spring Boot 3.",
+      "highlights": "Gestion de l'héritage polymorphique, validateurs personnalisés, modèles fortement typés générés automatiquement."
+    }
+  },
+  "skills": {
+    "badge": "Savoir-faire",
+    "title": "Compétences & Technologies",
+    "subtitle": "Un ensemble de technologies éprouvées au fil de plusieurs années de livraisons en production.",
+    "backend": {
+      "title": "Backend & Langages"
+    },
+    "architecture": {
+      "title": "Architecture & Craftsmanship"
+    },
+    "cloud": {
+      "title": "Cloud & DevOps"
+    },
+    "data": {
+      "title": "Données & Caches"
+    },
+    "tools": {
+      "title": "Observabilité & Pratiques"
+    },
+    "frontend": {
+      "title": "Technologies Frontend"
+    }
+  },
+  "certifications": {
+    "badge": "Certifications",
+    "title": "Certifications & Badges",
+    "subtitle": "Titres officiels attestant de mes compétences en ingénierie Cloud, Architecture, Data et DevOps.",
+    "verify": "Vérifier la certification",
+    "issued_by": "Délivré par"
+  },
+  "articles": {
+    "badge": "Publications",
+    "title": "Articles Techniques",
+    "subtitle": "Guides approfondis sur Spring Boot 3, OpenAPI Generator, les certifications Cloud et le développement réactif sur Medium.",
+    "read_article": "Lire sur Medium",
+    "polymorphism": {
+      "desc": "Guide complet sur la configuration et la génération de schémas de données polymorphiques avec OpenAPI Generator sous Spring Boot 3."
+    },
+    "validation": {
+      "desc": "Tutoriel pratique pour implémenter des gestionnaires de validation et des annotations sur mesure avec OpenAPI Generator sous Spring Boot 3."
+    },
+    "terraform": {
+      "desc": "Méthode et stratégie détaillée de révision pour réussir la certification HashiCorp Certified: Terraform Associate (003)."
+    },
+    "gcp": {
+      "desc": "Retours d'expérience et plan d'apprentissage pour préparer et obtenir la certification Google Cloud Associate Cloud Engineer."
+    }
+  },
+  "contact": {
+    "badge": "Contact",
+    "title": "Échangeons ensemble",
+    "subtitle": "Un projet ambitieux, un défi d'architecture ou une opportunité de mission freelance ? N'hésitez pas à me contacter.",
+    "email_label": "Email direct",
+    "location_label": "Localisation",
+    "social_label": "Réseaux professionnels",
+    "copy_email": "Copier l'email",
+    "email_copied": "Adresse email copiée dans le presse-papier !",
+    "form_name": "Votre nom",
+    "form_name_placeholder": "Jean Dupont",
+    "form_email": "Votre adresse email",
+    "form_email_placeholder": "jean{'@'}exemple.fr",
+    "form_subject": "Sujet",
+    "form_subject_placeholder": "Mission freelance / Conseil en architecture",
+    "form_message": "Message",
+    "form_message_placeholder": "Décrivez votre projet, vos délais et votre stack...",
+    "send_button": "Envoyer via client de messagerie",
+    "send_hint": "Ce bouton ouvrira votre client de messagerie prérempli avec votre message.",
+    "response_time": "Temps de réponse habituel : sous 24 heures"
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "built_with": "Conçu avec Nuxt 4, Nuxt UI v4 & Tailwind CSS.",
+    "back_to_top": "Haut de page"
+  }
+}

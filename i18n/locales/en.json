@@ -1,0 +1,213 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "certifications": "Certifications",
+    "articles": "Articles",
+    "contact": "Contact",
+    "switch_lang": "Language",
+    "theme": "Theme",
+    "accent_color": "Accent Color",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "hero": {
+    "greeting": "Hi There! 👋",
+    "im": "I'm",
+    "name": "Jugurtha AIT OUFELLA",
+    "title": "Senior Software Engineer & Lead Developer",
+    "role_badge": "Lead Backend & Software Craftsman",
+    "subtitle": "Software Craftsman specializing in Java, Spring Boot , Reactive Architecture (WebFlux), Clean/Hexagonal Architecture, and Cloud Systems (GCP & Terraform). Freelance consultant at MYSTIOS.",
+    "cta_contact": "Get in touch",
+    "cta_projects": "Explore Work",
+    "status": "Available for freelance missions",
+    "location": "Lille, France",
+    "experience_stat": "Years of Experience",
+    "projects_stat": "Production Systems",
+    "certifications_stat": "Cloud & Dev Certifications"
+  },
+  "about": {
+    "badge": "About Me",
+    "title": "Passionate about elegant architecture and user satisfaction",
+    "lead": "I am a Software Engineer based in Lille, France, working through my independent consulting practice, MYSTIOS. Currently, I serve as a freelance Fullstack Web Developer for KIABI.",
+    "p1": "I fell in love with computer science at an early age. Over the past 10+ years, I have honed deep expertise in software and backend engineering, focusing on the Java, Spring, and modern web ecosystems. I specialize in designing robust, scalable microservices and reactive architectures.",
+    "p2": "My architectural philosophy is rooted in Software Craftsmanship: Test-Driven Development (TDD), Clean and Hexagonal Architecture, and API-First design. I strive to build decoupled, maintainable systems that empower businesses while ensuring high developer velocity.",
+    "fun_fact_title": "Energy & Balance",
+    "fun_fact_desc": "Outside of engineering, I practice Muay Thai boxing. A good session in the ring clears the mind—I code best with focus and discipline!",
+    "quote": "Strive to build things that make the users satisfied!",
+    "education_title": "Academic Background",
+    "education_degree": "Master's Degree in Computer Science",
+    "education_school": "University of West Brittany · 2016 - 2018",
+    "education_thesis": "Software engineering and embedded systems design"
+  },
+  "exp": {
+    "badge": "Career Path",
+    "title": "Professional Experience",
+    "subtitle": "Proven track record of architecting mission-critical platforms and delivering high-throughput production systems.",
+    "kiabi": {
+      "role": "Fullstack Web Developer",
+      "desc": "Development and evolution of shopping cart and checkout funnel features within KIABI's e-commerce ecosystem, across both Frontend and Backend layers.",
+      "ach1": "Developed and maintained modern, reactive frontend features with React.",
+      "ach2": "Designed, developed, and scaled backend APIs and services using Java and Spring Boot 3 / 4.",
+      "ach3": "Enhanced purchasing journey reliability and user experience, from cart addition to final order checkout.",
+      "ach4": "Designed and optimized database schemas and relational interactions using PostgreSQL.",
+      "ach5": "Configured and streamlined CI/CD pipelines with GitLab CI, enforcing code quality via SonarQube."
+    },
+    "decathlon": {
+      "role": "Backend Developer",
+      "desc": "Client Decathlon (Logistic Transport & Custom domain): Designed and built the \"Dynamic Dates\" calculation engine for contractual and estimated dates across the supply chain.",
+      "ach1": "Implemented multi-source date calculation modules aggregating data from REST APIs and Apache Kafka event streams.",
+      "ach2": "Built reactive API endpoints and high-throughput Kafka consumers to trigger date calculation workflows.",
+      "ach3": "Deployed Kafka Connect connectors to stream real-time date updates across the logistics value chain.",
+      "ach4": "Engineered automated End-to-End non-regression test suites (TNR) and conducted performance benchmarking.",
+      "ach5": "Established continuous delivery deployment pipelines and developed features adhering strictly to BDD and TDD."
+    },
+    "leroymerlin": {
+      "role": "Tech Lead",
+      "desc": "Client Leroy Merlin France (Energy Renovation domain): Technical leadership and architecture of the core energy assessment and diagnostic tool.",
+      "ach1": "Participated in target technical stack selection and established enterprise-grade technical foundations.",
+      "ach2": "Implemented Clean and Hexagonal Architecture across core business solutions.",
+      "ach3": "Established and evangelized software engineering best practices, technical documentation, and code reviews.",
+      "ach4": "Configured automated git hooks, architecture tests (ArchUnit), Datadog telemetry, and Kobi & DevPortal integrations."
+    },
+    "adeo": {
+      "role": "Backend Developer & Tech Lead",
+      "desc": "Missions for Adeo Productions & Adeo Services (via Unis & SII): Contract-first API design, order transaction transformation (Perseus / POPI), and product catalog platform (Sequoya).",
+      "ach1": "Contract-first API development, frontend evolutions, and architectural specifications with OpenAPI, AsyncAPI, and ADRs (Perseus / POPI).",
+      "ach2": "Designed and exposed Leroy Merlin product catalog data with unified APIs and PIM Step engine integrations (Sequoya).",
+      "ach3": "Pioneered Clean and Hexagonal Architecture standards across teams, establishing strict domain decoupling and automated testing.",
+      "ach4": "Implemented high-throughput reactive endpoints with Spring WebFlux and Redis caching, dramatically reducing query response times."
+    },
+    "spikeelabs": {
+      "role": "Backend Developer",
+      "desc": "Designed and developed an in-house real-time billing solution (BillingLabs for Covage) within an Agile delivery team.",
+      "ach1": "Designed and developed distributed microservices using Java, Spring Boot, Docker, and Kubernetes.",
+      "ach2": "Managed CI/CD deployment pipelines, automated release workflows, and authored technical and functional documentation.",
+      "ach3": "Orchestrated complex data migrations and established operational data remediation procedures."
+    },
+    "consulting": {
+      "role": "Software Engineer & Backend Consultant",
+      "desc": "Delivered backend engineering and systems integration projects across varied enterprise client domains at Sopra Steria.",
+      "ach1": "Developed robust REST APIs and database layers with Java, Spring, and relational databases.",
+      "ach2": "Introduced automated testing frameworks (TDD/BDD) and code review standards to enhance engineering velocity."
+    }
+  },
+  "projects": {
+    "badge": "Portfolio",
+    "title": "Featured Projects & Architecture",
+    "subtitle": "A selection of enterprise platforms and open-source references demonstrating clean craftsmanship.",
+    "view_all": "View All Projects",
+    "view_archive": "Projects Archive",
+    "filter_all": "All",
+    "filter_enterprise": "Enterprise Systems",
+    "filter_opensource": "Open Source",
+    "filter_architecture": "Architecture References",
+    "github_link": "View Source",
+    "live_link": "Live Demo",
+    "highlights_label": "Key Highlights",
+    "client_label": "Client / Context",
+    "category_label": "Category",
+    "popi": {
+      "desc": "Mission-critical procurement and order management tool built for Adeo Productions to orchestrate supplier dispatches and purchasing pipelines.",
+      "highlights": "Reactive streams with Spring WebFlux, Hexagonal Architecture, OpenAPI contract generation, Redis distributed cache."
+    },
+    "sequoya": {
+      "desc": "Enterprise-scale catalog platform common to several retail business units, modeling product structures and exposing standardized APIs.",
+      "highlights": "Clean domain modeling, MongoDB & Redis persistence, decoupled microservices, high-traffic REST endpoints."
+    },
+    "spikeelabs": {
+      "desc": "Cloud-native, real-time distributed ad-hoc billing engine providing automated DevOps, container orchestration, and elastic scaling.",
+      "highlights": "Spring Cloud, Kubernetes cluster deployment, Terraform infrastructure as code, Datadog tracing."
+    },
+    "cleanarchitecture": {
+      "desc": "Production-ready open-source template demonstrating Clean Architecture in Java 17 and Spring Boot 3 WebFlux.",
+      "highlights": "Domain, use-case, and adapter boundary separation, reactive database access (R2DBC), comprehensive JUnit 5 integration tests."
+    },
+    "hexagonal": {
+      "desc": "Demonstration repository of Hexagonal Architecture (Ports and Adapters) in modern Java, isolating business logic from external frameworks.",
+      "highlights": "Strict dependency inversion, mockable ports, decoupled domain entities, comprehensive test suite."
+    },
+    "apifirstapp": {
+      "desc": "Practical implementation of API-First architecture leveraging OpenAPI Generator with Spring Boot 3.",
+      "highlights": "Polymorphism inheritance handling, custom validation schemas, generated type-safe models."
+    }
+  },
+  "skills": {
+    "badge": "Expertise",
+    "title": "Skills & Technologies",
+    "subtitle": "Carefully selected technical stack refined through years of production delivery.",
+    "backend": {
+      "title": "Backend & Languages"
+    },
+    "architecture": {
+      "title": "Architecture & Craftsmanship"
+    },
+    "cloud": {
+      "title": "Cloud & DevOps"
+    },
+    "data": {
+      "title": "Data & Caching"
+    },
+    "tools": {
+      "title": "Observability & Practices"
+    },
+    "frontend": {
+      "title": "Frontend Technologies"
+    }
+  },
+  "certifications": {
+    "badge": "Credentials",
+    "title": "Certifications & Badges",
+    "subtitle": "Industry-recognized credentials validating Cloud, Architecture, Data, and DevOps engineering capabilities.",
+    "verify": "Verify Credential",
+    "issued_by": "Issued by"
+  },
+  "articles": {
+    "badge": "Technical Writing",
+    "title": "Published Articles",
+    "subtitle": "In-depth guides on Spring Boot 3, OpenAPI Generator, Cloud certifications, and reactive engineering on Medium.",
+    "read_article": "Read on Medium",
+    "polymorphism": {
+      "desc": "Deep dive into configuring and generating polymorphic data schemas with OpenAPI Generator in Spring Boot 3 applications."
+    },
+    "validation": {
+      "desc": "Practical tutorial on implementing custom validation handlers and annotations with OpenAPI Generator in Spring Boot 3."
+    },
+    "terraform": {
+      "desc": "Comprehensive preparation guide and study strategy for passing the HashiCorp Certified: Terraform Associate (003) exam."
+    },
+    "gcp": {
+      "desc": "Key architectural insights and roadmap for preparing and clearing the Google Cloud Associate Cloud Engineer certification."
+    }
+  },
+  "contact": {
+    "badge": "Let's Connect",
+    "title": "Get in Touch",
+    "subtitle": "Have an exciting project, architecture challenge, or freelance opportunity? I would love to hear from you.",
+    "email_label": "Direct Email",
+    "location_label": "Location",
+    "social_label": "Social Profiles",
+    "copy_email": "Copy Email",
+    "email_copied": "Email address copied to clipboard!",
+    "form_name": "Your Name",
+    "form_name_placeholder": "John Doe",
+    "form_email": "Your Email",
+    "form_email_placeholder": "john{'@'}example.com",
+    "form_subject": "Subject",
+    "form_subject_placeholder": "Freelance mission / Architecture inquiry",
+    "form_message": "Message",
+    "form_message_placeholder": "Tell me about your project, timeline, and stack...",
+    "send_button": "Send Message via Email Client",
+    "send_hint": "Clicking will open your email client pre-filled with your message.",
+    "response_time": "Typical response time: within 24 hours"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "built_with": "Built with Nuxt 4, Nuxt UI v4 & Tailwind CSS.",
+    "back_to_top": "Back to top"
+  }
+}
