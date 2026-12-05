@@ -31,7 +31,7 @@
   * Verified Credly certification badges (Terraform, GCP, Datadog, Scrum, Redis).
   * Medium technical publications.
 * **Static Site Generation & GitHub Pages Ready:**
-  * Automated GitHub Actions CI/CD workflow (`.github/workflows/deploy.yml`) pre-configured for `jugurta.github.io`.
+  * Automated GitHub Actions CI/CD workflow (`.github/workflows/build.yml`) pre-configured for `jugurta.github.io`.
 
 ---
 
@@ -137,27 +137,6 @@ npm run preview
 # Generate static HTML files in .output/public
 npm run generate
 ```
-
----
-
-## 🚢 GitHub Pages Deployment
-
-The repository includes a GitHub Actions workflow (`.github/workflows/deploy.yml`).
-
-1. Push your repository to GitHub:
-   ```bash
-   git add .
-   git commit -m "feat: complete Nuxt 4 portfolio redesign"
-   git branch -M main
-   git remote add origin https://github.com/jugurta/jugurta.github.io.git
-   git push -u origin main
-   ```
-2. In your GitHub repository settings:
-   * Go to **Settings** > **Pages**.
-   * Under **Build and deployment**, select **Source: GitHub Actions**.
-3. Every push to `main` will automatically build, generate static assets, and deploy to [https://jugurta.github.io/](https://jugurta.github.io/).
-
----
 
 ## 📜 License
 
