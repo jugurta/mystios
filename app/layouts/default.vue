@@ -4,7 +4,7 @@ import AppFooter from '~/components/layout/AppFooter.vue'
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-default text-default selection:bg-primary/20 selection:text-primary">
+  <div class="min-h-screen flex flex-col bg-default text-default selection:bg-primary/20 selection:text-primary transition-colors duration-200">
     <AppHeader />
     <main class="flex-1">
       <slot />

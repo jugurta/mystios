@@ -10,7 +10,12 @@
     "contact": "Contact",
     "switch_lang": "Language",
     "theme": "Theme",
+    "color_settings": "Colors",
     "accent_color": "Accent Color",
+    "background_color": "Background Color",
+    "custom_color": "Custom",
+    "custom_background": "Pick a custom background color",
+    "reset_background": "Reset",
     "light": "Light",
     "dark": "Dark",
     "system": "System"

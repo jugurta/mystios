@@ -21,6 +21,7 @@ export default defineNuxtConfig({
         'lucide:monitor',
         'lucide:check',
         'lucide:palette',
+        'lucide:rotate-ccw',
         'lucide:languages',
         'lucide:menu',
         'lucide:mail',

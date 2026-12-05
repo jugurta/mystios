@@ -24,8 +24,8 @@ describe('ThemeSelector component', () => {
     expect(button.attributes('aria-label')).toBe('Theme')
   })
 
-  it('binds dropdown items with light, dark, and system options that trigger setMode', async () => {
-    const { colorMode, setMode } = useThemeCustomizer()
+  it('binds dropdown items with light, dark, and system options that forcefully update mode and background', async () => {
+    const { colorMode, currentBackground, backgroundCss, setBackgroundColor } = useThemeCustomizer()
 
     const wrapper = await mountSuspended(ThemeSelector, {
       global: {
@@ -45,14 +45,25 @@ describe('ThemeSelector component', () => {
     expect(darkOption.label).toBe('Dark')
     expect(systemOption.label).toBe('System')
 
-    // Test onSelect callbacks
+    // Light forces white background and clears custom background
+    setBackgroundColor('#1e293b')
     lightOption.onSelect()
     expect(colorMode.preference).toBe('light')
+    expect(currentBackground.value).toBe('default')
+    expect(backgroundCss.value).toContain('--ui-bg: #ffffff;')
 
+    // Dark forces black background and clears preset background
+    setBackgroundColor('ocean')
     darkOption.onSelect()
     expect(colorMode.preference).toBe('dark')
+    expect(currentBackground.value).toBe('default')
+    expect(backgroundCss.value).toContain('--ui-bg: #000000;')
 
+    // System forces system default and clears background overrides
+    setBackgroundColor('cream')
     systemOption.onSelect()
     expect(colorMode.preference).toBe('system')
+    expect(currentBackground.value).toBe('default')
+    expect(backgroundCss.value).toBe('')
   })
 })
