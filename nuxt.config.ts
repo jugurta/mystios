@@ -45,6 +45,8 @@ export default defineNuxtConfig({
         'lucide:copy',
         'lucide:send',
         'lucide:info',
+        'lucide:gamepad-2',
+        'lucide:layout-list',
         'simple-icons:github',
         'simple-icons:linkedin',
         'simple-icons:medium'
@@ -105,7 +107,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/', '/en', '/fr', '/en/projects', '/fr/projects']
+      routes: ['/', '/en', '/fr', '/en/projects', '/fr/projects', '/en/game', '/fr/game']
     }
   }
 })

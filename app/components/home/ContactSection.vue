@@ -46,7 +46,7 @@ function handleEmailSubmit() {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <!-- Left: Direct Contact Information -->
         <div class="lg:col-span-5 space-y-6">
-          <div class="rounded-2xl border border-default bg-muted/20 p-6 sm:p-8 space-y-6">
+          <div class="bento-card bg-muted/20 p-6 sm:p-8 space-y-6">
             <!-- Direct Email Card -->
             <div class="space-y-2">
               <span class="text-xs font-mono uppercase tracking-wider text-muted font-semibold">
@@ -143,7 +143,7 @@ function handleEmailSubmit() {
         <!-- Right: Message Drafter Form -->
         <div class="lg:col-span-7">
           <form
-            class="rounded-2xl border border-default bg-muted/10 p-6 sm:p-8 space-y-4"
+            class="bento-card bg-muted/10 p-6 sm:p-8 space-y-4"
             @submit.prevent="handleEmailSubmit"
           >
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

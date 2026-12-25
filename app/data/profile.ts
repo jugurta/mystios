@@ -26,7 +26,7 @@ export const profileData: Profile = {
   avatar: '/images/avatar.png',
   quote: 'Strive to build things that make the users satisfied!',
   funFact: 'I code best after a boxing session 🥊',
-  yearsOfExperience: 10,
+  yearsOfExperience: new Date().getFullYear() - 2018,
   socials: {
     github: 'https://github.com/jugurta',
     linkedin: 'https://www.linkedin.com/in/jugurtha-aitoufella/',

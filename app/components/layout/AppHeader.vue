@@ -5,17 +5,92 @@ import LanguageSelector from './LanguageSelector.vue'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+const route = useRoute()
 const isMobileMenuOpen = ref(false)
 
+const scrollProgress = ref(0)
+const activeSection = ref<string>('')
+let observer: IntersectionObserver | null = null
+
+const SECTION_IDS = ['about', 'experience', 'projects', 'skills', 'certifications', 'articles', 'contact']
+
 const navLinks = computed(() => [
-  { label: t('nav.about'), to: localePath({ path: '/', hash: '#about' }) },
-  { label: t('nav.experience'), to: localePath({ path: '/', hash: '#experience' }) },
-  { label: t('nav.projects'), to: localePath('/projects') },
-  { label: t('nav.skills'), to: localePath({ path: '/', hash: '#skills' }) },
-  { label: t('nav.certifications'), to: localePath({ path: '/', hash: '#certifications' }) },
-  { label: t('nav.articles'), to: localePath({ path: '/', hash: '#articles' }) },
-  { label: t('nav.contact'), to: localePath({ path: '/', hash: '#contact' }) }
+  { id: 'about', label: t('nav.about'), to: localePath({ path: '/', hash: '#about' }), isGame: false },
+  { id: 'experience', label: t('nav.experience'), to: localePath({ path: '/', hash: '#experience' }), isGame: false },
+  { id: 'projects', label: t('nav.projects'), to: localePath('/projects'), isGame: false },
+  { id: 'skills', label: t('nav.skills'), to: localePath({ path: '/', hash: '#skills' }), isGame: false },
+  { id: 'certifications', label: t('nav.certifications'), to: localePath({ path: '/', hash: '#certifications' }), isGame: false },
+  { id: 'articles', label: t('nav.articles'), to: localePath({ path: '/', hash: '#articles' }), isGame: false },
+  { id: 'game', label: t('nav.game_experience'), to: localePath('/game'), isGame: true },
+  { id: 'contact', label: t('nav.contact'), to: localePath({ path: '/', hash: '#contact' }), isGame: false }
 ])
+
+function isLinkActive(link: { id: string; isGame: boolean }) {
+  if (link.isGame) return route.path.endsWith('/game')
+  if (link.id === 'projects' && route.path.endsWith('/projects')) return true
+  return activeSection.value === link.id
+}
+
+function updateScrollProgress() {
+  const scrollTop = window.scrollY
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight
+  scrollProgress.value = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0
+}
+
+function setupScrollSpy() {
+  observer?.disconnect()
+  if (typeof IntersectionObserver === 'undefined') return
+
+  const visible = new Map<string, number>()
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          visible.set(entry.target.id, entry.intersectionRatio)
+        } else {
+          visible.delete(entry.target.id)
+        }
+      }
+      let bestId = ''
+      let bestRatio = 0
+      for (const [id, ratio] of visible.entries()) {
+        if (ratio > bestRatio) {
+          bestRatio = ratio
+          bestId = id
+        }
+      }
+      if (bestId) activeSection.value = bestId
+    },
+    {
+      rootMargin: '-20% 0px -55% 0px',
+      threshold: [0.1, 0.25, 0.5]
+    }
+  )
+
+  for (const id of SECTION_IDS) {
+    const el = document.getElementById(id)
+    if (el) observer.observe(el)
+  }
+}
+
+watch(() => route.fullPath, () => {
+  nextTick(() => {
+    activeSection.value = ''
+    setupScrollSpy()
+    updateScrollProgress()
+  })
+})
+
+onMounted(() => {
+  updateScrollProgress()
+  setupScrollSpy()
+  window.addEventListener('scroll', updateScrollProgress, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateScrollProgress)
+  observer?.disconnect()
+})
 
 function closeMobileMenu() {
   isMobileMenuOpen.value = false
@@ -23,11 +98,17 @@ function closeMobileMenu() {
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 w-full border-b border-default bg-default/85 backdrop-blur-md transition-colors duration-200">
-    <UContainer class="flex h-16 items-center justify-between">
+  <header class="sticky top-0 z-50 w-full border-b border-default/80 bg-default/75 backdrop-blur-xl transition-colors duration-200">
+    <!-- Reading progress bar -->
+    <div
+      class="pointer-events-none absolute top-0 left-0 h-[2px] bg-gradient-to-r from-primary via-primary/80 to-primary/50 transition-[width] duration-150"
+      :style="{ width: `${scrollProgress}%` }"
+    />
+
+    <UContainer class="flex h-16 items-center justify-between gap-2">
       <!-- Logo & Personal Brand -->
-      <NuxtLink :to="localePath('/')" class="group flex items-center gap-2.5 focus:outline-none">
-        <div class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-default bg-muted font-bold text-sm tracking-wider transition-colors group-hover:border-primary">
+      <NuxtLink :to="localePath('/')" class="group flex items-center gap-2.5 focus:outline-none shrink-0">
+        <div class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-default bg-muted/80 font-bold text-sm tracking-wider transition-all duration-200 group-hover:border-primary group-hover:shadow-sm group-hover:shadow-primary/20">
           <span class="text-highlighted">JAO</span>
           <span class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-default" />
         </div>
@@ -43,19 +124,37 @@ function closeMobileMenu() {
 
       <!-- Desktop Navigation Menu -->
       <nav class="hidden lg:flex items-center gap-1">
-        <NuxtLink
-          v-for="link in navLinks"
-          :key="link.to"
-          :to="link.to"
-          class="px-3 py-1.5 text-xs font-medium text-muted hover:text-highlighted rounded-md hover:bg-muted/80 transition-colors"
-          active-class="text-primary font-semibold"
-        >
-          {{ link.label }}
-        </NuxtLink>
+        <template v-for="link in navLinks" :key="link.to">
+          <NuxtLink
+            v-if="link.isGame"
+            :to="link.to"
+            :class="[
+              'ml-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 border',
+              isLinkActive(link)
+                ? 'bg-primary text-white border-primary shadow-sm shadow-primary/30'
+                : 'bg-primary/10 text-primary border-primary/25 hover:bg-primary/20 hover:border-primary/50'
+            ]"
+          >
+            <UIcon name="i-lucide-gamepad-2" class="w-3.5 h-3.5" />
+            <span>{{ link.label }}</span>
+          </NuxtLink>
+          <NuxtLink
+            v-else
+            :to="link.to"
+            :class="[
+              'px-2.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200',
+              isLinkActive(link)
+                ? 'bg-primary/10 text-primary font-semibold'
+                : 'text-muted hover:text-highlighted hover:bg-muted/70'
+            ]"
+          >
+            {{ link.label }}
+          </NuxtLink>
+        </template>
       </nav>
 
       <!-- Utility Controls & Actions -->
-      <div class="flex items-center gap-1 sm:gap-2">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <LanguageSelector />
         <ColorSelector />
         <ThemeSelector />
@@ -111,10 +210,18 @@ function closeMobileMenu() {
                 v-for="link in navLinks"
                 :key="link.to"
                 :to="link.to"
-                class="px-3 py-2 text-sm font-medium text-muted hover:text-highlighted hover:bg-muted rounded-md transition-colors"
+                :class="[
+                  'flex items-center gap-2 px-3 py-2.5 text-sm font-medium rounded-xl transition-colors',
+                  link.isGame
+                    ? 'bg-primary/10 text-primary font-semibold border border-primary/25 mt-2'
+                    : isLinkActive(link)
+                      ? 'bg-primary/10 text-primary font-semibold'
+                      : 'text-muted hover:text-highlighted hover:bg-muted'
+                ]"
                 @click="closeMobileMenu"
               >
-                {{ link.label }}
+                <UIcon v-if="link.isGame" name="i-lucide-gamepad-2" class="w-4 h-4" />
+                <span>{{ link.label }}</span>
               </NuxtLink>
             </nav>
           </div>

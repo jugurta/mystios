@@ -7,6 +7,7 @@
     "skills": "Compétences",
     "certifications": "Certifications",
     "articles": "Articles",
+    "game_experience": "Expérience Jeu",
     "contact": "Contact",
     "switch_lang": "Langue",
     "theme": "Thème",
@@ -41,7 +42,7 @@
     "badge": "À Propos",
     "title": "Passionné par l'architecture logicielle élégante et la satisfaction utilisateur",
     "lead": "Je suis un ingénieur logiciel basé à Lille, intervenant en tant que consultant indépendant via mon entité MYSTIOS. J'interviens actuellement en tant que Développeur Web Fullstack freelance pour KIABI.",
-    "p1": "Passionné d'informatique depuis mon plus jeune âge, j'ai développé au cours des 10 dernières années une solide expertise en ingénierie logicielle et backend, plus particulièrement dans l'écosystème Java, Spring et le web moderne. Je suis spécialisé dans la conception de microservices résilients, performants et réactifs.",
+    "p1": "Passionné d'informatique depuis mon plus jeune âge, j'ai développé depuis 2018 une solide expertise en ingénierie logicielle et backend, plus particulièrement dans l'écosystème Java, Spring et le web moderne. Je suis spécialisé dans la conception de microservices résilients, performants et réactifs.",
     "p2": "Ma démarche architecturale est guidée par les principes du Software Craftsmanship : le Test-Driven Development (TDD), la Clean Architecture, l'Architecture Hexagonale et la conception API-First. Mon objectif est de concevoir des systèmes découplés, durables et faciles à maintenir.",
     "fun_fact_title": "Énergie & Équilibre",
     "fun_fact_desc": "En dehors du code, je pratique la boxe thaïlandaise (Muay Thai). Rien de tel qu'une séance sur le ring pour libérer l'esprit : c'est avec discipline et clarté que j'écris mes meilleures lignes de code !",
@@ -49,12 +50,18 @@
     "education_title": "Parcours Académique",
     "education_degree": "Master en Informatique",
     "education_school": "Université de Bretagne Occidentale · 2016 - 2018",
-    "education_thesis": "Ingénierie logicielle et conception de systèmes embarqués"
+    "education_thesis": "Ingénierie logicielle et conception de systèmes embarqués",
+    "craftsmanship_title": "Standards Craftsmanship",
+    "pillar_hexagonal": "Architecture Hexagonale",
+    "pillar_clean": "Clean Architecture",
+    "pillar_tdd": "Développement Piloté par les Tests",
+    "pillar_openapi": "OpenAPI Contract-First"
   },
   "exp": {
     "badge": "Parcours",
     "title": "Expérience Professionnelle",
     "subtitle": "Une solide expérience dans la conception d'architectures stratégiques et la livraison de plateformes critiques à fort trafic.",
+    "current": "Actuel",
     "kiabi": {
       "role": "Développeur Web Fullstack",
       "desc": "Développement et évolution des fonctionnalités liées au panier et au tunnel de commande au sein de l'écosystème e-commerce de KIABI, avec une intervention sur les couches Frontend et Backend.",
@@ -157,6 +164,7 @@
   "skills": {
     "badge": "Savoir-faire",
     "title": "Compétences & Technologies",
+    "filter_all": "Tout",
     "subtitle": "Un ensemble de technologies éprouvées au fil de plusieurs années de livraisons en production.",
     "backend": {
       "title": "Backend & Langages"
@@ -230,5 +238,25 @@
     "tagline": "Lead Développeur Backend & Software Craftsman spécialisé en Java, Spring Boot 3, Architectures Réactives et Systèmes Cloud.",
     "built_with": "Conçu avec Nuxt 4, Nuxt UI v4 & Tailwind CSS.",
     "back_to_top": "Haut de page"
+  },
+  "game": {
+    "mode_game": "Jeu 2D",
+    "mode_classic": "Vue Classique",
+    "classic_banner": "Envie d'explorer autrement ? Revenez au jeu de plateforme 2D.",
+    "controls_move": "Bouger",
+    "controls_jump": "Sauter",
+    "controls_inspect": "Explorer",
+    "inspect_prompt": "Appuyez sur E ou touchez pour voir",
+    "tech_collected": "Techs collectées",
+    "reset": "Recommencer",
+    "studies_title": "Parcours Académique",
+    "summit_title": "Parcours terminé !",
+    "summit_desc": "Vous avez traversé mon parcours d'ingénieur — de mes études d'informatique à Brest jusqu'à mes missions freelance à Lille.",
+    "summit_cta_projects": "Voir les Projets",
+    "summit_cta_classic": "Ouvrir le Portfolio Classique",
+    "summit_replay": "Rejouer",
+    "close": "Fermer",
+    "achievements_label": "Réalisations clés",
+    "technologies_label": "Technologies"
   }
 }

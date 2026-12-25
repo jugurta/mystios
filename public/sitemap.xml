@@ -25,4 +25,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/projects" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/projects" />
   </url>
+  <url>
+    <loc>https://mystios.vercel.app/en/game</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystios.vercel.app/en/game" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/game" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/game" />
+  </url>
+  <url>
+    <loc>https://mystios.vercel.app/fr/game</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystios.vercel.app/en/game" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/game" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/game" />
+  </url>
 </urlset>
