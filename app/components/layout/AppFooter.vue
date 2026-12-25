@@ -19,7 +19,7 @@ function scrollToTop() {
             </UBadge>
           </div>
           <p class="text-xs text-muted max-w-md">
-            Lead Backend Engineer & Software Craftsman specializing in Java, Spring Boot 3, Reactive Architecture, and Cloud Systems.
+            {{ t('footer.tagline') }}
           </p>
         </div>
 
@@ -32,6 +32,7 @@ function scrollToTop() {
             icon="i-simple-icons-github"
             to="https://github.com/jugurta"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="GitHub"
           />
           <UButton
@@ -41,6 +42,7 @@ function scrollToTop() {
             icon="i-simple-icons-linkedin"
             to="https://www.linkedin.com/in/jugurtha-aitoufella/"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="LinkedIn"
           />
           <UButton
@@ -50,6 +52,7 @@ function scrollToTop() {
             icon="i-simple-icons-medium"
             to="https://medium.com/@jugurtha.aitoufella"
             target="_blank"
+            rel="noopener noreferrer"
             aria-label="Medium"
           />
           <UButton

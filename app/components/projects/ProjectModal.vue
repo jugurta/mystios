@@ -21,8 +21,8 @@ const isOpen = computed({
 <template>
   <UModal
     v-model:open="isOpen"
-    :title="project?.title || 'Project Details'"
-    :description="project?.clientOrOrg || 'Software Architecture Overview'"
+    :title="project?.title || t('projects.modal_title_fallback')"
+    :description="project?.clientOrOrg || t('projects.modal_desc_fallback')"
   >
     <template #content>
       <div v-if="project" class="p-6 space-y-6">
@@ -38,7 +38,7 @@ const isOpen = computed({
         <!-- Description -->
         <div class="space-y-2">
           <h4 class="text-xs font-mono uppercase tracking-wider font-semibold text-muted">
-            Overview
+            {{ t('projects.overview') }}
           </h4>
           <p class="text-sm text-highlighted leading-relaxed">
             {{ t(project.descriptionKey) }}
@@ -59,7 +59,7 @@ const isOpen = computed({
         <!-- Technologies -->
         <div class="space-y-2">
           <h4 class="text-xs font-mono uppercase tracking-wider font-semibold text-muted">
-            Tech Stack
+            {{ t('projects.tech_stack') }}
           </h4>
           <div class="flex flex-wrap gap-1.5">
             <UBadge
@@ -85,6 +85,7 @@ const isOpen = computed({
             icon="i-simple-icons-github"
             :to="project.githubUrl"
             target="_blank"
+            rel="noopener noreferrer"
           >
             {{ t('projects.github_link') }}
           </UButton>
@@ -97,6 +98,7 @@ const isOpen = computed({
             icon="i-lucide-external-link"
             :to="project.liveUrl"
             target="_blank"
+            rel="noopener noreferrer"
           >
             {{ t('projects.live_link') }}
           </UButton>
@@ -107,7 +109,7 @@ const isOpen = computed({
             size="sm"
             @click="isOpen = false"
           >
-            Close
+            {{ t('projects.close') }}
           </UButton>
         </div>
       </div>

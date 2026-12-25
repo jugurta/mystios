@@ -18,7 +18,9 @@
     "reset_background": "Réinitialiser",
     "light": "Clair",
     "dark": "Sombre",
-    "system": "Système"
+    "system": "Système",
+    "navigation": "Navigation",
+    "portfolio_description": "Portfolio de Jugurtha AIT OUFELLA"
   },
   "hero": {
     "greeting": "Bonjour ! 👋",
@@ -116,6 +118,17 @@
     "highlights_label": "Points clés d'architecture",
     "client_label": "Client / Contexte",
     "category_label": "Catégorie",
+    "details": "Détails",
+    "modal_title_fallback": "Détails du projet",
+    "modal_desc_fallback": "Aperçu de l'architecture logicielle",
+    "overview": "Présentation",
+    "tech_stack": "Stack technique",
+    "close": "Fermer",
+    "categories": {
+      "enterprise": "Entreprise",
+      "open-source": "Open Source",
+      "architecture": "Architecture"
+    },
     "popi": {
       "desc": "Outil stratégique d'approvisionnement et de gestion des commandes d'achat développé pour Adeo Productions afin de synchroniser les flux avec les fournisseurs mondiaux.",
       "highlights": "Flux réactifs Spring WebFlux, Architecture Hexagonale, génération de contrats OpenAPI, cache distribué Redis."
@@ -197,6 +210,8 @@
     "location_label": "Localisation",
     "social_label": "Réseaux professionnels",
     "copy_email": "Copier l'email",
+    "copy": "Copier",
+    "copied": "Copié",
     "email_copied": "Adresse email copiée dans le presse-papier !",
     "form_name": "Votre nom",
     "form_name_placeholder": "Jean Dupont",
@@ -212,6 +227,7 @@
   },
   "footer": {
     "rights": "Tous droits réservés.",
+    "tagline": "Lead Développeur Backend & Software Craftsman spécialisé en Java, Spring Boot 3, Architectures Réactives et Systèmes Cloud.",
     "built_with": "Conçu avec Nuxt 4, Nuxt UI v4 & Tailwind CSS.",
     "back_to_top": "Haut de page"
   }

@@ -11,11 +11,15 @@ import ContactSection from '~/components/home/ContactSection.vue'
 const { t } = useI18n()
 
 useSeoMeta({
-  title: t('hero.title'),
-  description: t('hero.subtitle'),
-  ogTitle: `Jugurtha AIT OUFELLA · ${t('hero.title')}`,
-  ogDescription: t('hero.subtitle'),
-  ogImage: '/images/avatar.png'
+  title: () => t('hero.title'),
+  description: () => t('hero.subtitle'),
+  ogTitle: () => `Jugurtha AIT OUFELLA · ${t('hero.title')}`,
+  ogDescription: () => t('hero.subtitle'),
+  ogImage: 'https://mystios.vercel.app/images/avatar.png',
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => `Jugurtha AIT OUFELLA · ${t('hero.title')}`,
+  twitterDescription: () => t('hero.subtitle'),
+  twitterImage: 'https://mystios.vercel.app/images/avatar.png'
 })
 </script>
 

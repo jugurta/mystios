@@ -37,7 +37,7 @@ describe('ProjectCard component', () => {
 
     expect(wrapper.find('h3').text()).toBe('Cloud Billing Reactive Core')
     expect(wrapper.text()).toContain('Finance Corp')
-    expect(wrapper.text()).toContain('enterprise')
+    expect(wrapper.text()).toContain('Enterprise')
   })
 
   it('renders technology badges for each tech in the stack', async () => {

@@ -18,7 +18,9 @@
     "reset_background": "Reset",
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "navigation": "Navigation",
+    "portfolio_description": "Jugurtha AIT OUFELLA Portfolio"
   },
   "hero": {
     "greeting": "Hi There! 👋",
@@ -26,7 +28,7 @@
     "name": "Jugurtha AIT OUFELLA",
     "title": "Senior Software Engineer & Lead Developer",
     "role_badge": "Lead Backend & Software Craftsman",
-    "subtitle": "Software Craftsman specializing in Java, Spring Boot , Reactive Architecture (WebFlux), Clean/Hexagonal Architecture, and Cloud Systems (GCP & Terraform). Freelance consultant at MYSTIOS.",
+    "subtitle": "Software Craftsman specializing in Java, Spring Boot, Reactive Architecture (WebFlux), Clean/Hexagonal Architecture, and Cloud Systems (GCP & Terraform). Freelance consultant at MYSTIOS.",
     "cta_contact": "Get in touch",
     "cta_projects": "Explore Work",
     "status": "Available for freelance missions",
@@ -116,6 +118,17 @@
     "highlights_label": "Key Highlights",
     "client_label": "Client / Context",
     "category_label": "Category",
+    "details": "Details",
+    "modal_title_fallback": "Project Details",
+    "modal_desc_fallback": "Software Architecture Overview",
+    "overview": "Overview",
+    "tech_stack": "Tech Stack",
+    "close": "Close",
+    "categories": {
+      "enterprise": "Enterprise",
+      "open-source": "Open Source",
+      "architecture": "Architecture"
+    },
     "popi": {
       "desc": "Mission-critical procurement and order management tool built for Adeo Productions to orchestrate supplier dispatches and purchasing pipelines.",
       "highlights": "Reactive streams with Spring WebFlux, Hexagonal Architecture, OpenAPI contract generation, Redis distributed cache."
@@ -197,6 +210,8 @@
     "location_label": "Location",
     "social_label": "Social Profiles",
     "copy_email": "Copy Email",
+    "copy": "Copy",
+    "copied": "Copied",
     "email_copied": "Email address copied to clipboard!",
     "form_name": "Your Name",
     "form_name_placeholder": "John Doe",
@@ -212,6 +227,7 @@
   },
   "footer": {
     "rights": "All rights reserved.",
+    "tagline": "Lead Backend Engineer & Software Craftsman specializing in Java, Spring Boot 3, Reactive Architecture, and Cloud Systems.",
     "built_with": "Built with Nuxt 4, Nuxt UI v4 & Tailwind CSS.",
     "back_to_top": "Back to top"
   }

@@ -42,7 +42,7 @@ const categoryColor = computed(() => {
           size="xs"
           class="absolute top-3 right-3 font-mono text-[10px] uppercase tracking-wider"
         >
-          {{ project.category }}
+          {{ t(`projects.categories.${project.category}`) }}
         </UBadge>
       </div>
 
@@ -57,7 +57,7 @@ const categoryColor = computed(() => {
           size="xs"
           class="absolute top-3 right-3 font-mono text-[10px] uppercase tracking-wider"
         >
-          {{ project.category }}
+          {{ t(`projects.categories.${project.category}`) }}
         </UBadge>
       </div>
 
@@ -138,7 +138,7 @@ const categoryColor = computed(() => {
           class="cursor-pointer ml-auto"
           @click="emit('select', project)"
         >
-          Details
+          {{ t('projects.details') }}
         </UButton>
       </div>
     </div>

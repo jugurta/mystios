@@ -58,7 +58,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Personal developer portfolio of Jugurtha AIT OUFELLA, Senior Backend & Lead Software Engineer specializing in Java, Spring Boot , Reactive Systems, and Cloud Architecture.' },
+        { name: 'description', content: 'Personal developer portfolio of Jugurtha AIT OUFELLA, Senior Backend & Lead Software Engineer specializing in Java, Spring Boot, Reactive Systems, and Cloud Architecture.' },
         { property: 'og:site_name', content: 'Jugurtha AIT OUFELLA' },
         { property: 'og:type', content: 'website' }
       ],
@@ -68,6 +68,7 @@ export default defineNuxtConfig({
     }
   },
   i18n: {
+    baseUrl: 'https://mystios.vercel.app',
     strategy: 'prefix',
     defaultLocale: 'en',
     lazy: true,
@@ -89,7 +90,17 @@ export default defineNuxtConfig({
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'i18n_redirected',
-      redirectOn: 'all'
+      redirectOn: 'root'
+    }
+  },
+  routeRules: {
+    '/**': {
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+      }
     }
   },
   nitro: {

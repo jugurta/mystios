@@ -68,7 +68,7 @@ function handleEmailSubmit() {
                   class="cursor-pointer shrink-0"
                   @click="copyEmail"
                 >
-                  {{ isCopied ? 'Copied' : 'Copy' }}
+                  {{ isCopied ? t('contact.copied') : t('contact.copy') }}
                 </UButton>
               </div>
               <p v-if="isCopied" class="text-xs text-primary font-mono transition-opacity">

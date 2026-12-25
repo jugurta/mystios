@@ -76,6 +76,7 @@ const { profile, certifications } = usePortfolio()
                 icon="i-simple-icons-github"
                 to="https://github.com/jugurta"
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label="GitHub"
               />
               <UButton
@@ -85,6 +86,7 @@ const { profile, certifications } = usePortfolio()
                 icon="i-simple-icons-linkedin"
                 to="https://www.linkedin.com/in/jugurtha-aitoufella/"
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
               />
               <UButton
@@ -94,6 +96,7 @@ const { profile, certifications } = usePortfolio()
                 icon="i-simple-icons-medium"
                 to="https://medium.com/@jugurtha.aitoufella"
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Medium"
               />
             </div>
@@ -102,7 +105,7 @@ const { profile, certifications } = usePortfolio()
           <!-- Quick Proof Metrics -->
           <div class="grid grid-cols-3 gap-4 pt-8 border-t border-default max-w-lg">
             <div>
-              <p class="text-2xl sm:text-3xl font-extrabold text-highlighted">8+</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-highlighted">{{ profile.yearsOfExperience }}+</p>
               <p class="text-xs text-muted">{{ t('hero.experience_stat') }}</p>
             </div>
             <div>

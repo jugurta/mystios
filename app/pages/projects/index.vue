@@ -33,9 +33,15 @@ function handleSelectProject(project: ProjectItem) {
 }
 
 useSeoMeta({
-  title: t('projects.title'),
-  description: t('projects.subtitle'),
-  ogTitle: `Jugurtha AIT OUFELLA · ${t('projects.title')}`
+  title: () => t('projects.title'),
+  description: () => t('projects.subtitle'),
+  ogTitle: () => `Jugurtha AIT OUFELLA · ${t('projects.title')}`,
+  ogDescription: () => t('projects.subtitle'),
+  ogImage: 'https://mystios.vercel.app/images/avatar.png',
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => `Jugurtha AIT OUFELLA · ${t('projects.title')}`,
+  twitterDescription: () => t('projects.subtitle'),
+  twitterImage: 'https://mystios.vercel.app/images/avatar.png'
 })
 </script>
 

@@ -36,7 +36,7 @@ function closeMobileMenu() {
             Jugurtha AIT OUFELLA
           </span>
           <span class="text-[11px] font-mono text-muted hidden sm:inline-block">
-            Lead Backend & Software Craftsman
+            {{ t('hero.role_badge') }}
           </span>
         </div>
       </NuxtLink>
@@ -90,8 +90,8 @@ function closeMobileMenu() {
     <!-- Mobile Navigation Drawer -->
     <USlideover
       v-model:open="isMobileMenuOpen"
-      title="Navigation"
-      description="Jugurtha AIT OUFELLA Portfolio"
+      :title="t('nav.navigation')"
+      :description="t('nav.portfolio_description')"
     >
       <template #content>
         <div class="p-6 flex flex-col h-full justify-between">
@@ -129,6 +129,7 @@ function closeMobileMenu() {
                 icon="i-simple-icons-github"
                 to="https://github.com/jugurta"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="flex-1 justify-center"
               >
                 GitHub
@@ -140,6 +141,7 @@ function closeMobileMenu() {
                 icon="i-simple-icons-linkedin"
                 to="https://www.linkedin.com/in/jugurtha-aitoufella/"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="flex-1 justify-center"
               >
                 LinkedIn
