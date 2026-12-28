@@ -18,9 +18,11 @@ export interface HeroState {
   x: number
   y: number
   vx: number
+  vy: number
   facing: number
   onGround: boolean
   runPhase: number
+  landTimer: number
   squashX: number
   squashY: number
 }
@@ -147,10 +149,26 @@ const HERO_SPRITE_PATHS: Record<HeroSpriteState, string> = {
   jump: '/images/game/hero-jump.png'
 }
 
+const HERO_SPRITESHEET_PATH = '/images/game/hero-spritesheet.png'
+const HERO_SHEET_CELL = 160
+const HERO_ANIM_FRAMES = {
+  idle: [0, 1],
+  run: [2, 3, 4, 5, 6, 7],
+  jumpUp: [8, 9],
+  jumpFall: [10, 11],
+  land: [12, 13]
+} as const
+
 const heroSpriteCache: Partial<Record<HeroSpriteState, HTMLImageElement>> = {}
+let heroSpritesheet: HTMLImageElement | null = null
 
 export function preloadHeroSprites() {
   if (typeof Image === 'undefined') return
+  if (!heroSpritesheet) {
+    const sheet = new Image()
+    sheet.src = HERO_SPRITESHEET_PATH
+    heroSpritesheet = sheet
+  }
   for (const state of Object.keys(HERO_SPRITE_PATHS) as HeroSpriteState[]) {
     if (heroSpriteCache[state]) continue
     const img = new Image()
@@ -619,12 +637,56 @@ export function drawHeroCharacter(
     ctx.stroke()
   }
 
-  ctx.fillStyle = 'rgba(15, 10, 25, 0.28)'
+  // Dynamic ground shadow that shrinks and fades with height above GROUND_Y
+  const heightAboveGround = Math.max(0, GROUND_Y - footY)
+  const shadowFactor = Math.max(0.28, 1 - heightAboveGround / 280)
+  ctx.fillStyle = `rgba(15, 10, 25, ${(0.28 * shadowFactor).toFixed(3)})`
   ctx.beginPath()
-  ctx.ellipse(0, 0, 17, 4.5, 0, 0, Math.PI * 2)
+  ctx.ellipse(0, 0, 17 * shadowFactor, 4.5 * shadowFactor, 0, 0, Math.PI * 2)
   ctx.fill()
 
   ctx.scale(player.facing * player.squashX, player.squashY)
+
+  // Prefer the multi-frame video sprite sheet when loaded
+  if (heroSpritesheet && heroSpritesheet.complete && heroSpritesheet.naturalWidth > 0) {
+    let frameIndex: number = HERO_ANIM_FRAMES.idle[0]
+    let offsetY = 0
+
+    if (!player.onGround) {
+      if (player.vy < 80) {
+        frameIndex = player.vy < -280 ? HERO_ANIM_FRAMES.jumpUp[0] : HERO_ANIM_FRAMES.jumpUp[1]
+      } else {
+        frameIndex = player.vy < 320 ? HERO_ANIM_FRAMES.jumpFall[0] : HERO_ANIM_FRAMES.jumpFall[1]
+      }
+    } else if (player.landTimer > 0 && Math.abs(player.vx) < 120) {
+      frameIndex = player.landTimer > 0.07 ? HERO_ANIM_FRAMES.land[0] : HERO_ANIM_FRAMES.land[1]
+    } else if (isRunning) {
+      const frames = HERO_ANIM_FRAMES.run
+      frameIndex = frames[Math.floor(player.runPhase) % frames.length]!
+      ctx.rotate(0.05 * speedRatio)
+      offsetY = -Math.abs(Math.sin((player.runPhase / frames.length) * Math.PI * 2)) * 2.5
+    } else {
+      const idleFrames = HERO_ANIM_FRAMES.idle
+      frameIndex = idleFrames[Math.floor(elapsedTime * 0.45) % idleFrames.length]!
+      const breathe = 1 + Math.sin(elapsedTime * 3) * 0.015
+      ctx.scale(1, breathe)
+    }
+
+    const drawSize = 78
+    ctx.drawImage(
+      heroSpritesheet,
+      frameIndex * HERO_SHEET_CELL,
+      0,
+      HERO_SHEET_CELL,
+      HERO_SHEET_CELL,
+      -drawSize / 2,
+      -drawSize + 3 + offsetY,
+      drawSize,
+      drawSize
+    )
+    ctx.restore()
+    return
+  }
 
   const spriteState: HeroSpriteState = !player.onGround
     ? 'jump'

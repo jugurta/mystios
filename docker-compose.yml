@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mystios-postgres
+    restart: unless-stopped
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: mystios
+      POSTGRES_PASSWORD: mystios_secret
+      POSTGRES_DB: mystios_blog
+    volumes:
+      - mystios_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mystios -d mystios_blog']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mystios_pgdata:

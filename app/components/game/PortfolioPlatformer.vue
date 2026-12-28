@@ -77,6 +77,7 @@ const player = {
   coyoteTimer: 0,
   jumpBufferTimer: 0,
   runPhase: 0,
+  landTimer: 0,
   squashX: 1,
   squashY: 1
 }
@@ -123,6 +124,25 @@ function spawnBurst(x: number, y: number, color: string, count = 10, spread = 16
   }
 }
 
+function spawnLandingDust(x: number, y: number, countPerSide = 4) {
+  for (const dir of [-1, 1]) {
+    for (let i = 0; i < countPerSide; i++) {
+      if (particles.length >= MAX_PARTICLES) break
+      const speed = 45 + Math.random() * 85
+      particles.push({
+        x: x + dir * (6 + Math.random() * 8),
+        y: y - 2 - Math.random() * 4,
+        vx: dir * speed,
+        vy: -25 - Math.random() * 65,
+        life: 0.3 + Math.random() * 0.22,
+        maxLife: 0.52,
+        size: 4 + Math.random() * 3.5,
+        color: i % 2 === 0 ? '#e2d5c3' : '#d4c3aa'
+      })
+    }
+  }
+}
+
 function resetGame() {
   player.x = 110
   player.y = GROUND_Y - PLAYER_H
@@ -132,6 +152,8 @@ function resetGame() {
   player.onGround = true
   player.coyoteTimer = 0
   player.jumpBufferTimer = 0
+  player.runPhase = 0
+  player.landTimer = 0
   player.squashX = 1
   player.squashY = 1
   cameraX = 0
@@ -247,7 +269,7 @@ function updatePhysics(dt: number) {
   if (moveRight) targetVx += MOVE_SPEED
 
   const accel = player.onGround ? 14 : 9
-  player.vx += (targetVx - player.vx) * Math.min(1, accel * dt)
+  player.vx += (targetVx - player.vx) * (1 - Math.exp(-accel * dt))
   if (Math.abs(player.vx) < 2 && targetVx === 0) player.vx = 0
 
   if (moveRight) player.facing = 1
@@ -292,7 +314,8 @@ function updatePhysics(dt: number) {
       if (!wasOnGround) {
         player.squashX = 1.16
         player.squashY = 0.86
-        spawnBurst(player.x + PLAYER_W / 2, player.y + PLAYER_H, '#d4a373', 6, 85)
+        player.landTimer = 0.14
+        spawnLandingDust(player.x + PLAYER_W / 2, player.y + PLAYER_H)
       }
       break
     }
@@ -302,13 +325,21 @@ function updatePhysics(dt: number) {
     player.y = GROUND_Y - PLAYER_H
     player.vy = 0
     player.onGround = true
+    if (!wasOnGround) {
+      player.squashX = 1.16
+      player.squashY = 0.86
+      player.landTimer = 0.14
+      spawnLandingDust(player.x + PLAYER_W / 2, player.y + PLAYER_H)
+    }
   }
 
-  player.squashX += (1 - player.squashX) * Math.min(1, 14 * dt)
-  player.squashY += (1 - player.squashY) * Math.min(1, 14 * dt)
+  player.landTimer = Math.max(0, player.landTimer - dt)
+  const squashFactor = 1 - Math.exp(-14 * dt)
+  player.squashX += (1 - player.squashX) * squashFactor
+  player.squashY += (1 - player.squashY) * squashFactor
 
   if (player.onGround && Math.abs(player.vx) > 20) {
-    player.runPhase += Math.abs(player.vx) * dt * 0.048
+    player.runPhase += Math.abs(player.vx) * dt * 0.036
   }
 
   const visibleWorldW = viewW / scale
@@ -317,7 +348,7 @@ function updatePhysics(dt: number) {
     0,
     Math.min(WORLD_WIDTH - visibleWorldW, player.x + PLAYER_W / 2 + lookAhead - visibleWorldW * 0.42)
   )
-  cameraX += (targetCamX - cameraX) * Math.min(1, 6 * dt)
+  cameraX += (targetCamX - cameraX) * (1 - Math.exp(-6 * dt))
 
   // Dirty-checked Vue ref updates (avoid triggering reactivity every frame)
   const centerX = player.x + PLAYER_W / 2
