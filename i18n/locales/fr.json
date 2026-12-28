@@ -8,6 +8,7 @@
     "certifications": "Certifications",
     "articles": "Articles",
     "game_experience": "Expérience Jeu",
+    "ai_mode": "Mode IA",
     "contact": "Contact",
     "switch_lang": "Langue",
     "theme": "Thème",
@@ -258,5 +259,28 @@
     "close": "Fermer",
     "achievements_label": "Réalisations clés",
     "technologies_label": "Technologies"
+  },
+  "ai": {
+    "badge": "Assistant IA Interactif",
+    "title": "Posez vos questions sur mon parcours",
+    "subtitle": "Explorez mes expériences, projets, choix d'architecture, certifications et disponibilités via une interface conversationnelle rapide.",
+    "placeholder": "Posez une question sur Kiabi, Java, Terraform, les projets, certifications ou contact...",
+    "send": "Envoyer",
+    "clear": "Effacer",
+    "mode_classic": "Vue Classique",
+    "mode_game": "Mode Jeu",
+    "local_notice": "100 % local et privé — exécuté directement dans votre navigateur à partir des données du portfolio. Aucune clé API requise.",
+    "thinking": "Réflexion...",
+    "welcome_title": "Bonjour, je suis l'IA du portfolio de Jugurtha",
+    "welcome_subtitle": "Choisissez une question ci-dessous ou demandez ce que vous voulez sur son parcours, sa stack technique, ses projets ou ses coordonnées.",
+    "follow_up_label": "Questions suggérées",
+    "prompts": {
+      "about": "Qui est Jugurtha ?",
+      "experience": "Où travaille-t-il actuellement ?",
+      "stack": "Quelle est sa stack principale ?",
+      "projects": "Montre-moi ses projets clés",
+      "certifications": "Quelles certifications possède-t-il ?",
+      "contact": "Comment le contacter ou le recruter ?"
+    }
   }
 }

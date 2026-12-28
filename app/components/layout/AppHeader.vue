@@ -15,17 +15,19 @@ let observer: IntersectionObserver | null = null
 const SECTION_IDS = ['about', 'experience', 'projects', 'skills', 'certifications', 'articles', 'contact']
 
 const navLinks = computed(() => [
-  { id: 'about', label: t('nav.about'), to: localePath({ path: '/', hash: '#about' }), isGame: false },
-  { id: 'experience', label: t('nav.experience'), to: localePath({ path: '/', hash: '#experience' }), isGame: false },
-  { id: 'projects', label: t('nav.projects'), to: localePath('/projects'), isGame: false },
-  { id: 'skills', label: t('nav.skills'), to: localePath({ path: '/', hash: '#skills' }), isGame: false },
-  { id: 'certifications', label: t('nav.certifications'), to: localePath({ path: '/', hash: '#certifications' }), isGame: false },
-  { id: 'articles', label: t('nav.articles'), to: localePath({ path: '/', hash: '#articles' }), isGame: false },
-  { id: 'game', label: t('nav.game_experience'), to: localePath('/game'), isGame: true },
-  { id: 'contact', label: t('nav.contact'), to: localePath({ path: '/', hash: '#contact' }), isGame: false }
+  { id: 'about', label: t('nav.about'), to: localePath({ path: '/', hash: '#about' }), isGame: false, isAi: false },
+  { id: 'experience', label: t('nav.experience'), to: localePath({ path: '/', hash: '#experience' }), isGame: false, isAi: false },
+  { id: 'projects', label: t('nav.projects'), to: localePath('/projects'), isGame: false, isAi: false },
+  { id: 'skills', label: t('nav.skills'), to: localePath({ path: '/', hash: '#skills' }), isGame: false, isAi: false },
+  { id: 'certifications', label: t('nav.certifications'), to: localePath({ path: '/', hash: '#certifications' }), isGame: false, isAi: false },
+  { id: 'articles', label: t('nav.articles'), to: localePath({ path: '/', hash: '#articles' }), isGame: false, isAi: false },
+  { id: 'ai', label: t('nav.ai_mode'), to: localePath('/ai'), isGame: false, isAi: true },
+  { id: 'game', label: t('nav.game_experience'), to: localePath('/game'), isGame: true, isAi: false },
+  { id: 'contact', label: t('nav.contact'), to: localePath({ path: '/', hash: '#contact' }), isGame: false, isAi: false }
 ])
 
-function isLinkActive(link: { id: string; isGame: boolean }) {
+function isLinkActive(link: { id: string; isGame: boolean; isAi: boolean }) {
+  if (link.isAi) return route.path.endsWith('/ai')
   if (link.isGame) return route.path.endsWith('/game')
   if (link.id === 'projects' && route.path.endsWith('/projects')) return true
   return activeSection.value === link.id
@@ -126,7 +128,7 @@ function closeMobileMenu() {
       <nav class="hidden lg:flex items-center gap-1">
         <template v-for="link in navLinks" :key="link.to">
           <NuxtLink
-            v-if="link.isGame"
+            v-if="link.isGame || link.isAi"
             :to="link.to"
             :class="[
               'ml-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 border',
@@ -135,7 +137,7 @@ function closeMobileMenu() {
                 : 'bg-primary/10 text-primary border-primary/25 hover:bg-primary/20 hover:border-primary/50'
             ]"
           >
-            <UIcon name="i-lucide-gamepad-2" class="w-3.5 h-3.5" />
+            <UIcon :name="link.isAi ? 'i-lucide-sparkles' : 'i-lucide-gamepad-2'" class="w-3.5 h-3.5" />
             <span>{{ link.label }}</span>
           </NuxtLink>
           <NuxtLink
@@ -212,7 +214,7 @@ function closeMobileMenu() {
                 :to="link.to"
                 :class="[
                   'flex items-center gap-2 px-3 py-2.5 text-sm font-medium rounded-xl transition-colors',
-                  link.isGame
+                  link.isGame || link.isAi
                     ? 'bg-primary/10 text-primary font-semibold border border-primary/25 mt-2'
                     : isLinkActive(link)
                       ? 'bg-primary/10 text-primary font-semibold'
@@ -220,7 +222,8 @@ function closeMobileMenu() {
                 ]"
                 @click="closeMobileMenu"
               >
-                <UIcon v-if="link.isGame" name="i-lucide-gamepad-2" class="w-4 h-4" />
+                <UIcon v-if="link.isAi" name="i-lucide-sparkles" class="w-4 h-4" />
+                <UIcon v-else-if="link.isGame" name="i-lucide-gamepad-2" class="w-4 h-4" />
                 <span>{{ link.label }}</span>
               </NuxtLink>
             </nav>

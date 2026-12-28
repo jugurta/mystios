@@ -46,6 +46,9 @@ export default defineNuxtConfig({
         'lucide:send',
         'lucide:info',
         'lucide:gamepad-2',
+        'lucide:sparkles',
+        'lucide:bot',
+        'lucide:trash-2',
         'lucide:layout-list',
         'simple-icons:github',
         'simple-icons:linkedin',
@@ -118,7 +121,7 @@ export default defineNuxtConfig({
   nitro: {
     compressPublicAssets: true,
     prerender: {
-      routes: ['/', '/en', '/fr', '/en/projects', '/fr/projects', '/en/game', '/fr/game']
+      routes: ['/', '/en', '/fr', '/en/projects', '/fr/projects', '/en/game', '/fr/game', '/en/ai', '/fr/ai']
     }
   }
 })

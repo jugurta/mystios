@@ -22,9 +22,19 @@
   * Preferences stored in cookie + reactive state to eliminate flash on reload.
 * **Light / Dark / System Appearance Modes:**
   * Full dark mode support using `@nuxtjs/color-mode` integrated into Nuxt UI design tokens.
+* **Interactive AI Mode (`/en/ai`, `/fr/ai`):**
+  * 100% local, zero-API-key conversational assistant powered directly by structured portfolio data (`app/utils/portfolioAssistant.ts` & `app/components/ai/PortfolioAssistant.vue`).
+  * Bilingual (EN/FR), accent-insensitive matching across companies, projects, technologies, certifications, articles, and contact details with starter prompts, rich inline cards, contextual follow-ups, and quick launchers in the header and hero.
+* **Interactive Game Mode (`/en/game`, `/fr/game`):**
+  * 2D side-scrolling platformer resume (`PortfolioPlatformer.vue`) featuring playable career zones, tech collectibles, and dynamic canvas rendering.
 * **Multilingual Architecture (English & French):**
-  * Localized URL routing (`/en`, `/fr`, `/en/projects`, `/fr/projects`) powered by `@nuxtjs/i18n`.
-  * Complete translation of all portfolio copy, section headers, project case studies, and SEO metadata.
+  * Localized URL routing (`/en`, `/fr`, `/en/projects`, `/fr/projects`, `/en/ai`, `/fr/ai`, `/en/game`, `/fr/game`, `/en/blog`, `/fr/blog`) powered by `@nuxtjs/i18n`.
+  * Complete translation of all portfolio copy, section headers, project case studies, AI Mode, Game Mode, and SEO metadata.
+* **Performance & Production Optimizations:**
+  * Nitro public asset compression (`compressPublicAssets: true`) and immutable `Cache-Control` headers for `/images/**` in `nuxt.config.ts` and `vercel.json`.
+  * Route-level code splitting: lazy-loaded `ProjectModal` (`defineAsyncComponent`) and extracted `readingTime.ts` so `/blog` does not bundle `marked` or `isomorphic-dompurify`.
+  * Asset & rendering optimizations: `fetchpriority="high"` + `decoding="async"` on the hero avatar, `decoding="async"` on lazy images, and lazy fallback hero sprite loading in `gameRenderer.ts`.
+  * Database & API efficiency: bounded `pg` pool, deduplicated cold-start schema initialization (`schemaPromise`), `idx_blog_posts_published_date` index, and `Cache-Control` headers on public blog endpoints (`private, no-store` for admin draft previews).
 * **100% Authentic Profile & Projects:**
   * Fullstack & Senior Backend Engineer · Software Craftsman (KIABI, Decathlon, Leroy Merlin, Adeo, MYSTIOS).
   * Real enterprise case studies (POPI, Sequoya, spikeelabs) and open-source references (Spring Boot 3 Clean Architecture WebFlux, Hexagonal Architecture, ApiFirstApp).
@@ -43,10 +53,14 @@
 │   │   └── css/
 │   │       └── main.css                  # Tailwind CSS v4 & @nuxt/ui imports
 │   ├── components/
+│   │   ├── ai/
+│   │   │   └── PortfolioAssistant.vue    # Local bilingual AI chat interface
 │   │   ├── common/
 │   │   │   └── SectionHeading.vue        # Standardized section headings
+│   │   ├── game/
+│   │   │   └── PortfolioPlatformer.vue   # Interactive 2D platformer resume
 │   │   ├── home/
-│   │   │   ├── HeroSection.vue           # Bio, avatar, status indicator, stats
+│   │   │   ├── HeroSection.vue           # Bio, avatar, status indicator, stats, mode launchers
 │   │   │   ├── AboutSection.vue          # Background, Muay Thai balance, academic degree
 │   │   │   ├── ExperienceSection.vue     # Timeline (Kiabi, Decathlon, Leroy Merlin, Adeo, spikeelabs, Consulting)
 │   │   │   ├── ProjectsSection.vue       # Featured project showcase
@@ -55,14 +69,14 @@
 │   │   │   ├── ArticlesSection.vue       # Medium technical publications
 │   │   │   └── ContactSection.vue        # Pre-filled email drafter & socials
 │   │   ├── layout/
-│   │   │   ├── AppHeader.vue             # Sticky navbar, brand logo, mobile drawer
+│   │   │   ├── AppHeader.vue             # Sticky navbar, AI/Game pills, brand logo, mobile drawer
 │   │   │   ├── AppFooter.vue             # Status pill, links, back to top
 │   │   │   ├── ColorSelector.vue         # 13-swatch dynamic palette picker
 │   │   │   ├── ThemeSelector.vue         # Light/Dark/System toggle
 │   │   │   └── LanguageSelector.vue      # EN/FR switcher
 │   │   └── projects/
 │   │       ├── ProjectCard.vue           # Card with mockups, tech badges, links
-│   │       └── ProjectModal.vue          # Detailed architecture overview dialog
+│   │       └── ProjectModal.vue          # Lazy-loaded architecture overview dialog
 │   ├── composables/
 │   │   ├── usePortfolio.ts               # Typed data access
 │   │   └── useThemeCustomizer.ts         # Palette selection & cookie sync
@@ -72,14 +86,45 @@
 │   │   ├── projects.ts                   # Projects, tags, mockups
 │   │   ├── skills.ts                     # Grouped technical stack
 │   │   ├── certifications.ts             # Badges & verification URLs
-│   │   └── articles.ts                   # Medium articles data
+│   │   ├── articles.ts                   # Medium articles data
+│   │   ├── gameWorld.ts                  # Platformer zones & level layout
+│   │   └── techIcons.ts                  # Icon mappings for tech collectibles
 │   ├── layouts/
 │   │   └── default.vue                   # Header, slot, Footer
 │   ├── pages/
 │   │   ├── index.vue                     # Full interactive single-page experience
-│   │   └── projects/
-│   │       └── index.vue                 # Archive with category filtering
+│   │   ├── ai.vue                        # Interactive AI Mode assistant page
+│   │   ├── game.vue                      # Interactive Game Mode platformer page
+│   │   ├── projects/
+│   │   │   └── index.vue                 # Archive with category filtering
+│   │   ├── blog/
+│   │   │   ├── index.vue                 # Blog listing & search/tag filtering
+│   │   │   └── [slug].vue                # Individual blog post view
+│   │   └── admin/
+│   │       ├── index.vue                 # Blog management dashboard
+│   │       └── login.vue                 # Admin authentication page
+│   ├── utils/
+│   │   ├── portfolioAssistant.ts         # Local bilingual AI intent engine
+│   │   ├── gameRenderer.ts               # Canvas rendering & sprite caching
+│   │   ├── markdown.ts                   # Markdown rendering & sanitization
+│   │   └── readingTime.ts                # Reading time estimator
 │   └── app.vue                           # Root UApp wrapper
+├── server/
+│   ├── api/
+│   │   ├── auth/                         # Admin login/logout/session endpoints
+│   │   ├── blogs/                        # Public blog endpoints with caching
+│   │   └── admin/blogs/                  # Protected CRUD blog endpoints
+│   └── utils/
+│       ├── auth.ts                       # HMAC session signing & verification
+│       ├── db.ts                         # Bounded pg pool & schema init
+│       └── slug.ts                       # Slug generator
+├── tests/
+│   ├── components/                       # Vue component tests
+│   ├── composables/                      # Composable unit tests
+│   ├── data/                             # Portfolio data & i18n integrity tests
+│   ├── server/                           # Auth, slug & markdown tests
+│   └── utils/
+│       └── portfolioAssistant.test.ts    # AI Mode unit tests
 ├── i18n/
 │   └── locales/
 │       ├── en.json                       # Comprehensive English dictionary
@@ -87,13 +132,12 @@
 ├── public/
 │   ├── images/
 │   │   ├── avatar.png                    # Jugurtha's avatar
+│   │   ├── game/                         # Game Mode backgrounds & sprites
 │   │   ├── projects/                     # Project previews (POPI, Sequoya, spikeelabs)
 │   │   └── certifications/               # Official Credly badges
 │   └── favicon.png
-├── .github/
-│   └── workflows/
-│       └── deploy.yml                    # Automated GitHub Pages CI/CD workflow
-├── nuxt.config.ts                        # Nuxt 4, Nuxt UI, i18n, Nitro prerender
+├── nuxt.config.ts                        # Nuxt 4, Nuxt UI, i18n, routeRules, Nitro prerender
+├── vercel.json                           # Security & immutable image caching headers
 ├── app.config.ts                         # Semantic color defaults
 └── package.json
 ```
@@ -129,6 +173,16 @@ npm run build
 
 # Preview production server locally
 npm run preview
+```
+
+### Testing
+
+```bash
+# Run the test suite once
+npm test
+
+# Run tests in watch mode
+npm run test:watch
 ```
 
 ### Static Site Generation (GitHub Pages)

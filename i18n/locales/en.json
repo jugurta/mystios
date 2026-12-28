@@ -8,6 +8,7 @@
     "certifications": "Certifications",
     "articles": "Articles",
     "game_experience": "Game Experience",
+    "ai_mode": "AI Mode",
     "contact": "Contact",
     "switch_lang": "Language",
     "theme": "Theme",
@@ -258,5 +259,28 @@
     "close": "Close",
     "achievements_label": "Key Achievements",
     "technologies_label": "Technologies"
+  },
+  "ai": {
+    "badge": "Interactive AI Assistant",
+    "title": "Ask about my career & stack",
+    "subtitle": "Explore my experience, projects, architecture choices, certifications, and availability through a fast conversational interface.",
+    "placeholder": "Ask about Kiabi, Java, Terraform, projects, certifications, or how to hire me...",
+    "send": "Send",
+    "clear": "Clear chat",
+    "mode_classic": "Classic View",
+    "mode_game": "Game Mode",
+    "local_notice": "100% local & private — runs directly in your browser using structured portfolio data. No API key or external tracking.",
+    "thinking": "Thinking...",
+    "welcome_title": "Hi, I'm Jugurtha's Portfolio AI",
+    "welcome_subtitle": "Pick a starter question below or type anything about my engineering background, tech stack, projects, or contact details.",
+    "follow_up_label": "Suggested follow-ups",
+    "prompts": {
+      "about": "Who is Jugurtha?",
+      "experience": "Where does he work now?",
+      "stack": "What is his main tech stack?",
+      "projects": "Show me his key projects",
+      "certifications": "Which certifications does he hold?",
+      "contact": "How can I contact or hire him?"
+    }
   }
 }

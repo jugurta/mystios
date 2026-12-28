@@ -76,6 +76,16 @@ const { profile, certifications } = usePortfolio()
               color="primary"
               variant="soft"
               size="lg"
+              icon="i-lucide-sparkles"
+              :to="localePath('/ai')"
+            >
+              {{ t('nav.ai_mode') }}
+            </UButton>
+
+            <UButton
+              color="primary"
+              variant="soft"
+              size="lg"
               icon="i-lucide-gamepad-2"
               :to="localePath('/game')"
             >
