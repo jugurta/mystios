@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import SectionHeading from '~/components/common/SectionHeading.vue'
 import ProjectCard from '~/components/projects/ProjectCard.vue'
-import ProjectModal from '~/components/projects/ProjectModal.vue'
 import type { ProjectItem } from '~/data/projects'
+
+const ProjectModal = defineAsyncComponent(() => import('~/components/projects/ProjectModal.vue'))
 
 const { t } = useI18n()
 const localePath = useLocalePath()

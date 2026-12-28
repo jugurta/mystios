@@ -27,5 +27,11 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Post not found' })
   }
 
+  if (row.published) {
+    setResponseHeader(event, 'Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300')
+  } else {
+    setResponseHeader(event, 'Cache-Control', 'private, no-store')
+  }
+
   return mapRowToBlogPost(row)
 })

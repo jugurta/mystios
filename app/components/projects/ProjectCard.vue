@@ -35,6 +35,7 @@ const categoryColor = computed(() => {
           :alt="project.title"
           class="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
+          decoding="async"
         />
         <UBadge
           :color="categoryColor"

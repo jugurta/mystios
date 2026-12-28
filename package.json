@@ -20,8 +20,7 @@
     "marked": "^18.4.4",
     "nuxt": "^4.7.1",
     "pg": "^8.23.1",
-    "vue": "^3.5.13",
-    "vue-router": "^4.5.0"
+    "vue": "^3.5.13"
   },
   "devDependencies": {
     "@nuxt/test-utils": "^4.4.0",
@@ -29,7 +28,6 @@
     "@vue/test-utils": "^2.6.0",
     "happy-dom": "^21.0.4",
     "typescript": "^5.7.3",
-    "vitest": "^5.1.2",
-    "vue-tsc": "^3.3.14"
+    "vitest": "^5.1.2"
   }
 }

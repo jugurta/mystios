@@ -32,5 +32,6 @@ export default defineEventHandler(async (event) => {
   `
 
   const result = await db.query<BlogPostRow>(sql, params)
+  setResponseHeader(event, 'Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300')
   return result.rows.map(mapRowToBlogPost)
 })

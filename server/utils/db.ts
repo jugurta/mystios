@@ -31,38 +31,47 @@ export interface BlogPost {
 }
 
 let pool: Pool | null = null
-let schemaReady = false
+let schemaPromise: Promise<void> | null = null
 
 export function getDbPool(): Pool {
   if (!pool) {
     const config = useRuntimeConfig()
     pool = new Pool({
-      connectionString: config.databaseUrl
+      connectionString: config.databaseUrl,
+      max: 10,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 5000
     })
   }
   return pool
 }
 
 export async function ensureBlogSchema(): Promise<void> {
-  if (schemaReady) return
-  const db = getDbPool()
-  await db.query(`
-    CREATE TABLE IF NOT EXISTS blog_posts (
-      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-      slug TEXT UNIQUE NOT NULL,
-      title TEXT NOT NULL,
-      excerpt TEXT NOT NULL DEFAULT '',
-      content TEXT NOT NULL,
-      cover_image TEXT,
-      tags TEXT[] NOT NULL DEFAULT '{}',
-      locale TEXT NOT NULL DEFAULT 'en',
-      published BOOLEAN NOT NULL DEFAULT FALSE,
-      published_at TIMESTAMPTZ,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    );
-  `)
-  schemaReady = true
+  if (schemaPromise) return schemaPromise
+  schemaPromise = (async () => {
+    const db = getDbPool()
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS blog_posts (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        slug TEXT UNIQUE NOT NULL,
+        title TEXT NOT NULL,
+        excerpt TEXT NOT NULL DEFAULT '',
+        content TEXT NOT NULL,
+        cover_image TEXT,
+        tags TEXT[] NOT NULL DEFAULT '{}',
+        locale TEXT NOT NULL DEFAULT 'en',
+        published BOOLEAN NOT NULL DEFAULT FALSE,
+        published_at TIMESTAMPTZ,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_blog_posts_published_date ON blog_posts (published, published_at DESC, created_at DESC);
+    `)
+  })().catch((err) => {
+    schemaPromise = null
+    throw err
+  })
+  return schemaPromise
 }
 
 export function mapRowToBlogPost(row: BlogPostRow): BlogPost {

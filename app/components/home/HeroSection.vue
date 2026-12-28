@@ -132,6 +132,8 @@ const { profile, certifications } = usePortfolio()
                 alt="Jugurtha AIT OUFELLA"
                 class="relative w-full h-full object-contain filter drop-shadow-md transition-transform duration-300 hover:scale-105"
                 loading="eager"
+                fetchpriority="high"
+                decoding="async"
               />
 
               <!-- Floating Architecture Badge -->

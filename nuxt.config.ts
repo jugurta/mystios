@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/ui',
     '@nuxtjs/i18n',
-    '@nuxt/test-utils/module'
+    ...(process.env.VITEST ? ['@nuxt/test-utils/module'] : [])
   ],
   css: ['~/assets/css/main.css'],
   icon: {
@@ -103,9 +103,20 @@ export default defineNuxtConfig({
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
       }
+    },
+    '/images/**': {
+      headers: {
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
+    '/favicon.png': {
+      headers: {
+        'Cache-Control': 'public, max-age=86400'
+      }
     }
   },
   nitro: {
+    compressPublicAssets: true,
     prerender: {
       routes: ['/', '/en', '/fr', '/en/projects', '/fr/projects', '/en/game', '/fr/game']
     }

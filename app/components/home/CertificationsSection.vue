@@ -30,6 +30,7 @@ const { certifications } = usePortfolio()
                 :alt="cert.title"
                 class="max-h-full max-w-full object-contain"
                 loading="lazy"
+                decoding="async"
               />
             </div>
 

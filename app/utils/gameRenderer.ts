@@ -162,18 +162,22 @@ const HERO_ANIM_FRAMES = {
 const heroSpriteCache: Partial<Record<HeroSpriteState, HTMLImageElement>> = {}
 let heroSpritesheet: HTMLImageElement | null = null
 
-export function preloadHeroSprites() {
-  if (typeof Image === 'undefined') return
-  if (!heroSpritesheet) {
-    const sheet = new Image()
-    sheet.src = HERO_SPRITESHEET_PATH
-    heroSpritesheet = sheet
-  }
+function preloadFallbackHeroSprites() {
   for (const state of Object.keys(HERO_SPRITE_PATHS) as HeroSpriteState[]) {
     if (heroSpriteCache[state]) continue
     const img = new Image()
     img.src = HERO_SPRITE_PATHS[state]
     heroSpriteCache[state] = img
+  }
+}
+
+export function preloadHeroSprites() {
+  if (typeof Image === 'undefined') return
+  if (!heroSpritesheet) {
+    const sheet = new Image()
+    sheet.onerror = preloadFallbackHeroSprites
+    sheet.src = HERO_SPRITESHEET_PATH
+    heroSpritesheet = sheet
   }
 }
 

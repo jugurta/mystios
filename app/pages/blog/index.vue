@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { estimateReadingTime } from '~/utils/markdown'
+import { estimateReadingTime } from '~/utils/readingTime'
 
 interface BlogPost {
   id: string

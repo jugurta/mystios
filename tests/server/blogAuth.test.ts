@@ -5,7 +5,8 @@ import {
   verifyAdminCredentials,
   verifySessionToken
 } from '../../server/utils/auth'
-import { estimateReadingTime, renderMarkdown } from '../../app/utils/markdown'
+import { renderMarkdown } from '../../app/utils/markdown'
+import { estimateReadingTime } from '../../app/utils/readingTime'
 
 describe('slugify', () => {
   it('lowercases, strips accents, and replaces spaces with hyphens', () => {
