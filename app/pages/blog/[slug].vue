@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { renderMarkdown } from '~/utils/markdown'
 import { estimateReadingTime } from '~/utils/readingTime'
 
 interface BlogPost {
@@ -23,8 +22,6 @@ const localePath = useLocalePath()
 
 const slug = computed(() => String(route.params.slug || ''))
 const { data: post, error } = await useFetch<BlogPost>(() => `/api/blogs/${slug.value}`)
-
-const renderedContent = computed(() => renderMarkdown(post.value?.content || ''))
 
 const readingTime = computed(() => estimateReadingTime(post.value?.content || ''))
 
@@ -115,75 +112,10 @@ useSeoMeta({
           />
         </div>
 
-        <div
-          class="blog-prose pt-4 border-t border-default"
-          v-html="renderedContent"
-        />
+        <div class="pt-4 border-t border-default whitespace-pre-line text-default leading-relaxed">
+          {{ post.content }}
+        </div>
       </article>
     </UContainer>
   </section>
 </template>
-
-<style scoped>
-.blog-prose :deep(h1),
-.blog-prose :deep(h2),
-.blog-prose :deep(h3),
-.blog-prose :deep(h4) {
-  color: var(--ui-text-highlighted);
-  font-weight: 700;
-  margin-top: 1.75em;
-  margin-bottom: 0.6em;
-  line-height: 1.3;
-}
-.blog-prose :deep(h1) { font-size: 1.875rem; }
-.blog-prose :deep(h2) { font-size: 1.5rem; }
-.blog-prose :deep(h3) { font-size: 1.25rem; }
-.blog-prose :deep(p) {
-  color: var(--ui-text);
-  line-height: 1.75;
-  margin-bottom: 1.1em;
-}
-.blog-prose :deep(ul),
-.blog-prose :deep(ol) {
-  padding-left: 1.5rem;
-  margin-bottom: 1.1em;
-  line-height: 1.7;
-}
-.blog-prose :deep(ul) { list-style-type: disc; }
-.blog-prose :deep(ol) { list-style-type: decimal; }
-.blog-prose :deep(a) {
-  color: var(--ui-primary);
-  text-decoration: underline;
-}
-.blog-prose :deep(blockquote) {
-  border-left: 3px solid var(--ui-primary);
-  padding-left: 1rem;
-  color: var(--ui-text-muted);
-  font-style: italic;
-  margin: 1.25em 0;
-}
-.blog-prose :deep(code) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.875em;
-  background: color-mix(in srgb, var(--ui-bg-muted) 80%, transparent);
-  padding: 0.15em 0.35em;
-  border-radius: 0.35rem;
-}
-.blog-prose :deep(pre) {
-  overflow-x: auto;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--ui-border);
-  background: color-mix(in srgb, var(--ui-bg-muted) 70%, transparent);
-  margin: 1.25em 0;
-}
-.blog-prose :deep(pre code) {
-  background: transparent;
-  padding: 0;
-}
-.blog-prose :deep(img) {
-  max-width: 100%;
-  border-radius: 0.75rem;
-  margin: 1.25em 0;
-}
-</style>

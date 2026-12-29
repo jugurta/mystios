@@ -281,6 +281,15 @@
       "projects": "Montre-moi ses projets clés",
       "certifications": "Quelles certifications possède-t-il ?",
       "contact": "Comment le contacter ou le recruter ?"
+    },
+    "floating": {
+      "greeting": "Bonjour ! Posez-moi vos questions sur Jugurtha",
+      "open_aria": "Ouvrir l'assistant IA",
+      "hide_edge": "Cacher sur le bord",
+      "sleep": "Mettre en veille",
+      "wake_up": "Réveiller l'assistant IA",
+      "expand_full": "Ouvrir en plein écran",
+      "close": "Fermer"
     }
   }
 }

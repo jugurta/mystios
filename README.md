@@ -32,9 +32,9 @@
   * Complete translation of all portfolio copy, section headers, project case studies, AI Mode, Game Mode, and SEO metadata.
 * **Performance & Production Optimizations:**
   * Nitro public asset compression (`compressPublicAssets: true`) and immutable `Cache-Control` headers for `/images/**` in `nuxt.config.ts` and `vercel.json`.
-  * Route-level code splitting: lazy-loaded `ProjectModal` (`defineAsyncComponent`) and extracted `readingTime.ts` so `/blog` does not bundle `marked` or `isomorphic-dompurify`.
+  * Route-level code splitting: lazy-loaded `ProjectModal` (`defineAsyncComponent`) for smaller initial bundles.
   * Asset & rendering optimizations: `fetchpriority="high"` + `decoding="async"` on the hero avatar, `decoding="async"` on lazy images, and lazy fallback hero sprite loading in `gameRenderer.ts`.
-  * Database & API efficiency: bounded `pg` pool, deduplicated cold-start schema initialization (`schemaPromise`), `idx_blog_posts_published_date` index, and `Cache-Control` headers on public blog endpoints (`private, no-store` for admin draft previews).
+  * Database & API efficiency: bounded `pg` pool, deduplicated cold-start schema initialization (`schemaPromise`), `idx_blog_posts_published_date` index, and `Cache-Control` headers on public blog endpoints.
 * **100% Authentic Profile & Projects:**
   * Fullstack & Senior Backend Engineer · Software Craftsman (KIABI, Decathlon, Leroy Merlin, Adeo, MYSTIOS).
   * Real enterprise case studies (POPI, Sequoya, spikeelabs) and open-source references (Spring Boot 3 Clean Architecture WebFlux, Hexagonal Architecture, ApiFirstApp).
@@ -97,33 +97,25 @@
 │   │   ├── game.vue                      # Interactive Game Mode platformer page
 │   │   ├── projects/
 │   │   │   └── index.vue                 # Archive with category filtering
-│   │   ├── blog/
-│   │   │   ├── index.vue                 # Blog listing & search/tag filtering
-│   │   │   └── [slug].vue                # Individual blog post view
-│   │   └── admin/
-│   │       ├── index.vue                 # Blog management dashboard
-│   │       └── login.vue                 # Admin authentication page
+│   │   └── blog/
+│   │       ├── index.vue                 # Blog listing & search/tag filtering
+│   │       └── [slug].vue                # Individual blog post view
 │   ├── utils/
 │   │   ├── portfolioAssistant.ts         # Local bilingual AI intent engine
 │   │   ├── gameRenderer.ts               # Canvas rendering & sprite caching
-│   │   ├── markdown.ts                   # Markdown rendering & sanitization
 │   │   └── readingTime.ts                # Reading time estimator
 │   └── app.vue                           # Root UApp wrapper
 ├── server/
 │   ├── api/
-│   │   ├── auth/                         # Admin login/logout/session endpoints
-│   │   ├── blogs/                        # Public blog endpoints with caching
-│   │   └── admin/blogs/                  # Protected CRUD blog endpoints
+│   │   └── blogs/                        # Public blog endpoints with caching
 │   └── utils/
-│       ├── auth.ts                       # HMAC session signing & verification
-│       ├── db.ts                         # Bounded pg pool & schema init
-│       └── slug.ts                       # Slug generator
+│       └── db.ts                         # Bounded pg pool & schema init
 ├── tests/
 │   ├── components/                       # Vue component tests
 │   ├── composables/                      # Composable unit tests
 │   ├── data/                             # Portfolio data & i18n integrity tests
-│   ├── server/                           # Auth, slug & markdown tests
 │   └── utils/
+│       ├── readingTime.test.ts           # Reading time tests
 │       └── portfolioAssistant.test.ts    # AI Mode unit tests
 ├── i18n/
 │   └── locales/

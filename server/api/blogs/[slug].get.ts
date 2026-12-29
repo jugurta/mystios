@@ -1,4 +1,3 @@
-import { getAdminSession } from '../../utils/auth'
 import { ensureBlogSchema, getDbPool, mapRowToBlogPost, type BlogPostRow } from '../../utils/db'
 
 export default defineEventHandler(async (event) => {
@@ -23,15 +22,11 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Post not found' })
   }
 
-  if (!row.published && !getAdminSession(event)) {
+  if (!row.published) {
     throw createError({ statusCode: 404, statusMessage: 'Post not found' })
   }
 
-  if (row.published) {
-    setResponseHeader(event, 'Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300')
-  } else {
-    setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  }
+  setResponseHeader(event, 'Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300')
 
   return mapRowToBlogPost(row)
 })

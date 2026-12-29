@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppHeader from '~/components/layout/AppHeader.vue'
 import AppFooter from '~/components/layout/AppFooter.vue'
+import FloatingAssistant from '~/components/ai/FloatingAssistant.vue'
 </script>
 
 <template>
@@ -10,5 +11,8 @@ import AppFooter from '~/components/layout/AppFooter.vue'
       <slot />
     </main>
     <AppFooter />
+    <ClientOnly>
+      <FloatingAssistant />
+    </ClientOnly>
   </div>
 </template>

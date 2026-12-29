@@ -6,6 +6,7 @@ import LanguageSelector from './LanguageSelector.vue'
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
+const { isAsleep, wakeUp } = useFloatingAssistant()
 const isMobileMenuOpen = ref(false)
 
 const scrollProgress = ref(0)
@@ -157,6 +158,25 @@ function closeMobileMenu() {
 
       <!-- Utility Controls & Actions -->
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <Transition name="nap">
+          <button
+            v-if="isAsleep"
+            type="button"
+            class="nap-btn"
+            :title="t('ai.floating.wake_up')"
+            :aria-label="t('ai.floating.wake_up')"
+            @click="wakeUp"
+          >
+            <img
+              src="/images/avatar.png"
+              alt="AI Assistant sleeping"
+              class="w-7 h-7 rounded-lg object-contain border border-default bg-muted/60 p-0.5"
+            />
+            <i aria-hidden="true">Z</i>
+            <i aria-hidden="true">z</i>
+          </button>
+        </Transition>
+
         <LanguageSelector />
         <ColorSelector />
         <ThemeSelector />
@@ -266,3 +286,96 @@ function closeMobileMenu() {
     </USlideover>
   </header>
 </template>
+
+<style scoped>
+.nap-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 0.65rem;
+}
+
+.nap-btn:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+
+.nap-btn img {
+  transition: scale 0.3s cubic-bezier(0.2, 1.7, 0.4, 1);
+  display: block;
+}
+
+.nap-btn:hover img {
+  scale: 1.15;
+}
+
+.nap-btn i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.65rem;
+  line-height: 1;
+  color: var(--ui-primary);
+  opacity: 0;
+  position: absolute;
+  top: -0.15rem;
+  right: -0.15rem;
+  pointer-events: none;
+}
+
+.nap-btn i + i {
+  font-size: 0.5rem;
+  top: -0.4rem;
+  right: -0.45rem;
+}
+
+.nap-enter-from,
+.nap-leave-to {
+  opacity: 0;
+  scale: 0.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nap-enter-active {
+    transition: opacity 0.25s, scale 0.4s cubic-bezier(0.2, 1.7, 0.4, 1);
+  }
+
+  .nap-leave-active {
+    transition: opacity 0.2s, scale 0.2s;
+  }
+
+  .nap-btn img {
+    animation: nap-breathe 3.6s ease-in-out infinite;
+  }
+
+  @keyframes nap-breathe {
+    50% {
+      transform: scale(1.06);
+    }
+  }
+
+  .nap-btn i {
+    animation: nap-zed 3.6s ease-out infinite;
+  }
+
+  .nap-btn i + i {
+    animation-delay: 0.7s;
+  }
+
+  @keyframes nap-zed {
+    0% {
+      opacity: 0;
+      translate: -4px 6px;
+    }
+    40% {
+      opacity: 1;
+    }
+    90%,
+    100% {
+      opacity: 0;
+      translate: 3px -4px;
+    }
+  }
+}
+</style>

@@ -16,8 +16,6 @@
     "@iconify-json/simple-icons": "^1.2.105",
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "^10.8.0",
-    "isomorphic-dompurify": "^4.11.0",
-    "marked": "^18.4.4",
     "nuxt": "^4.7.1",
     "pg": "^8.23.1",
     "vue": "^3.5.13"

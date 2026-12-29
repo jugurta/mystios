@@ -281,6 +281,15 @@
       "projects": "Show me his key projects",
       "certifications": "Which certifications does he hold?",
       "contact": "How can I contact or hire him?"
+    },
+    "floating": {
+      "greeting": "Hi! Ask me anything about Jugurtha",
+      "open_aria": "Open AI assistant",
+      "hide_edge": "Hide at the edge",
+      "sleep": "Go to sleep",
+      "wake_up": "Wake up the AI assistant",
+      "expand_full": "Open full page",
+      "close": "Close"
     }
   }
 }
