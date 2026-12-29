@@ -7,6 +7,7 @@
 [![Vue 3](https://img.shields.io/badge/Vue.js-3.5-4FC08D?logo=vue.js&logoColor=white)](https://vuejs.org)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev)
 
 ---
 
@@ -22,9 +23,10 @@
   * Preferences stored in cookie + reactive state to eliminate flash on reload.
 * **Light / Dark / System Appearance Modes:**
   * Full dark mode support using `@nuxtjs/color-mode` integrated into Nuxt UI design tokens.
-* **Interactive AI Mode (`/en/ai`, `/fr/ai`):**
-  * 100% local, zero-API-key conversational assistant powered directly by structured portfolio data (`app/utils/portfolioAssistant.ts` & `app/components/ai/PortfolioAssistant.vue`).
+* **Interactive AI Mode (`/en/ai`, `/fr/ai`) & Floating Assistant:**
+  * 100% local, zero-API-key conversational assistant powered directly by structured portfolio data (`app/utils/portfolioAssistant.ts`, `app/components/ai/PortfolioAssistant.vue`, and `app/components/ai/FloatingAssistant.vue`).
   * Bilingual (EN/FR), accent-insensitive matching across companies, projects, technologies, certifications, articles, and contact details with starter prompts, rich inline cards, contextual follow-ups, and quick launchers in the header and hero.
+  * **Floating AI Assistant** available across the site (hidden on `/ai`): draggable bobbing avatar, greeting tooltip, shy edge-peek mode, glassmorphic auto-positioned chat panel, Escape-to-close, and sleeping wake-up indicator (`Z`/`z` animation) in the header via `useFloatingAssistant`.
 * **Interactive Game Mode (`/en/game`, `/fr/game`):**
   * 2D side-scrolling platformer resume (`PortfolioPlatformer.vue`) featuring playable career zones, tech collectibles, and dynamic canvas rendering.
 * **Multilingual Architecture (English & French):**
@@ -40,20 +42,24 @@
   * Real enterprise case studies (POPI, Sequoya, spikeelabs) and open-source references (Spring Boot 3 Clean Architecture WebFlux, Hexagonal Architecture, ApiFirstApp).
   * Verified Credly certification badges (Terraform, GCP, Datadog, Scrum, Redis).
   * Medium technical publications.
-* **Static Site Generation & GitHub Pages Ready:**
-  * Automated GitHub Actions CI/CD workflow (`.github/workflows/build.yml`) pre-configured for `jugurta.github.io`.
+* **CI/CD & GitHub Pages Ready:**
+  * Automated GitHub Actions CI/CD workflow (`.github/workflows/ci.yml`) running Vitest unit tests, Nuxt production build, Playwright E2E tests (with HTML report artifact), and automatic GitHub Pages deployment on pushes to `main` / `master`.
 
 ---
 
 ## 📁 Project Architecture
 
 ```text
+├── .github/
+│   └── workflows/
+│       └── ci.yml                        # GitHub Actions: unit tests, build, E2E & Pages deploy
 ├── app/
 │   ├── assets/
 │   │   └── css/
 │   │       └── main.css                  # Tailwind CSS v4 & @nuxt/ui imports
 │   ├── components/
 │   │   ├── ai/
+│   │   │   ├── FloatingAssistant.vue     # Draggable floating AI guide & chat panel
 │   │   │   └── PortfolioAssistant.vue    # Local bilingual AI chat interface
 │   │   ├── common/
 │   │   │   └── SectionHeading.vue        # Standardized section headings
@@ -78,6 +84,7 @@
 │   │       ├── ProjectCard.vue           # Card with mockups, tech badges, links
 │   │       └── ProjectModal.vue          # Lazy-loaded architecture overview dialog
 │   ├── composables/
+│   │   ├── useFloatingAssistant.ts       # Shared floating assistant state (open/shy/asleep)
 │   │   ├── usePortfolio.ts               # Typed data access
 │   │   └── useThemeCustomizer.ts         # Palette selection & cookie sync
 │   ├── data/
@@ -114,9 +121,13 @@
 │   ├── components/                       # Vue component tests
 │   ├── composables/                      # Composable unit tests
 │   ├── data/                             # Portfolio data & i18n integrity tests
+│   ├── e2e/                              # Playwright end-to-end tests
+│   │   ├── floating-assistant.spec.ts    # Floating assistant interactions (open/shy/sleep/Esc)
+│   │   └── portfolio.spec.ts             # Core routes & full-page AI assistant E2E tests
 │   └── utils/
 │       ├── readingTime.test.ts           # Reading time tests
 │       └── portfolioAssistant.test.ts    # AI Mode unit tests
+├── playwright.config.ts                  # Playwright E2E configuration
 ├── i18n/
 │   └── locales/
 │       ├── en.json                       # Comprehensive English dictionary
@@ -170,12 +181,28 @@ npm run preview
 ### Testing
 
 ```bash
-# Run the test suite once
+# Run unit & component tests once (Vitest)
 npm test
 
 # Run tests in watch mode
 npm run test:watch
+
+# Run Playwright E2E tests (requires a build in .output via `npm run build`)
+npm run test:e2e
+
+# Open Playwright UI mode
+npm run test:e2e:ui
 ```
+
+> First-time Playwright setup: run `npx playwright install chromium` once to download the browser binary.
+
+### CI/CD Pipeline
+
+The repository includes a GitHub Actions workflow at `.github/workflows/ci.yml` triggered on pushes and pull requests to `main` / `master` (plus manual `workflow_dispatch`):
+
+1. **Unit Tests & Build (`test-and-build`)** — Runs `npm ci`, `npm test`, and `npm run build`, then uploads `.output` as an artifact.
+2. **Playwright E2E Tests (`e2e`)** — Downloads `.output`, installs Chromium, runs `npm run test:e2e` against `npm run preview`, and uploads the Playwright HTML report on every run (`if: always()`).
+3. **Deploy to GitHub Pages (`deploy`)** — Runs on pushes to `main` / `master` after E2E passes; generates the static site (`npm run generate`) and deploys `.output/public` to GitHub Pages.
 
 ### Static Site Generation (GitHub Pages)
 

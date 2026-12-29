@@ -9,7 +9,9 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.164",
@@ -22,10 +24,19 @@
   },
   "devDependencies": {
     "@nuxt/test-utils": "^4.4.0",
+    "@playwright/test": "^1.66.1",
     "@types/pg": "^8.23.1",
     "@vue/test-utils": "^2.6.0",
     "happy-dom": "^21.0.4",
     "typescript": "^5.7.3",
     "vitest": "^5.1.2"
+  },
+  "optionalDependencies": {
+    "@oxc-parser/binding-linux-x64-gnu": "0.159.0",
+    "@oxc-transform/binding-linux-x64-gnu": "0.159.0",
+    "@rolldown/binding-linux-x64-gnu": "1.4.0",
+    "@rollup/rollup-linux-x64-gnu": "4.69.3",
+    "@tailwindcss/oxide-linux-x64-gnu": "4.3.5",
+    "lightningcss-linux-x64-gnu": "1.33.0"
   }
 }

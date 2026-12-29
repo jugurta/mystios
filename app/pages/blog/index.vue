@@ -78,17 +78,6 @@ function formatDate(dateStr: string | null) {
             {{ t('blog.subtitle') }}
           </p>
         </div>
-
-        <UButton
-          color="neutral"
-          variant="outline"
-          size="sm"
-          icon="i-lucide-pen-line"
-          :to="localePath('/admin')"
-          class="self-start sm:self-auto"
-        >
-          {{ t('blog.admin_console') }}
-        </UButton>
       </div>
 
       <!-- Search & Tag Filters -->

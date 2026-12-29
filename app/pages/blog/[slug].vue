@@ -77,9 +77,6 @@ useSeoMeta({
               <UIcon name="i-lucide-clock" class="w-3.5 h-3.5 text-primary" />
               {{ readingTime }} {{ t('blog.min_read') }}
             </span>
-            <UBadge v-if="!post.published" color="warning" variant="subtle" size="xs">
-              {{ t('admin.draft') }}
-            </UBadge>
           </div>
 
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-highlighted leading-tight">
