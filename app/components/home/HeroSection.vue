@@ -115,6 +115,17 @@ const { profile, certifications } = usePortfolio()
               rel="noopener noreferrer"
               aria-label="LinkedIn"
             />
+            <span class="h-4 w-px bg-default mx-1" />
+            <UButton
+              color="neutral"
+              variant="outline"
+              size="xs"
+              icon="i-lucide-file-text"
+              :to="localePath('/cv')"
+              class="font-mono"
+            >
+              {{ t('nav.cv') }}
+            </UButton>
             <UButton
               color="neutral"
               variant="ghost"

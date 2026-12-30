@@ -9,6 +9,8 @@
     "articles": "Articles",
     "game_experience": "Game Experience",
     "ai_mode": "AI Mode",
+    "cv": "CV",
+    "search": "Search",
     "contact": "Contact",
     "switch_lang": "Language",
     "theme": "Theme",
@@ -63,6 +65,10 @@
     "title": "Professional Experience",
     "subtitle": "Proven track record of architecting mission-critical platforms and delivering high-throughput production systems.",
     "current": "Current",
+    "filter_all": "All",
+    "filtered_by": "Filtered by",
+    "clear_filter": "Clear filter",
+    "no_matches": "No matching entries for this technology.",
     "kiabi": {
       "role": "Fullstack Web Developer",
       "desc": "Development and evolution of shopping cart and checkout funnel features within KIABI's e-commerce ecosystem, across both Frontend and Backend layers.",
@@ -258,7 +264,12 @@
     "summit_replay": "Play Again",
     "close": "Close",
     "achievements_label": "Key Achievements",
-    "technologies_label": "Technologies"
+    "technologies_label": "Technologies",
+    "best": "Best",
+    "best_score": "Best Score",
+    "new_best": "New Best Time!",
+    "mute": "Mute SFX",
+    "unmute": "Unmute SFX"
   },
   "ai": {
     "badge": "Interactive AI Assistant",
@@ -267,6 +278,10 @@
     "placeholder": "Ask about Kiabi, Java, Terraform, projects, certifications, or how to hire me...",
     "send": "Send",
     "clear": "Clear chat",
+    "copy_reply": "Copy",
+    "copied": "Copied",
+    "voice_start": "Speak your question",
+    "voice_stop": "Stop listening",
     "mode_classic": "Classic View",
     "mode_game": "Game Mode",
     "local_notice": "100% local & private — runs directly in your browser using structured portfolio data. No API key or external tracking.",
@@ -280,6 +295,7 @@
       "stack": "What is his main tech stack?",
       "projects": "Show me his key projects",
       "certifications": "Which certifications does he hold?",
+      "summary": "Summarize Jugurtha for a Java Lead role",
       "contact": "How can I contact or hire him?"
     },
     "floating": {
@@ -290,6 +306,172 @@
       "wake_up": "Wake up the AI assistant",
       "expand_full": "Open full page",
       "close": "Close"
+    }
+  },
+  "command": {
+    "placeholder": "Jump to a section, page, or action...",
+    "empty": "No matching commands.",
+    "group_navigation": "Navigation",
+    "group_modes": "Interactive Modes & CV",
+    "group_preferences": "Preferences",
+    "switch_to_fr": "Switch language to Français",
+    "switch_to_en": "Switch language to English",
+    "theme_light": "Switch to Light mode",
+    "theme_dark": "Switch to Dark mode"
+  },
+  "cv": {
+    "title": "Curriculum Vitae",
+    "subtitle": "ATS-friendly printable resume generated directly from portfolio data.",
+    "print_pdf": "Print / Save as PDF",
+    "back_home": "Back to Portfolio",
+    "summary_title": "Profile",
+    "experience_title": "Experience",
+    "skills_title": "Technical Skills",
+    "certifications_title": "Certifications",
+    "education_title": "Education",
+    "current": "Current"
+  },
+  "arch": {
+    "badge": "Architecture Blueprints",
+    "title": "Interactive Architecture Explorer",
+    "subtitle": "Click any layer to inspect responsibilities, trade-offs, connections, and production-inspired code snippets from my core engineering patterns.",
+    "back_home": "Back to Portfolio",
+    "select_layer_hint": "Select a layer to inspect its design and connections",
+    "responsibilities_label": "Key Responsibilities",
+    "tradeoff_label": "Design Decision & Trade-off",
+    "stack_label": "Technologies",
+    "code_label": "Reference Snippet",
+    "copy_code": "Copy",
+    "copied": "Copied",
+    "connected_to": "Connected to",
+    "cta_title": "Explore Interactive Architecture Blueprints",
+    "cta_desc": "Inspect Hexagonal Architecture, Reactive WebFlux + Kafka pipelines, and GCP/Terraform IaC layer by layer.",
+    "cta_button": "Open Blueprint Explorer",
+    "hexagonal": {
+      "title": "Hexagonal Architecture",
+      "subtitle": "Ports & Adapters keeping the Java 21 domain pure, testable, and decoupled from frameworks.",
+      "layers": {
+        "inbound": {
+          "name": "Inbound Adapters",
+          "role": "Driving Layer · REST / Events",
+          "summary": "Translates external HTTP requests (generated via OpenAPI) and Kafka messages into clean application commands without leaking transport details inward.",
+          "r1": "Validate payloads and authenticate callers at the system boundary.",
+          "r2": "Map DTOs to domain commands using MapStruct or static factories.",
+          "r3": "Return consistent HTTP status codes and problem-details responses.",
+          "tradeoff": "Contract-first OpenAPI adds minor spec upkeep up front, but eliminates frontend/backend drift and enables parallel delivery."
+        },
+        "application": {
+          "name": "Application Core",
+          "role": "Use Cases · Ports",
+          "summary": "Orchestrates business workflows through explicit inbound use-case interfaces and outbound repository/messaging ports.",
+          "r1": "Coordinate domain aggregates, transactions, and outbound port calls.",
+          "r2": "Emit domain events only after durable persistence succeeds.",
+          "r3": "Stay 100% unit-testable with lightweight in-memory fakes.",
+          "tradeoff": "More interfaces and mapping boilerplate than a layered CRUD app, repaid many times over when swapping brokers or databases."
+        },
+        "domain": {
+          "name": "Pure Domain Model",
+          "role": "Core Business Rules",
+          "summary": "Framework-free Java 21 records, value objects, and aggregates that enforce invariants directly inside constructors and domain methods.",
+          "r1": "Model immutable state with Java records and explicit value objects.",
+          "r2": "Reject invalid states early with domain-specific exceptions.",
+          "r3": "Carry zero Spring, JPA, or serialization annotations.",
+          "tradeoff": "Keeping the domain annotation-free requires separate persistence entities, but protects core logic from framework upgrades."
+        },
+        "outbound": {
+          "name": "Outbound Adapters",
+          "role": "Driven Layer · DB / Cache / ArchUnit",
+          "summary": "Implements outbound ports using PostgreSQL (JPA/R2DBC), Redis, or external APIs, while ArchUnit enforces dependency rules automatically in CI.",
+          "r1": "Translate domain objects into SQL entities, cache entries, or HTTP calls.",
+          "r2": "Verify adapter behavior against real engines via Testcontainers.",
+          "r3": "Block accidental domain-to-infrastructure imports with ArchUnit tests.",
+          "tradeoff": "ArchUnit rules fail fast in CI and take seconds to run, preventing architectural erosion across large multi-developer teams."
+        }
+      }
+    },
+    "reactive": {
+      "title": "Reactive Event-Driven Pipeline",
+      "subtitle": "Non-blocking Spring WebFlux, Kafka streaming, Redis caching, and end-to-end observability.",
+      "layers": {
+        "edge": {
+          "name": "Reactive Edge & API",
+          "role": "WebFlux · Netty · Backpressure",
+          "summary": "Serves high-concurrency APIs and Server-Sent Events on a small Netty event-loop thread pool with explicit timeouts, retries, and backpressure.",
+          "r1": "Avoid blocking calls on event-loop threads to preserve low tail latency.",
+          "r2": "Apply bounded timeouts and exponential backoff retries on upstream calls.",
+          "r3": "Enforce rate limits, OAuth2/JWT, and routing policies at the API gateway.",
+          "tradeoff": "Reactive stacks have a steeper debugging curve than MVC, so they shine best on I/O-bound, high-fan-out services rather than simple CRUD."
+        },
+        "streaming": {
+          "name": "Event Streaming Backbone",
+          "role": "Apache Kafka · Connect · DLQ",
+          "summary": "Decouples producers and consumers through partitioned Kafka topics, declarative Kafka Connect pipelines, and dead-letter queues for poison messages.",
+          "r1": "Commit offsets only after downstream processing succeeds or hits a DLQ.",
+          "r2": "Design event schemas for backward compatibility and safe replay.",
+          "r3": "Bound concurrency with flatMap prefetch to prevent consumer overload.",
+          "tradeoff": "Eventual consistency replaces distributed transactions — requiring idempotent consumers and clear replay runbooks."
+        },
+        "storage": {
+          "name": "Distributed Cache & Store",
+          "role": "Redis · R2DBC PostgreSQL",
+          "summary": "Pairs reactive Redis cache-aside reads with non-blocking R2DBC PostgreSQL persistence to absorb read spikes without exhausting connections.",
+          "r1": "Serve hot catalog/stock reads from Redis with explicit TTLs.",
+          "r2": "Persist authoritative state reactively via R2DBC connection pools.",
+          "r3": "Track processed event IDs for idempotent, duplicate-safe writes.",
+          "tradeoff": "Adding Redis cuts P95 database latency dramatically, at the cost of explicit invalidation strategy and TTL tuning."
+        },
+        "observability": {
+          "name": "Observability & SLOs",
+          "role": "Datadog · OpenTelemetry · Micrometer",
+          "summary": "Propagates trace context across HTTP and Kafka headers so latency bottlenecks, consumer lag, and error budgets are visible in real time.",
+          "r1": "Export golden-signal metrics (latency, traffic, errors, saturation).",
+          "r2": "Correlate structured JSON logs with trace and span IDs.",
+          "r3": "Alert on SLO burn rate and Kafka consumer lag instead of noisy CPU spikes.",
+          "tradeoff": "100% trace sampling is ideal in staging or low-volume flows; production high-throughput services switch to tail-based or probabilistic sampling."
+        }
+      }
+    },
+    "gcp": {
+      "title": "Cloud-Native GCP & Terraform IaC",
+      "subtitle": "Reproducible infrastructure, automated quality gates, GKE autoscaling, and managed services.",
+      "layers": {
+        "cicd": {
+          "name": "CI/CD & Quality Gates",
+          "role": "GitLab CI · SonarQube · Buildx",
+          "summary": "Automates every commit through unit/integration tests, SonarQube quality gates, container image builds, and reviewed Terraform plans.",
+          "r1": "Block merges when tests, coverage, or SonarQube gates fail.",
+          "r2": "Generate reproducible, signed container images tagged by commit SHA.",
+          "r3": "Run terraform plan in merge requests before applying in production.",
+          "tradeoff": "Strict quality gates slow trivial hotfixes slightly, but prevent costly production regressions and drift."
+        },
+        "terraform": {
+          "name": "Modular Terraform IaC",
+          "role": "GCS Remote State · Least Privilege",
+          "summary": "Provisions GCP networking, IAM service accounts, GKE clusters, and databases through versioned Terraform modules backed by locked remote state.",
+          "r1": "Isolate dev, staging, and prod state files with strict IAM boundaries.",
+          "r2": "Encapsulate security baselines (private IPs, labels, IAM) in modules.",
+          "r3": "Grant workloads only the minimal roles required (least privilege).",
+          "tradeoff": "Modular Terraform adds initial scaffolding overhead, but makes spinning up consistent new environments predictable and auditable."
+        },
+        "gke": {
+          "name": "GKE & Container Runtime",
+          "role": "Kubernetes · HPA · Probes",
+          "summary": "Runs stateless Java/Node workloads in hardened containers with readiness/liveness probes, resource limits, and horizontal pod autoscaling.",
+          "r1": "Scale pods automatically based on CPU or custom traffic metrics.",
+          "r2": "Use non-root distroless or slim base images to reduce attack surface.",
+          "r3": "Configure graceful shutdown and zero-downtime rolling updates.",
+          "tradeoff": "GKE gives maximum orchestration control for multi-service platforms; simpler single APIs can reduce ops overhead using Cloud Run."
+        },
+        "managed": {
+          "name": "Managed GCP Services",
+          "role": "Cloud SQL · Pub/Sub · Secret Manager",
+          "summary": "Offloads stateful operations to regional Cloud SQL (with PITR backups), Pub/Sub messaging, and Secret Manager so teams focus on product logic.",
+          "r1": "Enable regional high availability and point-in-time recovery on Cloud SQL.",
+          "r2": "Inject runtime secrets securely from Secret Manager instead of env files.",
+          "r3": "Integrate metrics and uptime checks directly into Cloud Monitoring.",
+          "tradeoff": "Managed services cost slightly more per unit than self-hosted VMs, but eliminate patching, failover, and backup toil."
+        }
+      }
     }
   }
 }

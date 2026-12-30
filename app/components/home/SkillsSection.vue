@@ -2,6 +2,7 @@
 import SectionHeading from '~/components/common/SectionHeading.vue'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { skillGroups } = usePortfolio()
 
 const activeGroupId = ref<string>('all')
@@ -87,6 +88,34 @@ const filteredGroups = computed(() => {
             </UBadge>
           </div>
         </div>
+      </div>
+
+      <!-- Architecture Blueprint Explorer CTA -->
+      <div class="mt-10 rounded-2xl border border-primary/25 bg-primary/5 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-xl">
+          <div class="flex items-center gap-2 text-primary">
+            <UIcon name="i-lucide-layers" class="w-4 h-4" />
+            <span class="text-xs font-mono font-bold uppercase tracking-wider">{{ t('arch.badge') }}</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-highlighted">
+            {{ t('arch.cta_title') }}
+          </h3>
+          <p class="text-xs sm:text-sm text-muted">
+            {{ t('arch.cta_desc') }}
+          </p>
+        </div>
+
+        <UButton
+          color="primary"
+          variant="solid"
+          size="md"
+          icon="i-lucide-arrow-right"
+          trailing
+          :to="localePath('/architecture')"
+          class="shrink-0"
+        >
+          {{ t('arch.cta_button') }}
+        </UButton>
       </div>
     </UContainer>
   </section>

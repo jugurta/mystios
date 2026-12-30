@@ -3,6 +3,13 @@ import SectionHeading from '~/components/common/SectionHeading.vue'
 
 const { t } = useI18n()
 const { experiences } = usePortfolio()
+const { activeTech, setTechFilter, clearTechFilter, matchesTech } = useTechFilter()
+
+const quickFilters = ['Java', 'Spring Boot', 'WebFlux', 'Kafka', 'PostgreSQL', 'Redis', 'Terraform', 'GCP', 'React']
+
+const filteredExperiences = computed(() =>
+  experiences.filter(item => matchesTech(item.technologies))
+)
 </script>
 
 <template>
@@ -14,9 +21,50 @@ const { experiences } = usePortfolio()
         :subtitle="t('exp.subtitle')"
       />
 
+      <!-- Shared Career & Projects Tech Filter Bar -->
+      <div class="flex flex-wrap items-center gap-2 mb-8">
+        <button
+          type="button"
+          :class="[
+            'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono transition-all border cursor-pointer',
+            !activeTech
+              ? 'bg-primary text-white border-primary shadow-sm'
+              : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
+          ]"
+          @click="clearTechFilter"
+        >
+          {{ t('exp.filter_all') }}
+        </button>
+
+        <button
+          v-for="tech in quickFilters"
+          :key="tech"
+          type="button"
+          :class="[
+            'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono transition-all border cursor-pointer',
+            activeTech?.toLowerCase() === tech.toLowerCase()
+              ? 'bg-primary text-white border-primary shadow-sm'
+              : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
+          ]"
+          @click="setTechFilter(tech)"
+        >
+          {{ tech }}
+        </button>
+
+        <button
+          v-if="activeTech"
+          type="button"
+          class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-mono text-primary hover:underline cursor-pointer"
+          @click="clearTechFilter"
+        >
+          <UIcon name="i-lucide-x" class="w-3 h-3" />
+          {{ t('exp.clear_filter') }} ({{ filteredExperiences.length }})
+        </button>
+      </div>
+
       <div class="relative space-y-8 before:absolute before:inset-0 before:left-3.5 sm:before:left-5 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary/60 before:via-default before:to-default">
         <div
-          v-for="(item, index) in experiences"
+          v-for="item in filteredExperiences"
           :key="item.id"
           class="relative flex items-start gap-4 sm:gap-6"
         >
@@ -86,22 +134,35 @@ const { experiences } = usePortfolio()
               </div>
             </div>
 
-            <!-- Tech Stack Badges -->
+            <!-- Interactive Tech Stack Badges -->
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-default">
-              <UBadge
+              <button
                 v-for="tech in item.technologies"
                 :key="tech"
-                color="neutral"
-                variant="subtle"
-                size="sm"
-                class="font-mono text-[11px]"
+                type="button"
+                class="cursor-pointer"
+                @click="setTechFilter(tech)"
               >
-                {{ tech }}
-              </UBadge>
+                <UBadge
+                  :color="activeTech && tech.toLowerCase().includes(activeTech.toLowerCase()) ? 'primary' : 'neutral'"
+                  :variant="activeTech && tech.toLowerCase().includes(activeTech.toLowerCase()) ? 'solid' : 'subtle'"
+                  size="sm"
+                  class="font-mono text-[11px] hover:border-primary/50"
+                >
+                  {{ tech }}
+                </UBadge>
+              </button>
             </div>
           </div>
         </div>
       </div>
+
+      <p
+        v-if="filteredExperiences.length === 0"
+        class="text-sm text-muted text-center py-10 font-mono"
+      >
+        {{ t('exp.no_matches') }}
+      </p>
     </UContainer>
   </section>
 </template>

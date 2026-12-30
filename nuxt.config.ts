@@ -11,6 +11,13 @@ export default defineNuxtConfig({
     ...(process.env.VITEST ? ['@nuxt/test-utils/module'] : [])
   ],
   css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      plausibleDomain: '',
+      umamiWebsiteId: '',
+      umamiSrc: 'https://cloud.umami.is/script.js'
+    }
+  },
   icon: {
     clientBundle: {
       scan: true,
@@ -50,6 +57,16 @@ export default defineNuxtConfig({
         'lucide:bot',
         'lucide:trash-2',
         'lucide:layout-list',
+        'lucide:search',
+        'lucide:printer',
+        'lucide:file-text',
+        'lucide:mic',
+        'lucide:mic-off',
+        'lucide:volume-2',
+        'lucide:volume-x',
+        'lucide:timer',
+        'lucide:trophy',
+        'lucide:x',
         'simple-icons:github',
         'simple-icons:linkedin',
         'simple-icons:medium'
@@ -121,7 +138,7 @@ export default defineNuxtConfig({
   nitro: {
     compressPublicAssets: true,
     prerender: {
-      routes: ['/', '/en', '/fr', '/en/projects', '/fr/projects', '/en/game', '/fr/game', '/en/ai', '/fr/ai']
+      routes: ['/', '/en', '/fr', '/en/projects', '/fr/projects', '/en/game', '/fr/game', '/en/ai', '/fr/ai', '/en/cv', '/fr/cv', '/en/architecture', '/fr/architecture']
     }
   }
 })

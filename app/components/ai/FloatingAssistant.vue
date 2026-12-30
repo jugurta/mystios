@@ -30,8 +30,64 @@ const starterPrompts = computed(() => [
   t('ai.prompts.stack'),
   t('ai.prompts.projects'),
   t('ai.prompts.certifications'),
+  t('ai.prompts.summary'),
   t('ai.prompts.contact')
 ])
+
+const copiedMessageId = ref<number | null>(null)
+async function copyReply(msg: ChatMessage) {
+  try {
+    await navigator.clipboard.writeText(msg.text.replace(/\*\*/g, ''))
+    copiedMessageId.value = msg.id
+    setTimeout(() => {
+      if (copiedMessageId.value === msg.id) copiedMessageId.value = null
+    }, 2000)
+  } catch {
+    // ignore clipboard errors
+  }
+}
+
+const voiceSupported = ref(false)
+const isListening = ref(false)
+let recognition: any = null
+
+function toggleVoice() {
+  if (!voiceSupported.value) return
+  if (isListening.value) {
+    recognition?.stop()
+    isListening.value = false
+    return
+  }
+  const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+  if (!SpeechRec) return
+  recognition = new SpeechRec()
+  recognition.lang = locale.value === 'fr' ? 'fr-FR' : 'en-US'
+  recognition.interimResults = false
+  recognition.maxAlternatives = 1
+  recognition.onresult = (event: any) => {
+    const transcript = event?.results?.[0]?.[0]?.transcript
+    if (transcript) {
+      input.value = transcript
+      sendMessage(transcript)
+    }
+  }
+  recognition.onerror = () => {
+    isListening.value = false
+  }
+  recognition.onend = () => {
+    isListening.value = false
+  }
+  isListening.value = true
+  recognition.start()
+}
+
+function isInternalRoute(url?: string, external?: boolean): boolean {
+  return Boolean(url && !external && !url.startsWith('mailto:'))
+}
+
+function onInternalCardClick() {
+  close()
+}
 
 const latestAssistantId = computed(() => {
   for (let i = messages.value.length - 1; i >= 0; i--) {
@@ -245,6 +301,7 @@ watch(isShy, (val) => {
 })
 
 onMounted(() => {
+  voiceSupported.value = typeof window !== 'undefined' && Boolean((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)
   window.addEventListener('keydown', onKeyDown)
   window.addEventListener('resize', updatePlacement, { passive: true })
   greetShowTimer = setTimeout(() => {
@@ -452,8 +509,20 @@ onBeforeUnmount(() => {
                   <p v-if="msg.role === 'user'" class="whitespace-pre-wrap">
                     {{ msg.text }}
                   </p>
-                  <!-- eslint-disable-next-line vue/no-v-html -->
-                  <div v-else v-html="formatMessage(msg.text)" />
+                  <div v-else class="space-y-1.5">
+                    <!-- eslint-disable-next-line vue/no-v-html -->
+                    <div v-html="formatMessage(msg.text)" />
+                    <div class="flex justify-end">
+                      <button
+                        type="button"
+                        class="inline-flex items-center gap-1 text-[10px] font-mono text-muted hover:text-primary transition-colors cursor-pointer"
+                        @click="copyReply(msg)"
+                      >
+                        <UIcon :name="copiedMessageId === msg.id ? 'i-lucide-check' : 'i-lucide-copy'" class="w-2.5 h-2.5" />
+                        <span>{{ copiedMessageId === msg.id ? t('ai.copied') : t('ai.copy_reply') }}</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 <!-- Compact Single-Column Cards -->
@@ -475,8 +544,17 @@ onBeforeUnmount(() => {
                           {{ card.subtitle }}
                         </p>
                       </div>
+                      <NuxtLink
+                        v-if="isInternalRoute(card.url, card.external)"
+                        :to="localePath(card.url!)"
+                        class="shrink-0 text-primary hover:opacity-80 p-0.5"
+                        :aria-label="card.title"
+                        @click="onInternalCardClick"
+                      >
+                        <UIcon name="i-lucide-arrow-right" class="w-3 h-3" />
+                      </NuxtLink>
                       <a
-                        v-if="card.url"
+                        v-else-if="card.url"
                         :href="card.url"
                         :target="card.external ? '_blank' : undefined"
                         :rel="card.external ? 'noopener noreferrer' : undefined"
@@ -547,6 +625,17 @@ onBeforeUnmount(() => {
               class="flex-1"
               :disabled="isThinking"
               autocomplete="off"
+            />
+            <UButton
+              v-if="voiceSupported"
+              type="button"
+              :color="isListening ? 'error' : 'neutral'"
+              :variant="isListening ? 'solid' : 'outline'"
+              size="sm"
+              :icon="isListening ? 'i-lucide-mic-off' : 'i-lucide-mic'"
+              :aria-label="isListening ? t('ai.voice_stop') : t('ai.voice_start')"
+              class="cursor-pointer shrink-0"
+              @click="toggleVoice"
             />
             <UButton
               type="submit"

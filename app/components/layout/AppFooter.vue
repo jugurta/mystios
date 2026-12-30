@@ -8,7 +8,7 @@ function scrollToTop() {
 </script>
 
 <template>
-  <footer class="border-t border-default bg-muted/20 py-12 transition-colors">
+  <footer class="border-t border-default bg-muted/20 py-12 transition-colors print:hidden">
     <UContainer class="space-y-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-default">
         <div class="space-y-2">

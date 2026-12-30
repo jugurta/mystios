@@ -9,6 +9,8 @@
     "articles": "Articles",
     "game_experience": "Expérience Jeu",
     "ai_mode": "Mode IA",
+    "cv": "CV",
+    "search": "Rechercher",
     "contact": "Contact",
     "switch_lang": "Langue",
     "theme": "Thème",
@@ -63,6 +65,10 @@
     "title": "Expérience Professionnelle",
     "subtitle": "Une solide expérience dans la conception d'architectures stratégiques et la livraison de plateformes critiques à fort trafic.",
     "current": "Actuel",
+    "filter_all": "Tout",
+    "filtered_by": "Filtré par",
+    "clear_filter": "Effacer le filtre",
+    "no_matches": "Aucun résultat pour cette technologie.",
     "kiabi": {
       "role": "Développeur Web Fullstack",
       "desc": "Développement et évolution des fonctionnalités liées au panier et au tunnel de commande au sein de l'écosystème e-commerce de KIABI, avec une intervention sur les couches Frontend et Backend.",
@@ -258,7 +264,12 @@
     "summit_replay": "Rejouer",
     "close": "Fermer",
     "achievements_label": "Réalisations clés",
-    "technologies_label": "Technologies"
+    "technologies_label": "Technologies",
+    "best": "Record",
+    "best_score": "Meilleur score",
+    "new_best": "Nouveau record !",
+    "mute": "Couper le son",
+    "unmute": "Activer le son"
   },
   "ai": {
     "badge": "Assistant IA Interactif",
@@ -267,6 +278,10 @@
     "placeholder": "Posez une question sur Kiabi, Java, Terraform, les projets, certifications ou contact...",
     "send": "Envoyer",
     "clear": "Effacer",
+    "copy_reply": "Copier",
+    "copied": "Copié",
+    "voice_start": "Poser une question à la voix",
+    "voice_stop": "Arrêter l'écoute",
     "mode_classic": "Vue Classique",
     "mode_game": "Mode Jeu",
     "local_notice": "100 % local et privé — exécuté directement dans votre navigateur à partir des données du portfolio. Aucune clé API requise.",
@@ -280,6 +295,7 @@
       "stack": "Quelle est sa stack principale ?",
       "projects": "Montre-moi ses projets clés",
       "certifications": "Quelles certifications possède-t-il ?",
+      "summary": "Résume Jugurtha pour un poste Java Lead",
       "contact": "Comment le contacter ou le recruter ?"
     },
     "floating": {
@@ -290,6 +306,172 @@
       "wake_up": "Réveiller l'assistant IA",
       "expand_full": "Ouvrir en plein écran",
       "close": "Fermer"
+    }
+  },
+  "command": {
+    "placeholder": "Aller vers une section, page ou action...",
+    "empty": "Aucune commande correspondante.",
+    "group_navigation": "Navigation",
+    "group_modes": "Modes Interactifs & CV",
+    "group_preferences": "Préférences",
+    "switch_to_fr": "Passer en Français",
+    "switch_to_en": "Passer en English",
+    "theme_light": "Passer en mode Clair",
+    "theme_dark": "Passer en mode Sombre"
+  },
+  "cv": {
+    "title": "Curriculum Vitae",
+    "subtitle": "CV imprimable et compatible ATS généré directement depuis les données du portfolio.",
+    "print_pdf": "Imprimer / Enregistrer en PDF",
+    "back_home": "Retour au Portfolio",
+    "summary_title": "Profil",
+    "experience_title": "Expériences",
+    "skills_title": "Compétences Techniques",
+    "certifications_title": "Certifications",
+    "education_title": "Formation",
+    "current": "Actuel"
+  },
+  "arch": {
+    "badge": "Plans d'Architecture",
+    "title": "Explorateur d'Architecture Interactif",
+    "subtitle": "Cliquez sur chaque couche pour explorer ses responsabilités, compromis, connexions et extraits de code inspirés de mes architectures en production.",
+    "back_home": "Retour au Portfolio",
+    "select_layer_hint": "Sélectionnez une couche pour inspecter son rôle et ses connexions",
+    "responsibilities_label": "Responsabilités Clés",
+    "tradeoff_label": "Décision & Compromis Technique",
+    "stack_label": "Technologies",
+    "code_label": "Extrait de Référence",
+    "copy_code": "Copier",
+    "copied": "Copié",
+    "connected_to": "Connecté à",
+    "cta_title": "Explorer les Plans d'Architecture Interactifs",
+    "cta_desc": "Inspectez couche par couche l'Architecture Hexagonale, le pipeline Réactif WebFlux + Kafka et l'IaC GCP/Terraform.",
+    "cta_button": "Ouvrir l'Explorateur",
+    "hexagonal": {
+      "title": "Architecture Hexagonale",
+      "subtitle": "Ports & Adaptateurs pour garder le domaine Java 21 pur, testable et découplé des frameworks.",
+      "layers": {
+        "inbound": {
+          "name": "Adaptateurs Entrants",
+          "role": "Couche Driving · REST / Événements",
+          "summary": "Traduit les requêtes HTTP (générées via OpenAPI) et messages Kafka en commandes applicatives propres sans faire fuiter les détails de transport.",
+          "r1": "Valider les payloads et authentifier les appelants à la frontière du système.",
+          "r2": "Mapper les DTO vers les commandes métier via MapStruct ou des fabriques statiques.",
+          "r3": "Retourner des codes HTTP cohérents et des erreurs normalisées.",
+          "tradeoff": "L'approche Contract-first OpenAPI demande un léger effort initial, mais évite les dérives front/back et permet de développer en parallèle."
+        },
+        "application": {
+          "name": "Cœur Applicatif",
+          "role": "Cas d'Usage · Ports",
+          "summary": "Orchestre les flux métier via des interfaces de cas d'usage entrantes et des ports sortants (persistance, messagerie).",
+          "r1": "Coordonner les agrégats métier, transactions et appels aux ports sortants.",
+          "r2": "Émettre les événements métier uniquement après une persistance réussie.",
+          "r3": "Rester 100 % testable unitairement avec de simples doubles en mémoire.",
+          "tradeoff": "Plus d'interfaces et de mapping qu'une application CRUD classique, largement rentabilisé lors du changement de broker ou de base de données."
+        },
+        "domain": {
+          "name": "Modèle de Domaine Pur",
+          "role": "Règles Métier Centrales",
+          "summary": "Records Java 21, objets-valeur et agrégats sans aucun framework, garantissant les invariants métier directement dans les constructeurs.",
+          "r1": "Modéliser un état immuable avec des records et objets-valeur explicites.",
+          "r2": "Rejeter les états invalides tôt via des exceptions métier dédiées.",
+          "r3": "Zéro annotation Spring, JPA ou de sérialisation.",
+          "tradeoff": "Un domaine sans annotations impose des entités de persistance séparées, mais protège la logique métier lors des montées de version."
+        },
+        "outbound": {
+          "name": "Adaptateurs Sortants",
+          "role": "Couche Driven · BDD / Cache / ArchUnit",
+          "summary": "Implémente les ports sortants avec PostgreSQL (JPA/R2DBC), Redis ou des APIs externes, tandis qu'ArchUnit vérifie les règles de dépendance en CI.",
+          "r1": "Convertir les objets métier en entités SQL, entrées de cache ou appels HTTP.",
+          "r2": "Valider les adaptateurs sur de vrais moteurs via Testcontainers.",
+          "r3": "Bloquer tout import accidentel du domaine vers l'infrastructure grâce à ArchUnit.",
+          "tradeoff": "Les règles ArchUnit échouent rapidement en CI en quelques secondes et empêchent l'érosion architecturale en équipe."
+        }
+      }
+    },
+    "reactive": {
+      "title": "Pipeline Réactif & Événementiel",
+      "subtitle": "Spring WebFlux non-bloquant, streaming Kafka, cache Redis et observabilité de bout en bout.",
+      "layers": {
+        "edge": {
+          "name": "Couche Edge & API Réactive",
+          "role": "WebFlux · Netty · Backpressure",
+          "summary": "Expose des APIs à forte concurrence et des flux Server-Sent Events sur un pool Netty réduit avec timeouts, retries et backpressure explicites.",
+          "r1": "Éviter tout appel bloquant sur les threads event-loop pour préserver la latence.",
+          "r2": "Appliquer des timeouts bornés et un backoff exponentiel sur les appels amont.",
+          "r3": "Gérer rate limiting, OAuth2/JWT et routage au niveau de l'API gateway.",
+          "tradeoff": "La stack réactive a une courbe d'apprentissage plus raide que MVC : idéale pour les services I/O-bound à fort trafic plutôt que le CRUD simple."
+        },
+        "streaming": {
+          "name": "Backbone de Streaming",
+          "role": "Apache Kafka · Connect · DLQ",
+          "summary": "Découple producteurs et consommateurs via des topics Kafka partitionnés, Kafka Connect et des dead-letter queues pour isoler les messages en erreur.",
+          "r1": "Acquitter les offsets uniquement après traitement réussi ou envoi en DLQ.",
+          "r2": "Concevoir des schémas rétrocompatibles permettant le rejeu sécurisé.",
+          "r3": "Limiter la concurrence via le prefetch de flatMap pour éviter la surcharge.",
+          "tradeoff": "La cohérence éventuelle remplace les transactions distribuées — nécessitant des consommateurs idempotents et des runbooks de rejeu clairs."
+        },
+        "storage": {
+          "name": "Cache & Stockage Distribué",
+          "role": "Redis · R2DBC PostgreSQL",
+          "summary": "Combine le cache-aside Redis réactif et la persistance non-bloquante R2DBC PostgreSQL pour absorber les pics de lecture.",
+          "r1": "Servir les lectures chaudes depuis Redis avec des TTL explicites.",
+          "r2": "Persister l'état de référence de manière réactive via les pools R2DBC.",
+          "r3": "Tracer les IDs d'événements traités pour garantir l'idempotence.",
+          "tradeoff": "Redis réduit fortement la latence P95 en lecture, au prix d'une stratégie d'invalidation et d'un réglage précis des TTL."
+        },
+        "observability": {
+          "name": "Observabilité & SLOs",
+          "role": "Datadog · OpenTelemetry · Micrometer",
+          "summary": "Propage le contexte de trace entre les en-têtes HTTP et Kafka afin de visualiser latences, consumer lag et budgets d'erreur en temps réel.",
+          "r1": "Exporter les golden signals (latence, trafic, erreurs, saturation).",
+          "r2": "Corréler les logs JSON structurés avec les IDs de trace et de span.",
+          "r3": "Alerter sur la consommation du SLO et le lag Kafka plutôt que sur le CPU brut.",
+          "tradeoff": "Un échantillonnage à 100 % est parfait en staging ; en production à fort débit, on privilégie l'échantillonnage probabiliste ou tail-based."
+        }
+      }
+    },
+    "gcp": {
+      "title": "Cloud-Native GCP & Terraform IaC",
+      "subtitle": "Infrastructure reproductible, quality gates automatisées, autoscaling GKE et services managés.",
+      "layers": {
+        "cicd": {
+          "name": "CI/CD & Quality Gates",
+          "role": "GitLab CI · SonarQube · Buildx",
+          "summary": "Automatise chaque commit via tests unitaires/intégration, quality gates SonarQube, build d'images Docker et plans Terraform revus.",
+          "r1": "Bloquer les merges si les tests, la couverture ou SonarQube échouent.",
+          "r2": "Produire des images conteneur reproductibles taguées par SHA de commit.",
+          "r3": "Exécuter terraform plan dans chaque merge request avant la mise en prod.",
+          "tradeoff": "Des gates strictes ralentissent légèrement un hotfix trivial, mais évitent des régressions coûteuses et la dérive d'infrastructure."
+        },
+        "terraform": {
+          "name": "IaC Terraform Modulaire",
+          "role": "State GCS · Moindre Privilège",
+          "summary": "Provisionne réseau GCP, comptes de service IAM, clusters GKE et bases de données via des modules Terraform versionnés et un state distant verrouillé.",
+          "r1": "Isoler les states dev, staging et prod avec des frontières IAM strictes.",
+          "r2": "Encapsuler les bonnes pratiques sécurité (IP privées, labels, IAM) dans des modules.",
+          "r3": "Attribuer uniquement les rôles IAM strictement nécessaires (moindre privilège).",
+          "tradeoff": "Terraform modulaire demande plus de structure au départ, mais rend la création de nouveaux environnements fiable et auditable."
+        },
+        "gke": {
+          "name": "GKE & Runtime Conteneur",
+          "role": "Kubernetes · HPA · Probes",
+          "summary": "Exécute des services Java/Node stateless dans des conteneurs durcis avec probes readiness/liveness, limites ressources et autoscaling HPA.",
+          "r1": "Adapter automatiquement le nombre de pods selon le CPU ou des métriques métier.",
+          "r2": "Utiliser des images non-root slim ou distroless pour réduire la surface d'attaque.",
+          "r3": "Configurer l'arrêt gracieux et les déploiements rolling sans interruption.",
+          "tradeoff": "GKE offre un contrôle maximal pour des plateformes multi-services ; une API unique simple gagnera en simplicité sur Cloud Run."
+        },
+        "managed": {
+          "name": "Services Managés GCP",
+          "role": "Cloud SQL · Pub/Sub · Secret Manager",
+          "summary": "Délègue l'exploitation à Cloud SQL régional (sauvegardes PITR), Pub/Sub et Secret Manager pour concentrer l'équipe sur le produit.",
+          "r1": "Activer la haute disponibilité régionale et la restauration PITR sur Cloud SQL.",
+          "r2": "Injecter les secrets depuis Secret Manager plutôt que via des fichiers .env.",
+          "r3": "Centraliser métriques et checks de disponibilité dans Cloud Monitoring.",
+          "tradeoff": "Les services managés coûtent un peu plus cher à l'unité que des VMs auto-gérées, mais suppriment la charge de patching et de sauvegarde."
+        }
+      }
     }
   }
 }

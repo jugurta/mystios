@@ -37,4 +37,40 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/game" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/game" />
   </url>
+  <url>
+    <loc>https://mystios.vercel.app/en/ai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystios.vercel.app/en/ai" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/ai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/ai" />
+  </url>
+  <url>
+    <loc>https://mystios.vercel.app/fr/ai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystios.vercel.app/en/ai" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/ai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/ai" />
+  </url>
+  <url>
+    <loc>https://mystios.vercel.app/en/cv</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystios.vercel.app/en/cv" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/cv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/cv" />
+  </url>
+  <url>
+    <loc>https://mystios.vercel.app/fr/cv</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystios.vercel.app/en/cv" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/cv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/cv" />
+  </url>
+  <url>
+    <loc>https://mystios.vercel.app/en/architecture</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystios.vercel.app/en/architecture" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/architecture" />
+  </url>
+  <url>
+    <loc>https://mystios.vercel.app/fr/architecture</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystios.vercel.app/en/architecture" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystios.vercel.app/fr/architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystios.vercel.app/en/architecture" />
+  </url>
 </urlset>

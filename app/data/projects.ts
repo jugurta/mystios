@@ -19,7 +19,7 @@ export const projectsData: ProjectItem[] = [
     category: 'enterprise',
     clientOrOrg: 'Adeo Productions',
     descriptionKey: 'projects.popi.desc',
-    image: '/images/projects/popi.png',
+    image: '/images/projects/popi.webp',
     technologies: [
       'Java 17',
       'Spring Boot 3',
@@ -39,7 +39,7 @@ export const projectsData: ProjectItem[] = [
     category: 'enterprise',
     clientOrOrg: 'Adeo Services',
     descriptionKey: 'projects.sequoya.desc',
-    image: '/images/projects/sequoya.png',
+    image: '/images/projects/sequoya.webp',
     technologies: [
       'Java',
       'Spring Boot',
@@ -58,7 +58,7 @@ export const projectsData: ProjectItem[] = [
     category: 'enterprise',
     clientOrOrg: 'SpikEELabs',
     descriptionKey: 'projects.spikeelabs.desc',
-    image: '/images/projects/spikeelabs.png',
+    image: '/images/projects/spikeelabs.webp',
     technologies: [
       'Java',
       'Spring Cloud',

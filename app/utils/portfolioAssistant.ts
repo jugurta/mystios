@@ -47,18 +47,21 @@ function experienceToCard(exp: ExperienceItem, t: (key: string) => string): Assi
     title: `${t(exp.roleKey)} — ${exp.company}`,
     subtitle: `${exp.period} · ${exp.location}`,
     description: t(exp.descriptionKey),
-    badges: exp.technologies.slice(0, 6)
+    badges: exp.technologies.slice(0, 6),
+    url: '/#experience',
+    external: false
   }
 }
 
 function projectToCard(project: ProjectItem, t: (key: string) => string): AssistantCard {
+  const hasExternal = Boolean(project.githubUrl || project.liveUrl)
   return {
     title: project.title,
     subtitle: `${project.clientOrOrg || project.category} · ${project.category}`,
     description: t(project.descriptionKey),
     badges: project.technologies.slice(0, 6),
-    url: project.githubUrl || project.liveUrl,
-    external: Boolean(project.githubUrl || project.liveUrl)
+    url: project.githubUrl || project.liveUrl || '/projects',
+    external: hasExternal
   }
 }
 
@@ -144,6 +147,55 @@ export function generateAssistantReply(
     }
   }
 
+  // 2b. Recruiter / CV Summary export
+  if (/(summarize|summary|synthese|resume|cv|pitch|recruiter|recruteur|fiche|java lead|brief|export)/.test(q)) {
+    const currentExp = experiencesData.find(e => e.current) || experiencesData[0]!
+    const topCerts = certificationsData.slice(0, 4).map(c => c.title).join(', ')
+    const keyProjects = projectsData.filter(p => p.featured).map(p => p.title.split('—')[0]!.trim()).join(', ')
+    const text = fr
+      ? `**Synthèse Recruteur — ${profileData.name}**\n\n`
+        + `• **Rôle :** ${profileData.title} (${profileData.yearsOfExperience}+ ans d'expérience)\n`
+        + `• **Mission actuelle :** ${t(currentExp.roleKey)} chez ${currentExp.company} (${currentExp.period})\n`
+        + `• **Stack clé :** Java 17/21, Spring Boot 3/4, WebFlux, Kafka, Clean/Hexagonal Architecture, GCP, Terraform, PostgreSQL, Redis, React\n`
+        + `• **Projets phares :** ${keyProjects}\n`
+        + `• **Certifications :** ${topCerts} (+${certificationsData.length - 4} autres)\n`
+        + `• **Localisation & Contact :** ${profileData.location} · ${profileData.email}`
+      : `**Recruiter Brief — ${profileData.name}**\n\n`
+        + `• **Role:** ${profileData.title} (${profileData.yearsOfExperience}+ years experience)\n`
+        + `• **Current:** ${t(currentExp.roleKey)} at ${currentExp.company} (${currentExp.period})\n`
+        + `• **Core Stack:** Java 17/21, Spring Boot 3/4, WebFlux, Kafka, Clean/Hexagonal Architecture, GCP, Terraform, PostgreSQL, Redis, React\n`
+        + `• **Key Projects:** ${keyProjects}\n`
+        + `• **Certifications:** ${topCerts} (+${certificationsData.length - 4} more)\n`
+        + `• **Location & Contact:** ${profileData.location} · ${profileData.email}`
+
+    return {
+      text,
+      cards: [
+        {
+          title: fr ? 'CV imprimable / Export PDF' : 'Printable CV / PDF Export',
+          subtitle: '/cv',
+          description: fr
+            ? 'Ouvrir le CV structuré compatible ATS prêt à imprimer ou sauvegarder en PDF.'
+            : 'Open the structured ATS-friendly CV ready to print or save as PDF.',
+          url: '/cv',
+          external: false
+        },
+        {
+          title: fr ? 'Explorateur d\'Architecture' : 'Architecture Blueprint Explorer',
+          subtitle: '/architecture',
+          description: fr
+            ? 'Inspecter les schémas Hexagonal, WebFlux/Kafka et GCP/Terraform.'
+            : 'Inspect Hexagonal, WebFlux/Kafka, and GCP/Terraform blueprints.',
+          url: '/architecture',
+          external: false
+        }
+      ],
+      followUps: fr
+        ? ['Où travaille-t-il actuellement ?', 'Quelles certifications possède-t-il ?', 'Comment le contacter ?']
+        : ['Where does he work now?', 'Which certifications does he hold?', 'How can I contact him?']
+    }
+  }
+
   // 3. Specific company / experience lookup
   for (const alias of COMPANY_ALIASES) {
     if (alias.terms.some(term => matchesWord(q, term))) {
@@ -195,6 +247,12 @@ export function generateAssistantReply(
           external: false
         },
         {
+          title: fr ? 'Formulaire de contact' : 'Contact Form',
+          subtitle: '/#contact',
+          url: '/#contact',
+          external: false
+        },
+        {
           title: 'LinkedIn',
           subtitle: 'jugurtha-aitoufella',
           url: profileData.socials.linkedin,
@@ -237,8 +295,8 @@ export function generateAssistantReply(
   if (/(article|blog|medium|write|written|ecrit|publication|tutoriel|tutorial)/.test(q)) {
     return {
       text: fr
-        ? `Il a publié **${articlesData.length} articles techniques** sur Medium (Spring Boot 3, OpenAPI, Terraform, GCP) et dispose également d'un blog intégré sur ce site.`
-        : `He has published **${articlesData.length} technical articles** on Medium (Spring Boot 3, OpenAPI, Terraform, GCP) plus an integrated blog on this site.`,
+        ? `Il a publié **${articlesData.length} articles techniques** sur Medium (Spring Boot 3, OpenAPI, Terraform, GCP).`
+        : `He has published **${articlesData.length} technical articles** on Medium (Spring Boot 3, OpenAPI, Terraform, GCP).`,
       cards: articlesData.map(a => ({
         title: a.title,
         subtitle: `${a.platform} · ${a.date}`,
@@ -317,7 +375,9 @@ export function generateAssistantReply(
   if (/(skill|stack|tech|competence|outil|tool|language|langage|framework|cloud|devops|architecture)/.test(q)) {
     const cards: AssistantCard[] = skillsData.map(g => ({
       title: t(g.titleKey),
-      badges: g.skills.map(s => s.name)
+      badges: g.skills.map(s => s.name),
+      url: g.id === 'architecture' ? '/architecture' : '/#skills',
+      external: false
     }))
     return {
       text: fr

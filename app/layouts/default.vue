@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppHeader from '~/components/layout/AppHeader.vue'
 import AppFooter from '~/components/layout/AppFooter.vue'
+import CommandPalette from '~/components/layout/CommandPalette.vue'
 import FloatingAssistant from '~/components/ai/FloatingAssistant.vue'
 </script>
 
@@ -12,7 +13,10 @@ import FloatingAssistant from '~/components/ai/FloatingAssistant.vue'
     </main>
     <AppFooter />
     <ClientOnly>
-      <FloatingAssistant />
+      <CommandPalette />
+      <div class="print:hidden">
+        <FloatingAssistant />
+      </div>
     </ClientOnly>
   </div>
 </template>

@@ -30,13 +30,12 @@
 * **Interactive Game Mode (`/en/game`, `/fr/game`):**
   * 2D side-scrolling platformer resume (`PortfolioPlatformer.vue`) featuring playable career zones, tech collectibles, and dynamic canvas rendering.
 * **Multilingual Architecture (English & French):**
-  * Localized URL routing (`/en`, `/fr`, `/en/projects`, `/fr/projects`, `/en/ai`, `/fr/ai`, `/en/game`, `/fr/game`, `/en/blog`, `/fr/blog`) powered by `@nuxtjs/i18n`.
+  * Localized URL routing (`/en`, `/fr`, `/en/projects`, `/fr/projects`, `/en/ai`, `/fr/ai`, `/en/game`, `/fr/game`) powered by `@nuxtjs/i18n`.
   * Complete translation of all portfolio copy, section headers, project case studies, AI Mode, Game Mode, and SEO metadata.
 * **Performance & Production Optimizations:**
   * Nitro public asset compression (`compressPublicAssets: true`) and immutable `Cache-Control` headers for `/images/**` in `nuxt.config.ts` and `vercel.json`.
   * Route-level code splitting: lazy-loaded `ProjectModal` (`defineAsyncComponent`) for smaller initial bundles.
   * Asset & rendering optimizations: `fetchpriority="high"` + `decoding="async"` on the hero avatar, `decoding="async"` on lazy images, and lazy fallback hero sprite loading in `gameRenderer.ts`.
-  * Database & API efficiency: bounded `pg` pool, deduplicated cold-start schema initialization (`schemaPromise`), `idx_blog_posts_published_date` index, and `Cache-Control` headers on public blog endpoints.
 * **100% Authentic Profile & Projects:**
   * Fullstack & Senior Backend Engineer · Software Craftsman (KIABI, Decathlon, Leroy Merlin, Adeo, MYSTIOS).
   * Real enterprise case studies (POPI, Sequoya, spikeelabs) and open-source references (Spring Boot 3 Clean Architecture WebFlux, Hexagonal Architecture, ApiFirstApp).
@@ -102,21 +101,12 @@
 │   │   ├── index.vue                     # Full interactive single-page experience
 │   │   ├── ai.vue                        # Interactive AI Mode assistant page
 │   │   ├── game.vue                      # Interactive Game Mode platformer page
-│   │   ├── projects/
-│   │   │   └── index.vue                 # Archive with category filtering
-│   │   └── blog/
-│   │       ├── index.vue                 # Blog listing & search/tag filtering
-│   │       └── [slug].vue                # Individual blog post view
+│   │   └── projects/
+│   │       └── index.vue                 # Archive with category filtering
 │   ├── utils/
 │   │   ├── portfolioAssistant.ts         # Local bilingual AI intent engine
-│   │   ├── gameRenderer.ts               # Canvas rendering & sprite caching
-│   │   └── readingTime.ts                # Reading time estimator
+│   │   └── gameRenderer.ts               # Canvas rendering & sprite caching
 │   └── app.vue                           # Root UApp wrapper
-├── server/
-│   ├── api/
-│   │   └── blogs/                        # Public blog endpoints with caching
-│   └── utils/
-│       └── db.ts                         # Bounded pg pool & schema init
 ├── tests/
 │   ├── components/                       # Vue component tests
 │   ├── composables/                      # Composable unit tests
@@ -125,7 +115,6 @@
 │   │   ├── floating-assistant.spec.ts    # Floating assistant interactions (open/shy/sleep/Esc)
 │   │   └── portfolio.spec.ts             # Core routes & full-page AI assistant E2E tests
 │   └── utils/
-│       ├── readingTime.test.ts           # Reading time tests
 │       └── portfolioAssistant.test.ts    # AI Mode unit tests
 ├── playwright.config.ts                  # Playwright E2E configuration
 ├── i18n/

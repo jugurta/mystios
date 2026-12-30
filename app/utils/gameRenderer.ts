@@ -144,12 +144,12 @@ export function preloadZoneBackgrounds() {
 type HeroSpriteState = 'stand' | 'run' | 'jump'
 
 const HERO_SPRITE_PATHS: Record<HeroSpriteState, string> = {
-  stand: '/images/game/hero-stand.png',
-  run: '/images/game/hero-run.png',
-  jump: '/images/game/hero-jump.png'
+  stand: '/images/game/hero-stand.webp',
+  run: '/images/game/hero-run.webp',
+  jump: '/images/game/hero-jump.webp'
 }
 
-const HERO_SPRITESHEET_PATH = '/images/game/hero-spritesheet.png'
+const HERO_SPRITESHEET_PATH = '/images/game/hero-spritesheet.webp'
 const HERO_SHEET_CELL = 160
 const HERO_ANIM_FRAMES = {
   idle: [0, 1],

@@ -48,6 +48,115 @@ const isMilestoneOpen = ref(false)
 const isSummitOpen = ref(false)
 const hasReachedSummit = ref(false)
 
+// Speedrun timer & localStorage persistence
+const BEST_TIME_KEY = 'mystios_game_best_time_ms'
+const BEST_SCORE_KEY = 'mystios_game_best_score'
+const MUTE_KEY = 'mystios_game_muted'
+
+const runTimeMs = ref<number>(0)
+const timerStarted = ref<boolean>(false)
+const bestTimeMs = ref<number | null>(null)
+const bestScore = ref<number>(0)
+const isNewBestTime = ref<boolean>(false)
+const isMuted = ref<boolean>(false)
+
+function formatTime(ms: number): string {
+  const totalSec = ms / 1000
+  const mins = Math.floor(totalSec / 60)
+  const secs = Math.floor(totalSec % 60)
+  const tenths = Math.floor((ms % 1000) / 100)
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`
+}
+
+const formattedRunTime = computed(() => formatTime(runTimeMs.value))
+const formattedBestTime = computed(() => (bestTimeMs.value !== null ? formatTime(bestTimeMs.value) : null))
+
+// Lightweight retro Web Audio API SFX
+let audioCtx: AudioContext | null = null
+function playTone(freq: number, endFreq: number, duration: number, type: OscillatorType = 'square', gainPeak = 0.06) {
+  if (isMuted.value || typeof window === 'undefined') return
+  try {
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext
+    if (!AudioCtx) return
+    if (!audioCtx) audioCtx = new AudioCtx()
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {})
+    const osc = audioCtx.createOscillator()
+    const gain = audioCtx.createGain()
+    osc.type = type
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime)
+    osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration)
+    gain.gain.setValueAtTime(gainPeak, audioCtx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration)
+    osc.connect(gain)
+    gain.connect(audioCtx.destination)
+    osc.start()
+    osc.stop(audioCtx.currentTime + duration)
+  } catch {
+    // ignore audio errors
+  }
+}
+
+function playJumpSfx() {
+  playTone(260, 520, 0.1, 'square', 0.04)
+}
+
+function playCollectSfx() {
+  playTone(580, 980, 0.12, 'triangle', 0.07)
+}
+
+function playSummitSfx() {
+  const notes = [523, 659, 784, 1046]
+  notes.forEach((n, i) => {
+    setTimeout(() => playTone(n, n * 1.02, 0.18, 'triangle', 0.07), i * 95)
+  })
+}
+
+function toggleMute() {
+  isMuted.value = !isMuted.value
+  try {
+    localStorage.setItem(MUTE_KEY, isMuted.value ? '1' : '0')
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function loadRecords() {
+  try {
+    const storedTime = localStorage.getItem(BEST_TIME_KEY)
+    if (storedTime) bestTimeMs.value = Number(storedTime) || null
+    const storedScore = localStorage.getItem(BEST_SCORE_KEY)
+    if (storedScore) bestScore.value = Number(storedScore) || 0
+    isMuted.value = localStorage.getItem(MUTE_KEY) === '1'
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function saveScoreRecord(score: number) {
+  if (score > bestScore.value) {
+    bestScore.value = score
+    try {
+      localStorage.setItem(BEST_SCORE_KEY, String(score))
+    } catch {
+      // ignore storage errors
+    }
+  }
+}
+
+function saveTimeRecord(ms: number) {
+  if (bestTimeMs.value === null || ms < bestTimeMs.value) {
+    bestTimeMs.value = ms
+    isNewBestTime.value = true
+    try {
+      localStorage.setItem(BEST_TIME_KEY, String(Math.round(ms)))
+    } catch {
+      // ignore storage errors
+    }
+  } else {
+    isNewBestTime.value = false
+  }
+}
+
 const currentZone = computed(() =>
   gameZones.find(z => z.id === currentZoneId.value) ?? gameZones[0]!
 )
@@ -165,6 +274,9 @@ function resetGame() {
   nearbyMilestone.value = null
   currentZoneId.value = 'studies'
   progressPct.value = 0
+  runTimeMs.value = 0
+  timerStarted.value = false
+  isNewBestTime.value = false
   particles.length = 0
 }
 
@@ -268,6 +380,15 @@ function updatePhysics(dt: number) {
   if (moveLeft) targetVx -= MOVE_SPEED
   if (moveRight) targetVx += MOVE_SPEED
 
+  if (!modalOpen && !hasReachedSummit.value) {
+    if (moveLeft || moveRight || player.jumpBufferTimer > 0) {
+      timerStarted.value = true
+    }
+    if (timerStarted.value) {
+      runTimeMs.value += dt * 1000
+    }
+  }
+
   const accel = player.onGround ? 14 : 9
   player.vx += (targetVx - player.vx) * (1 - Math.exp(-accel * dt))
   if (Math.abs(player.vx) < 2 && targetVx === 0) player.vx = 0
@@ -293,6 +414,7 @@ function updatePhysics(dt: number) {
       player.squashX = 0.85
       player.squashY = 1.16
       spawnBurst(player.x + PLAYER_W / 2, player.y + PLAYER_H, '#e5b887', 7, 100)
+      playJumpSfx()
     }
   }
 
@@ -373,6 +495,8 @@ function updatePhysics(dt: number) {
       const next = new Set(collectedIds.value)
       next.add(item.id)
       collectedIds.value = next
+      saveScoreRecord(next.size)
+      playCollectSfx()
       spawnBurst(item.x, bobY, techIcons[item.iconKey]?.color || '#f59e0b', 12, 180)
       spawnBurst(item.x, bobY, '#fde047', 6, 120)
     }
@@ -395,6 +519,9 @@ function updatePhysics(dt: number) {
   if (!hasReachedSummit.value && centerX >= SUMMIT_FLAG_X - 35 && player.y + PLAYER_H <= 360) {
     hasReachedSummit.value = true
     isSummitOpen.value = true
+    saveTimeRecord(runTimeMs.value)
+    saveScoreRecord(collectedIds.value.size)
+    playSummitSfx()
     spawnBurst(SUMMIT_FLAG_X, 270, '#f97316', 24, 250)
     spawnBurst(SUMMIT_FLAG_X, 240, '#fde047', 18, 220)
     spawnBurst(SUMMIT_FLAG_X, 260, '#a855f7', 16, 200)
@@ -590,6 +717,7 @@ function resizeCanvas() {
 }
 
 onMounted(() => {
+  loadRecords()
   preloadZoneBackgrounds()
   preloadHeroSprites()
   resizeCanvas()
@@ -649,8 +777,16 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- Top-Right HUD: Collectibles, Reset, Classic View Toggle -->
+      <!-- Top-Right HUD: Timer, Collectibles, Mute, Reset, Classic View Toggle -->
       <div class="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
+        <div class="inline-flex items-center gap-1.5 rounded-xl border border-default bg-default/85 backdrop-blur-md px-3 py-2 text-xs font-mono font-semibold text-highlighted shadow-sm">
+          <UIcon name="i-lucide-timer" class="w-3.5 h-3.5 text-primary" />
+          <span>{{ formattedRunTime }}</span>
+          <span v-if="formattedBestTime" class="hidden md:inline text-muted font-normal">
+            · {{ t('game.best') }} {{ formattedBestTime }}
+          </span>
+        </div>
+
         <div class="inline-flex items-center gap-1.5 rounded-xl border border-default bg-default/85 backdrop-blur-md px-3 py-2 text-xs font-mono font-semibold text-highlighted shadow-sm">
           <span class="h-2.5 w-2.5 rounded-full bg-amber-400 ring-1 ring-black/20" />
           <span>{{ collectedCount }} / {{ totalCollectibles }}</span>
@@ -658,6 +794,16 @@ onUnmounted(() => {
             {{ t('game.tech_collected') }}
           </span>
         </div>
+
+        <UButton
+          color="neutral"
+          variant="outline"
+          size="sm"
+          :icon="isMuted ? 'i-lucide-volume-x' : 'i-lucide-volume-2'"
+          :aria-label="isMuted ? t('game.unmute') : t('game.mute')"
+          class="bg-default/85 backdrop-blur-md cursor-pointer"
+          @click="toggleMute"
+        />
 
         <UButton
           color="neutral"
@@ -847,6 +993,22 @@ onUnmounted(() => {
           <p class="text-sm text-highlighted leading-relaxed">
             {{ t('game.summit_desc') }}
           </p>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+            <UBadge color="primary" variant="subtle" size="md" class="gap-1">
+              <UIcon name="i-lucide-timer" class="w-3.5 h-3.5" />
+              <span>{{ formattedRunTime }}</span>
+            </UBadge>
+            <UBadge v-if="isNewBestTime" color="success" variant="solid" size="md" class="gap-1">
+              <UIcon name="i-lucide-trophy" class="w-3.5 h-3.5" />
+              <span>{{ t('game.new_best') }}</span>
+            </UBadge>
+            <UBadge v-else-if="formattedBestTime" color="neutral" variant="subtle" size="md">
+              {{ t('game.best') }}: {{ formattedBestTime }}
+            </UBadge>
+            <UBadge v-if="bestScore > 0" color="neutral" variant="subtle" size="md">
+              {{ t('game.best_score') }}: {{ bestScore }} / {{ totalCollectibles }}
+            </UBadge>
+          </div>
           <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
             <UButton
               color="primary"

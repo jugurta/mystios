@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { Analytics } from '@vercel/analytics/vue'
+
 // Root application wrapper with Nuxt UI UApp
 const { t } = useI18n()
+const config = useRuntimeConfig()
 const head = useLocaleHead({
   lang: true,
   dir: true,
@@ -25,6 +28,25 @@ const jsonLd = computed(() => JSON.stringify({
   ]
 }))
 
+const analyticsScripts = computed(() => {
+  const scripts: Array<Record<string, string | boolean>> = []
+  if (config.public.plausibleDomain) {
+    scripts.push({
+      src: 'https://plausible.io/js/script.js',
+      defer: true,
+      'data-domain': String(config.public.plausibleDomain)
+    })
+  }
+  if (config.public.umamiWebsiteId) {
+    scripts.push({
+      src: String(config.public.umamiSrc || 'https://cloud.umami.is/script.js'),
+      defer: true,
+      'data-website-id': String(config.public.umamiWebsiteId)
+    })
+  }
+  return scripts
+})
+
 useHead(() => ({
   htmlAttrs: {
     lang: head.value.htmlAttrs?.lang,
@@ -36,7 +58,8 @@ useHead(() => ({
     {
       type: 'application/ld+json',
       innerHTML: jsonLd.value
-    }
+    },
+    ...analyticsScripts.value
   ]
 }))
 </script>
@@ -46,5 +69,8 @@ useHead(() => ({
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
+    <ClientOnly>
+      <Analytics />
+    </ClientOnly>
   </UApp>
 </template>

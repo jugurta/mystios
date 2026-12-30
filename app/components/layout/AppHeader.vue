@@ -7,6 +7,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const { isAsleep, wakeUp } = useFloatingAssistant()
+const isCommandOpen = useState<boolean>('command-palette-open', () => false)
 const isMobileMenuOpen = ref(false)
 
 const scrollProgress = ref(0)
@@ -101,7 +102,7 @@ function closeMobileMenu() {
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 w-full border-b border-default/80 bg-default/75 backdrop-blur-xl transition-colors duration-200">
+  <header class="sticky top-0 z-50 w-full border-b border-default/80 bg-default/75 backdrop-blur-xl transition-colors duration-200 print:hidden">
     <!-- Reading progress bar -->
     <div
       class="pointer-events-none absolute top-0 left-0 h-[2px] bg-gradient-to-r from-primary via-primary/80 to-primary/50 transition-[width] duration-150"
@@ -176,6 +177,20 @@ function closeMobileMenu() {
             <i aria-hidden="true">z</i>
           </button>
         </Transition>
+
+        <UButton
+          color="neutral"
+          variant="outline"
+          size="xs"
+          icon="i-lucide-search"
+          :aria-label="t('nav.search')"
+          class="cursor-pointer gap-1.5"
+          @click="isCommandOpen = true"
+        >
+          <kbd class="hidden sm:inline-flex items-center font-mono text-[10px] text-muted">
+            Ctrl K
+          </kbd>
+        </UButton>
 
         <LanguageSelector />
         <ColorSelector />

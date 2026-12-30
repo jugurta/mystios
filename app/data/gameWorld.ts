@@ -72,7 +72,7 @@ export const gameZones: GameZone[] = [
     startX: 0,
     endX: 850,
     kind: 'studies',
-    backgroundImage: '/images/game/ubo.jpg',
+    backgroundImage: '/images/game/ubo.webp',
     palette: {
       skyTop: '#0c2340',
       skyMid: '#0369a1',
@@ -91,7 +91,7 @@ export const gameZones: GameZone[] = [
     startX: 850,
     endX: 1650,
     kind: 'experience',
-    backgroundImage: '/images/game/sopra.jpg',
+    backgroundImage: '/images/game/sopra.webp',
     palette: {
       skyTop: '#450a0a',
       skyMid: '#b91c1c',
@@ -110,7 +110,7 @@ export const gameZones: GameZone[] = [
     startX: 1650,
     endX: 2550,
     kind: 'experience',
-    backgroundImage: '/images/game/spikee.jpg',
+    backgroundImage: '/images/game/spikee.webp',
     palette: {
       skyTop: '#2e1065',
       skyMid: '#6d28d9',
@@ -129,7 +129,7 @@ export const gameZones: GameZone[] = [
     startX: 2550,
     endX: 3650,
     kind: 'experience',
-    backgroundImage: '/images/game/adeo.jpg',
+    backgroundImage: '/images/game/adeo.webp',
     palette: {
       skyTop: '#022c22',
       skyMid: '#047857',
@@ -148,7 +148,7 @@ export const gameZones: GameZone[] = [
     startX: 3650,
     endX: 4550,
     kind: 'experience',
-    backgroundImage: '/images/game/leroymerlin.jpg',
+    backgroundImage: '/images/game/leroymerlin.webp',
     palette: {
       skyTop: '#14532d',
       skyMid: '#4d7c0f',
@@ -167,7 +167,7 @@ export const gameZones: GameZone[] = [
     startX: 4550,
     endX: 5550,
     kind: 'experience',
-    backgroundImage: '/images/game/dkt.jpg',
+    backgroundImage: '/images/game/dkt.webp',
     palette: {
       skyTop: '#172554',
       skyMid: '#0082c3',
@@ -186,7 +186,7 @@ export const gameZones: GameZone[] = [
     startX: 5550,
     endX: 6500,
     kind: 'experience',
-    backgroundImage: '/images/game/kiabi.jpg',
+    backgroundImage: '/images/game/kiabi.webp',
     palette: {
       skyTop: '#1e1b4b',
       skyMid: '#1d4ed8',

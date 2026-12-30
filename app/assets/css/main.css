@@ -17,3 +17,16 @@
     @apply rounded-2xl border border-default bg-default/75 backdrop-blur-md transition-all duration-300 ease-out hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5;
   }
 }
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .cv-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

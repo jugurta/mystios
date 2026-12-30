@@ -7,7 +7,13 @@ const ProjectModal = defineAsyncComponent(() => import('~/components/projects/Pr
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const { featuredProjects } = usePortfolio()
+const { projects, featuredProjects } = usePortfolio()
+const { activeTech, clearTechFilter, matchesTech } = useTechFilter()
+
+const displayedProjects = computed(() => {
+  if (!activeTech.value) return featuredProjects.value
+  return projects.filter(p => matchesTech(p.technologies))
+})
 
 const selectedProject = ref<ProjectItem | null>(null)
 const isModalOpen = ref(false)
@@ -42,14 +48,38 @@ function handleSelectProject(project: ProjectItem) {
         </UButton>
       </div>
 
+      <div
+        v-if="activeTech"
+        class="mb-6 flex flex-wrap items-center gap-2 text-xs font-mono"
+      >
+        <UBadge color="primary" variant="subtle" size="sm">
+          {{ t('exp.filtered_by') }}: {{ activeTech }} ({{ displayedProjects.length }})
+        </UBadge>
+        <button
+          type="button"
+          class="inline-flex items-center gap-1 text-primary hover:underline cursor-pointer"
+          @click="clearTechFilter"
+        >
+          <UIcon name="i-lucide-x" class="w-3 h-3" />
+          {{ t('exp.clear_filter') }}
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         <ProjectCard
-          v-for="project in featuredProjects"
+          v-for="project in displayedProjects"
           :key="project.id"
           :project="project"
           @select="handleSelectProject"
         />
       </div>
+
+      <p
+        v-if="displayedProjects.length === 0"
+        class="text-sm text-muted text-center py-8 font-mono"
+      >
+        {{ t('exp.no_matches') }}
+      </p>
 
       <ProjectModal
         v-model:open="isModalOpen"
