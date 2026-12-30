@@ -1,8 +1,25 @@
 <script setup lang="ts">
 import AppHeader from '~/components/layout/AppHeader.vue'
 import AppFooter from '~/components/layout/AppFooter.vue'
-import CommandPalette from '~/components/layout/CommandPalette.vue'
 import FloatingAssistant from '~/components/ai/FloatingAssistant.vue'
+
+const CommandPalette = defineAsyncComponent(() => import('~/components/layout/CommandPalette.vue'))
+const isCommandOpen = useState<boolean>('command-palette-open', () => false)
+
+function handleCommandShortcut(e: KeyboardEvent) {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    isCommandOpen.value = !isCommandOpen.value
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleCommandShortcut)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleCommandShortcut)
+})
 </script>
 
 <template>
@@ -13,7 +30,7 @@ import FloatingAssistant from '~/components/ai/FloatingAssistant.vue'
     </main>
     <AppFooter />
     <ClientOnly>
-      <CommandPalette />
+      <CommandPalette v-if="isCommandOpen" />
       <div class="print:hidden">
         <FloatingAssistant />
       </div>

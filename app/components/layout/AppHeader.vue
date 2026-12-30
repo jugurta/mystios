@@ -35,10 +35,16 @@ function isLinkActive(link: { id: string; isGame: boolean; isAi: boolean }) {
   return activeSection.value === link.id
 }
 
+let scrollRaf: number | null = null
+
 function updateScrollProgress() {
-  const scrollTop = window.scrollY
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight
-  scrollProgress.value = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0
+  if (scrollRaf !== null) return
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = null
+    const scrollTop = window.scrollY
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight
+    scrollProgress.value = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0
+  })
 }
 
 function setupScrollSpy() {
@@ -93,6 +99,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('scroll', updateScrollProgress)
+  if (scrollRaf !== null) cancelAnimationFrame(scrollRaf)
   observer?.disconnect()
 })
 
@@ -169,7 +176,7 @@ function closeMobileMenu() {
             @click="wakeUp"
           >
             <img
-              src="/images/avatar.png"
+              src="/images/avatar.webp"
               alt="AI Assistant sleeping"
               class="w-7 h-7 rounded-lg object-contain border border-default bg-muted/60 p-0.5"
             />

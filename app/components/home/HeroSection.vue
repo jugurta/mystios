@@ -149,7 +149,7 @@ const { profile, certifications } = usePortfolio()
           <!-- Main Avatar Bento Card with Superposed Skills Polygon -->
           <div class="bento-card p-4 shadow-xl">
             <SkillsRadarPolygon
-              avatar-src="/images/avatar.png"
+              avatar-src="/images/avatar.webp"
               avatar-alt="Jugurtha AIT OUFELLA"
             />
 

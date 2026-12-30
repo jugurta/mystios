@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<{
   avatarSrc?: string
   avatarAlt?: string
 }>(), {
-  avatarSrc: '/images/avatar.png',
+  avatarSrc: '/images/avatar.webp',
   avatarAlt: 'Jugurtha AIT OUFELLA'
 })
 

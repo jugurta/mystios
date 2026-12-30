@@ -1,155 +1,34 @@
 <script setup lang="ts">
-import { generateAssistantReply, type AssistantCard } from '~/utils/portfolioAssistant'
-
-interface ChatMessage {
-  id: number
-  role: 'user' | 'assistant'
-  text: string
-  cards?: AssistantCard[]
-  followUps?: string[]
-}
-
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const { isOpen, isShy, isAsleep, close, toggle, hideAtEdge, goToSleep } = useFloatingAssistant()
 
 const isVisible = computed(() => !isAsleep.value && !route.path.endsWith('/ai'))
 
-// Chat state
-const messages = ref<ChatMessage[]>([])
-const input = ref('')
-const isThinking = ref(false)
-const scrollContainer = ref<HTMLElement | null>(null)
-let nextId = 1
-let replyTimer: ReturnType<typeof setTimeout> | null = null
-
-const starterPrompts = computed(() => [
-  t('ai.prompts.about'),
-  t('ai.prompts.experience'),
-  t('ai.prompts.stack'),
-  t('ai.prompts.projects'),
-  t('ai.prompts.certifications'),
-  t('ai.prompts.summary'),
-  t('ai.prompts.contact')
-])
-
-const copiedMessageId = ref<number | null>(null)
-async function copyReply(msg: ChatMessage) {
-  try {
-    await navigator.clipboard.writeText(msg.text.replace(/\*\*/g, ''))
-    copiedMessageId.value = msg.id
-    setTimeout(() => {
-      if (copiedMessageId.value === msg.id) copiedMessageId.value = null
-    }, 2000)
-  } catch {
-    // ignore clipboard errors
-  }
-}
-
-const voiceSupported = ref(false)
-const isListening = ref(false)
-let recognition: any = null
-
-function toggleVoice() {
-  if (!voiceSupported.value) return
-  if (isListening.value) {
-    recognition?.stop()
-    isListening.value = false
-    return
-  }
-  const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
-  if (!SpeechRec) return
-  recognition = new SpeechRec()
-  recognition.lang = locale.value === 'fr' ? 'fr-FR' : 'en-US'
-  recognition.interimResults = false
-  recognition.maxAlternatives = 1
-  recognition.onresult = (event: any) => {
-    const transcript = event?.results?.[0]?.[0]?.transcript
-    if (transcript) {
-      input.value = transcript
-      sendMessage(transcript)
-    }
-  }
-  recognition.onerror = () => {
-    isListening.value = false
-  }
-  recognition.onend = () => {
-    isListening.value = false
-  }
-  isListening.value = true
-  recognition.start()
-}
-
-function isInternalRoute(url?: string, external?: boolean): boolean {
-  return Boolean(url && !external && !url.startsWith('mailto:'))
-}
+const {
+  messages,
+  input,
+  isThinking,
+  scrollContainer,
+  copiedMessageId,
+  voiceSupported,
+  isListening,
+  starterPrompts,
+  latestAssistantId,
+  formatMessage,
+  isInternalRoute,
+  scrollToBottom,
+  sendMessage,
+  clearChat,
+  copyReply,
+  initVoiceSupport,
+  toggleVoice,
+  cleanupChat
+} = usePortfolioChat()
 
 function onInternalCardClick() {
   close()
-}
-
-const latestAssistantId = computed(() => {
-  for (let i = messages.value.length - 1; i >= 0; i--) {
-    if (messages.value[i]?.role === 'assistant') return messages.value[i]!.id
-  }
-  return -1
-})
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-}
-
-function formatMessage(text: string): string {
-  return escapeHtml(text)
-    .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-highlighted">$1</strong>')
-    .replace(/\n/g, '<br>')
-}
-
-function scrollToBottom() {
-  nextTick(() => {
-    if (scrollContainer.value) {
-      scrollContainer.value.scrollTop = scrollContainer.value.scrollHeight
-    }
-  })
-}
-
-function sendMessage(raw?: string) {
-  const query = (raw ?? input.value).trim()
-  if (!query || isThinking.value) return
-
-  messages.value.push({
-    id: nextId++,
-    role: 'user',
-    text: query
-  })
-  input.value = ''
-  isThinking.value = true
-  scrollToBottom()
-
-  if (replyTimer) clearTimeout(replyTimer)
-  replyTimer = setTimeout(() => {
-    const activeLocale: 'en' | 'fr' = locale.value === 'fr' ? 'fr' : 'en'
-    const reply = generateAssistantReply(query, activeLocale, (key) => t(key))
-    messages.value.push({
-      id: nextId++,
-      role: 'assistant',
-      text: reply.text,
-      cards: reply.cards,
-      followUps: reply.followUps
-    })
-    isThinking.value = false
-    scrollToBottom()
-  }, 180)
-}
-
-function clearChat() {
-  if (replyTimer) clearTimeout(replyTimer)
-  isThinking.value = false
-  messages.value = []
 }
 
 // Drag & position state
@@ -301,7 +180,7 @@ watch(isShy, (val) => {
 })
 
 onMounted(() => {
-  voiceSupported.value = typeof window !== 'undefined' && Boolean((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)
+  initVoiceSupport()
   window.addEventListener('keydown', onKeyDown)
   window.addEventListener('resize', updatePlacement, { passive: true })
   greetShowTimer = setTimeout(() => {
@@ -315,6 +194,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  cleanupChat()
   window.removeEventListener('keydown', onKeyDown)
   window.removeEventListener('resize', updatePlacement)
   if (replyTimer) clearTimeout(replyTimer)
@@ -377,7 +257,7 @@ onBeforeUnmount(() => {
         <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-default/80 bg-muted/30 shrink-0">
           <div class="flex items-center gap-2.5 min-w-0">
             <img
-              src="/images/avatar.png"
+              src="/images/avatar.webp"
               alt="Jugurtha AIT OUFELLA"
               class="h-8 w-8 rounded-xl border border-default bg-default object-contain p-0.5 shrink-0"
             />
@@ -668,7 +548,7 @@ onBeforeUnmount(() => {
     >
       <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl border border-default bg-default/90 backdrop-blur-md shadow-xl p-1.5 transition-shadow hover:shadow-2xl">
         <img
-          src="/images/avatar.png"
+          src="/images/avatar.webp"
           alt="AI Assistant"
           class="w-full h-full object-contain rounded-2xl pointer-events-none select-none"
           draggable="false"

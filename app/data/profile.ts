@@ -23,7 +23,7 @@ export const profileData: Profile = {
   company: 'MYSTIOS',
   location: 'Lille, France',
   email: 'jugurtha.aitoufella@gmail.com',
-  avatar: '/images/avatar.png',
+  avatar: '/images/avatar.webp',
   quote: 'Strive to build things that make the users satisfied!',
   funFact: 'I code best after a boxing session 🥊',
   yearsOfExperience: new Date().getFullYear() - 2018,

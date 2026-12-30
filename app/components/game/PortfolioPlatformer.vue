@@ -54,6 +54,7 @@ const BEST_SCORE_KEY = 'mystios_game_best_score'
 const MUTE_KEY = 'mystios_game_muted'
 
 const runTimeMs = ref<number>(0)
+let rawRunTimeMs = 0
 const timerStarted = ref<boolean>(false)
 const bestTimeMs = ref<number | null>(null)
 const bestScore = ref<number>(0)
@@ -275,6 +276,7 @@ function resetGame() {
   currentZoneId.value = 'studies'
   progressPct.value = 0
   runTimeMs.value = 0
+  rawRunTimeMs = 0
   timerStarted.value = false
   isNewBestTime.value = false
   particles.length = 0
@@ -385,7 +387,11 @@ function updatePhysics(dt: number) {
       timerStarted.value = true
     }
     if (timerStarted.value) {
-      runTimeMs.value += dt * 1000
+      rawRunTimeMs += dt * 1000
+      const quantized = Math.floor(rawRunTimeMs / 100) * 100
+      if (quantized !== runTimeMs.value) {
+        runTimeMs.value = quantized
+      }
     }
   }
 
@@ -519,7 +525,8 @@ function updatePhysics(dt: number) {
   if (!hasReachedSummit.value && centerX >= SUMMIT_FLAG_X - 35 && player.y + PLAYER_H <= 360) {
     hasReachedSummit.value = true
     isSummitOpen.value = true
-    saveTimeRecord(runTimeMs.value)
+    runTimeMs.value = rawRunTimeMs
+    saveTimeRecord(rawRunTimeMs)
     saveScoreRecord(collectedIds.value.size)
     playSummitSfx()
     spawnBurst(SUMMIT_FLAG_X, 270, '#f97316', 24, 250)
