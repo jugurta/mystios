@@ -30,7 +30,7 @@
     "greeting": "Bonjour ! 👋",
     "im": "Je suis",
     "name": "Jugurtha AIT OUFELLA",
-    "title": "Ingénieur Logiciel Senior & Lead Développeur",
+    "title": "Ingénieur Logiciel Senior · Lead Développeur & AI Augmented Engineer",
     "role_badge": "Lead Backend & Software Craftsman",
     "subtitle": "Software Craftsman spécialisé en Java, Spring Boot, Architectures Réactives (WebFlux), Clean/Hexagonal Architecture et Cloud (GCP & Terraform). Consultant indépendant chez MYSTIOS.",
     "cta_contact": "Me contacter",
@@ -39,7 +39,18 @@
     "location": "Lille, France",
     "experience_stat": "Années d'expérience",
     "projects_stat": "Systèmes en production",
-    "certifications_stat": "Certifications Cloud & Dev"
+    "certifications_stat": "Certifications Cloud & Dev",
+    "radar": {
+      "ai_driven": "Développement\nAssisté par IA",
+      "software_eng": "Ingénierie\nLogicielle",
+      "cloud": "Cloud",
+      "monitoring": "Monitoring",
+      "databases": "Bases de\nDonnées",
+      "team_spirit": "Esprit\nd'Équipe",
+      "hide_polygon": "Photo",
+      "show_polygon": "Skills",
+      "toggle_aria": "Afficher ou masquer le polygone de compétences"
+    }
   },
   "about": {
     "badge": "À Propos",

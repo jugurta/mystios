@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import SkillsRadarPolygon from '~/components/home/SkillsRadarPolygon.vue'
+
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { profile, certifications } = usePortfolio()
@@ -144,30 +146,12 @@ const { profile, certifications } = usePortfolio()
 
         <!-- Right Column: Bento Showcase -->
         <div class="lg:col-span-5 space-y-4">
-          <!-- Main Avatar Bento Card -->
+          <!-- Main Avatar Bento Card with Superposed Skills Polygon -->
           <div class="bento-card p-4 shadow-xl">
-            <div class="relative overflow-hidden rounded-xl bg-gradient-to-tr from-muted to-muted/30 aspect-[4/3.6] flex items-center justify-center p-6">
-              <div class="absolute inset-0 bg-radial from-primary/12 via-transparent to-transparent pointer-events-none" />
-              <img
-                src="/images/avatar.png"
-                alt="Jugurtha AIT OUFELLA"
-                class="relative w-full h-full object-contain filter drop-shadow-md transition-transform duration-300 hover:scale-105"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-
-              <!-- Floating Architecture Badge -->
-              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 p-2.5 rounded-xl bg-default/90 backdrop-blur-md border border-default text-[11px] font-mono shadow-sm">
-                <span class="flex items-center gap-1.5 font-semibold text-highlighted truncate">
-                  <UIcon name="i-lucide-check-circle-2" class="w-3.5 h-3.5 text-primary shrink-0" />
-                  Java 17/21/25 · Spring Boot
-                </span>
-                <UBadge color="primary" variant="subtle" size="xs" class="shrink-0">
-                  GCP &amp; Terraform
-                </UBadge>
-              </div>
-            </div>
+            <SkillsRadarPolygon
+              avatar-src="/images/avatar.png"
+              avatar-alt="Jugurtha AIT OUFELLA"
+            />
 
             <div class="pt-3 px-1 flex items-center justify-between text-xs text-muted font-mono">
               <span class="font-semibold text-highlighted">MYSTIOS</span>

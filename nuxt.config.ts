@@ -76,7 +76,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       titleTemplate: '%s · Jugurtha AIT OUFELLA',
-      title: 'Jugurtha AIT OUFELLA · Senior Software Engineer & Lead Developer',
+      title: 'Jugurtha AIT OUFELLA · Senior Software Engineer & AI Augmented Engineer',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },

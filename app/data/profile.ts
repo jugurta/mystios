@@ -18,7 +18,7 @@ export interface Profile {
 
 export const profileData: Profile = {
   name: 'Jugurtha AIT OUFELLA',
-  title: 'Senior Software Engineer · Lead Developer',
+  title: 'Senior Software Engineer · Lead Developer & AI Augmented Engineer',
   subtitle: 'Software Craftsman specializing in Java, Spring Boot 3, Reactive Architecture & Cloud Infrastructure.',
   company: 'MYSTIOS',
   location: 'Lille, France',
