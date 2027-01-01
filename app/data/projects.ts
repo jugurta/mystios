@@ -14,6 +14,43 @@ export interface ProjectItem {
 
 export const projectsData: ProjectItem[] = [
   {
+    id: 'kiabi-checkout',
+    title: 'Kiabi.com — E-Commerce Checkout & Order',
+    category: 'enterprise',
+    clientOrOrg: 'KIABI',
+    descriptionKey: 'projects.kiabi_checkout.desc',
+    technologies: [
+      'Java 17/21',
+      'Spring Boot 3/4',
+      'React',
+      'PostgreSQL',
+      'REST APIs',
+      'GitLab CI/CD',
+      'SonarQube'
+    ],
+    liveUrl: 'https://www.kiabi.com',
+    featured: true,
+    architectureHighlightsKey: 'projects.kiabi_checkout.highlights'
+  },
+  {
+    id: 'dynamic-dates',
+    title: 'Dynamic Dates — Transportation & Delivery Date Engine',
+    category: 'enterprise',
+    clientOrOrg: 'Decathlon',
+    descriptionKey: 'projects.dynamic_dates.desc',
+    technologies: [
+      'Java 21',
+      'Spring Boot 3',
+      'Spring WebFlux',
+      'Apache Kafka',
+      'Kafka Connect',
+      'TDD / BDD',
+      'Performance Testing'
+    ],
+    featured: true,
+    architectureHighlightsKey: 'projects.dynamic_dates.highlights'
+  },
+  {
     id: 'popi',
     title: 'POPI — Purchase Order Processing & Integration',
     category: 'enterprise',
@@ -54,7 +91,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'spikeelabs',
-    title: 'spikeelabs — Cloud-Native Real-Time Billing',
+    title: 'BillingLabs — Cloud-Native Real-Time Billing',
     category: 'enterprise',
     clientOrOrg: 'SpikEELabs',
     descriptionKey: 'projects.spikeelabs.desc',
@@ -70,25 +107,6 @@ export const projectsData: ProjectItem[] = [
     ],
     featured: true,
     architectureHighlightsKey: 'projects.spikeelabs.highlights'
-  },
-  {
-    id: 'cleanarchitecture',
-    title: 'Spring Boot 3 Clean Architecture WebFlux',
-    category: 'open-source',
-    clientOrOrg: 'Open Source',
-    descriptionKey: 'projects.cleanarchitecture.desc',
-    technologies: [
-      'Java 17',
-      'Spring Boot 3',
-      'Spring WebFlux',
-      'Reactive Programming',
-      'Clean Architecture',
-      'JUnit 5',
-      'Docker'
-    ],
-    githubUrl: 'https://github.com/jugurta/cleanarchitecture',
-    featured: true,
-    architectureHighlightsKey: 'projects.cleanarchitecture.highlights'
   },
   {
     id: 'hexagonal',

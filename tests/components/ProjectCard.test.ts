@@ -52,28 +52,27 @@ describe('ProjectCard component', () => {
     }
   })
 
-  it('renders project image when image is defined', async () => {
+  it('renders animated visual with project title as accessible label', async () => {
     const wrapper = await mountSuspended(ProjectCard, {
       props: {
         project: mockEnterpriseProject
       }
     })
 
-    const img = wrapper.find('img')
-    expect(img.exists()).toBe(true)
-    expect(img.attributes('src')).toBe('/images/projects/popi.png')
-    expect(img.attributes('alt')).toBe('Cloud Billing Reactive Core')
+    const visual = wrapper.find('[data-testid="project-visual"]')
+    expect(visual.exists()).toBe(true)
+    expect(visual.attributes('role')).toBe('img')
+    expect(visual.attributes('aria-label')).toBe('Cloud Billing Reactive Core')
   })
 
-  it('renders fallback icon banner when image is not provided', async () => {
+  it('renders Open Source fallback label when clientOrOrg is not provided', async () => {
     const wrapper = await mountSuspended(ProjectCard, {
       props: {
         project: mockOpenSourceProject
       }
     })
 
-    expect(wrapper.find('img').exists()).toBe(false)
-    // Default fallback text for clientOrOrg
+    expect(wrapper.find('[data-testid="project-visual"]').exists()).toBe(true)
     expect(wrapper.text()).toContain('Open Source')
   })
 

@@ -145,8 +145,14 @@ function closeMobileMenu() {
     <UContainer class="flex h-16 items-center justify-between gap-2">
       <!-- Logo & Personal Brand -->
       <NuxtLink :to="localePath('/')" class="group flex items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shrink-0">
-        <div class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-default bg-muted/80 font-bold text-sm tracking-wider transition-all duration-200 group-hover:border-primary group-hover:shadow-sm group-hover:shadow-primary/20">
-          <span class="text-highlighted">JAO</span>
+        <div class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-default bg-muted/80 transition-all duration-200 group-hover:border-primary group-hover:shadow-sm group-hover:shadow-primary/20">
+          <img
+            src="/images/avatar.webp"
+            alt="Jugurtha AIT OUFELLA"
+            width="36"
+            height="36"
+            class="h-full w-full rounded-xl object-cover"
+          />
           <span class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-default" />
         </div>
         <div class="flex flex-col">
@@ -297,8 +303,14 @@ function closeMobileMenu() {
           <div class="space-y-6">
             <div class="flex items-center justify-between pb-4 border-b border-default">
               <NuxtLink :to="localePath('/')" class="flex items-center gap-2" @click="closeMobileMenu">
-                <div class="flex h-8 w-8 items-center justify-center rounded-lg border border-default bg-muted font-bold text-xs">
-                  <span>JAO</span>
+                <div class="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-default bg-muted">
+                  <img
+                    src="/images/avatar.webp"
+                    alt="Jugurtha AIT OUFELLA"
+                    width="32"
+                    height="32"
+                    class="h-full w-full object-cover"
+                  />
                 </div>
                 <span class="font-semibold text-sm">Jugurtha AIT OUFELLA</span>
               </NuxtLink>

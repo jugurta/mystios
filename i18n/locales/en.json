@@ -137,6 +137,8 @@
     "title": "Featured Projects & Architecture",
     "subtitle": "A selection of enterprise platforms and open-source references demonstrating clean craftsmanship.",
     "view_all": "View All Projects",
+    "prev_slide": "Previous project",
+    "next_slide": "Next project",
     "view_archive": "Projects Archive",
     "filter_all": "All",
     "filter_enterprise": "Enterprise Systems",
@@ -158,6 +160,14 @@
       "open-source": "Open Source",
       "architecture": "Architecture"
     },
+    "kiabi_checkout": {
+      "desc": "Core e-commerce development on Kiabi.com, focused on the checkout flow and order management perimeter serving high-traffic retail customers.",
+      "highlights": "Checkout & order orchestration, reliable REST APIs, PostgreSQL persistence, React integration, and automated GitLab CI/CD quality gates."
+    },
+    "dynamic_dates": {
+      "desc": "Decathlon transportation date calculation product computing accurate estimated delivery dates (EDD) and contractual dates across logistics flows.",
+      "highlights": "Reactive processing with Spring WebFlux, event-driven integration via Apache Kafka & Kafka Connect, TDD/BDD quality, and load testing."
+    },
     "popi": {
       "desc": "Mission-critical procurement and order management tool built for Adeo Productions to orchestrate supplier dispatches and purchasing pipelines.",
       "highlights": "Reactive streams with Spring WebFlux, Hexagonal Architecture, OpenAPI contract generation, Redis distributed cache."
@@ -169,10 +179,6 @@
     "spikeelabs": {
       "desc": "Cloud-native, real-time distributed ad-hoc billing engine providing automated DevOps, container orchestration, and elastic scaling.",
       "highlights": "Spring Cloud, Kubernetes cluster deployment, Terraform infrastructure as code, Datadog tracing."
-    },
-    "cleanarchitecture": {
-      "desc": "Production-ready open-source template demonstrating Clean Architecture in Java 17 and Spring Boot 3 WebFlux.",
-      "highlights": "Domain, use-case, and adapter boundary separation, reactive database access (R2DBC), comprehensive JUnit 5 integration tests."
     },
     "hexagonal": {
       "desc": "Demonstration repository of Hexagonal Architecture (Ports and Adapters) in modern Java, isolating business logic from external frameworks.",
@@ -260,7 +266,20 @@
     "tagline": "Lead Backend Engineer & Software Craftsman specializing in Java, Spring Boot 3, Reactive Architecture, and Cloud Systems.",
     "built_with": "Built with Nuxt 4, Nuxt UI v4 & Tailwind CSS.",
     "back_to_top": "Back to top",
-    "legal_notice": "Legal Notice"
+    "legal_notice": "Legal Notice",
+    "agent_mode": "Agent Mode"
+  },
+  "agent": {
+    "badge": "Agent Mode",
+    "title": "Built for Humans & AI Agents",
+    "subtitle": "LLMs and automated agents can read this entire portfolio in clean Markdown via standard content negotiation or dedicated raw endpoints.",
+    "endpoints_title": "Markdown Endpoints",
+    "curl_title": "Content Negotiation",
+    "curl_desc": "Send Accept: text/markdown on any page URL (or append ?format=md) to receive its Markdown version directly.",
+    "preview_title": "Live /llms.txt Preview",
+    "copy": "Copy",
+    "copied": "Copied",
+    "open_raw": "Open raw"
   },
   "legal": {
     "badge": "Legal Information",

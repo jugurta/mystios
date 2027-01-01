@@ -137,6 +137,8 @@
     "title": "Projets & Architectures Phares",
     "subtitle": "Une sélection de plateformes d'entreprise et de références open source illustrant les principes de conception logicielle propre.",
     "view_all": "Voir tous les projets",
+    "prev_slide": "Projet précédent",
+    "next_slide": "Projet suivant",
     "view_archive": "Archive des projets",
     "filter_all": "Tous",
     "filter_enterprise": "Systèmes Entreprise",
@@ -158,6 +160,14 @@
       "open-source": "Open Source",
       "architecture": "Architecture"
     },
+    "kiabi_checkout": {
+      "desc": "Développement sur le site e-commerce Kiabi.com, en particulier sur le tunnel de checkout et le périmètre commande à fort trafic.",
+      "highlights": "Orchestration checkout et commandes, APIs REST fiables, persistance PostgreSQL, intégration React et qualité automatisée via GitLab CI/CD."
+    },
+    "dynamic_dates": {
+      "desc": "Produit Decathlon de calcul de dates de transport, déterminant notamment les dates de livraison estimées (EDD) et les dates contractuelles.",
+      "highlights": "Traitement réactif avec Spring WebFlux, intégration événementielle Apache Kafka & Kafka Connect, TDD/BDD et tests de performance."
+    },
     "popi": {
       "desc": "Outil stratégique d'approvisionnement et de gestion des commandes d'achat développé pour Adeo Productions afin de synchroniser les flux avec les fournisseurs mondiaux.",
       "highlights": "Flux réactifs Spring WebFlux, Architecture Hexagonale, génération de contrats OpenAPI, cache distribué Redis."
@@ -169,10 +179,6 @@
     "spikeelabs": {
       "desc": "Moteur de facturation ad-hoc temps réel, hautement scalable, intégrant une chaîne DevOps complète, orchestration de conteneurs et auto-scaling.",
       "highlights": "Spring Cloud, déploiement sur cluster Kubernetes, infrastructure-as-code Terraform, traçabilité Datadog."
-    },
-    "cleanarchitecture": {
-      "desc": "Projet de référence open source démontrant l'implémentation de la Clean Architecture en Java 17 avec Spring Boot 3 WebFlux.",
-      "highlights": "Séparation stricte domaine/cas d'usage/adaptateurs, accès réactif aux données (R2DBC), suite de tests JUnit 5 complète."
     },
     "hexagonal": {
       "desc": "Dépôt de démonstration de l'Architecture Hexagonale (Ports et Adaptateurs) en Java moderne, isolant entièrement la logique métier des frameworks externes.",
@@ -260,7 +266,20 @@
     "tagline": "Lead Développeur Backend & Software Craftsman spécialisé en Java, Spring Boot 3, Architectures Réactives et Systèmes Cloud.",
     "built_with": "Conçu avec Nuxt 4, Nuxt UI v4 & Tailwind CSS.",
     "back_to_top": "Haut de page",
-    "legal_notice": "Mentions légales"
+    "legal_notice": "Mentions légales",
+    "agent_mode": "Mode Agent"
+  },
+  "agent": {
+    "badge": "Mode Agent",
+    "title": "Conçu pour les humains et les agents IA",
+    "subtitle": "Les LLMs et agents automatisés peuvent lire l'intégralité de ce portfolio en Markdown propre via la négociation de contenu HTTP ou des endpoints dédiés.",
+    "endpoints_title": "Endpoints Markdown",
+    "curl_title": "Négociation de contenu",
+    "curl_desc": "Envoyez l'en-tête Accept: text/markdown sur n'importe quelle page (ou ajoutez ?format=md) pour obtenir directement sa version Markdown.",
+    "preview_title": "Aperçu en direct de /llms.txt",
+    "copy": "Copier",
+    "copied": "Copié",
+    "open_raw": "Ouvrir brut"
   },
   "legal": {
     "badge": "Informations légales",

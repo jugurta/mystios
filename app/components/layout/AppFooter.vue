@@ -80,6 +80,13 @@ function scrollToTop() {
           >
             {{ t('footer.legal_notice') }}
           </NuxtLink>
+          <span aria-hidden="true">·</span>
+          <NuxtLink
+            :to="localePath('/agent')"
+            class="hover:text-highlighted underline-offset-4 hover:underline transition-colors"
+          >
+            {{ t('footer.agent_mode') }}
+          </NuxtLink>
         </div>
         <p class="font-mono">
           {{ t('footer.built_with') }}

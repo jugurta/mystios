@@ -70,10 +70,10 @@ describe('usePortfolio composable', () => {
     })
 
     it('filters correctly for open-source category', () => {
-      const { getProjectsByCategory } = usePortfolio()
+      const { projects, getProjectsByCategory } = usePortfolio()
       const openSourceProjects = getProjectsByCategory('open-source')
 
-      expect(openSourceProjects.length).toBeGreaterThan(0)
+      expect(openSourceProjects.length).toBe(projects.filter(p => p.category === 'open-source').length)
       for (const project of openSourceProjects) {
         expect(project.category).toBe('open-source')
       }

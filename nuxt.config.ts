@@ -99,7 +99,9 @@ export default defineNuxtConfig({
         { property: 'og:type', content: 'website' }
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon.png' }
+        { rel: 'icon', type: 'image/png', href: '/images/avatar.png' },
+        { rel: 'apple-touch-icon', href: '/images/avatar.png' },
+        { rel: 'alternate', type: 'text/markdown', href: '/llms.txt', title: 'LLMs.txt' }
       ]
     }
   },
@@ -153,7 +155,27 @@ export default defineNuxtConfig({
   nitro: {
     compressPublicAssets: true,
     prerender: {
-      routes: ['/', '/en', '/fr', '/en/projects', '/fr/projects', '/en/game', '/fr/game', '/en/ai', '/fr/ai', '/en/cv', '/fr/cv', '/en/architecture', '/fr/architecture']
+      routes: [
+        '/',
+        '/en',
+        '/fr',
+        '/en/projects',
+        '/fr/projects',
+        '/en/game',
+        '/fr/game',
+        '/en/ai',
+        '/fr/ai',
+        '/en/cv',
+        '/fr/cv',
+        '/en/architecture',
+        '/fr/architecture',
+        '/en/agent',
+        '/fr/agent',
+        '/en/mentions-legales',
+        '/fr/mentions-legales',
+        '/llms.txt',
+        '/llms-full.txt'
+      ]
     }
   }
 })
