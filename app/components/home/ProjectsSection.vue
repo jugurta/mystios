@@ -15,6 +15,17 @@ const displayedProjects = computed(() => {
   return projects.filter(p => matchesTech(p.technologies))
 })
 
+const {
+  carouselRef,
+  activeIndex,
+  canScrollPrev,
+  canScrollNext,
+  updateCarouselState,
+  scrollToSlide,
+  scrollPrev,
+  scrollNext
+} = useHorizontalCarousel(displayedProjects)
+
 const selectedProject = ref<ProjectItem | null>(null)
 const isModalOpen = ref(false)
 
@@ -22,64 +33,6 @@ function handleSelectProject(project: ProjectItem) {
   selectedProject.value = project
   isModalOpen.value = true
 }
-
-const carouselRef = ref<HTMLElement | null>(null)
-const activeIndex = ref(0)
-const canScrollPrev = ref(false)
-const canScrollNext = ref(true)
-
-function updateCarouselState() {
-  const el = carouselRef.value
-  if (!el) return
-  canScrollPrev.value = el.scrollLeft > 4
-  canScrollNext.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
-
-  const firstSlide = el.querySelector('li')
-  if (firstSlide) {
-    const slideWidth = firstSlide.getBoundingClientRect().width + 24
-    if (slideWidth > 0) {
-      activeIndex.value = Math.min(
-        displayedProjects.value.length - 1,
-        Math.max(0, Math.round(el.scrollLeft / slideWidth))
-      )
-    }
-  }
-}
-
-function scrollToSlide(index: number) {
-  const el = carouselRef.value
-  if (!el) return
-  const slides = el.querySelectorAll('li')
-  const target = slides[index]
-  if (target) {
-    el.scrollTo({ left: target.offsetLeft, behavior: 'smooth' })
-  }
-}
-
-function scrollPrev() {
-  scrollToSlide(Math.max(0, activeIndex.value - 1))
-}
-
-function scrollNext() {
-  scrollToSlide(Math.min(displayedProjects.value.length - 1, activeIndex.value + 1))
-}
-
-watch(displayedProjects, () => {
-  nextTick(() => {
-    if (carouselRef.value) carouselRef.value.scrollLeft = 0
-    activeIndex.value = 0
-    updateCarouselState()
-  })
-})
-
-onMounted(() => {
-  updateCarouselState()
-  window.addEventListener('resize', updateCarouselState)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', updateCarouselState)
-})
 </script>
 
 <template>

@@ -23,6 +23,7 @@ const navLinks = computed(() => [
   { id: 'certifications', label: t('nav.certifications'), to: localePath({ path: '/', hash: '#certifications' }), isGame: false, isAi: false },
   { id: 'articles', label: t('nav.articles'), to: localePath({ path: '/', hash: '#articles' }), isGame: false, isAi: false },
   { id: 'ai', label: t('nav.ai_mode'), to: localePath('/ai'), isGame: false, isAi: true },
+  { id: 'agent', label: t('footer.agent_mode'), to: localePath('/agent'), isGame: false, isAi: false },
   { id: 'game', label: t('nav.game_experience'), to: localePath('/game'), isGame: true, isAi: false },
   { id: 'contact', label: t('nav.contact'), to: localePath({ path: '/', hash: '#contact' }), isGame: false, isAi: false }
 ])
@@ -44,6 +45,7 @@ const profileMenuItems = computed(() => [
 const interactiveMenuItems = computed(() => [
   [
     { id: 'ai', label: t('nav.ai_mode'), icon: 'i-lucide-sparkles', to: localePath('/ai') },
+    { id: 'agent', label: t('footer.agent_mode'), icon: 'i-lucide-bot', to: localePath('/agent') },
     { id: 'game', label: t('nav.game_experience'), icon: 'i-lucide-gamepad-2', to: localePath('/game') }
   ]
 ])
@@ -57,6 +59,7 @@ const primaryDesktopLinks = computed(() => [
 function isLinkActive(link: { id: string; isGame: boolean; isAi: boolean }) {
   if (link.isAi) return route.path.endsWith('/ai')
   if (link.isGame) return route.path.endsWith('/game')
+  if (link.id === 'agent') return route.path.endsWith('/agent')
   if (link.id === 'projects' && route.path.endsWith('/projects')) return true
   return activeSection.value === link.id
 }
@@ -216,6 +219,19 @@ function closeMobileMenu() {
 
       <!-- Utility Controls & Actions -->
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <NuxtLink
+          :to="localePath('/agent')"
+          :class="[
+            'hidden md:inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-mono font-medium transition-colors',
+            route.path.endsWith('/agent')
+              ? 'border-primary bg-primary/15 text-primary'
+              : 'border-default bg-muted/40 text-muted hover:border-primary/40 hover:text-highlighted'
+          ]"
+        >
+          <UIcon name="i-lucide-bot" class="w-3.5 h-3.5 shrink-0" />
+          <span>{{ t('footer.agent_mode') }}</span>
+        </NuxtLink>
+
         <ClientOnly>
           <NuxtLink
             v-if="user?.email"
