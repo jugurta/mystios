@@ -1,52 +1,8 @@
-export interface BlogArticle {
-  id: string
-  slug: string
-  title: string
-  excerpt: string
-  content: string
-  locale: 'en' | 'fr'
-  tags: string[]
-  cover_image: string | null
-  published: boolean
-  published_at: string | null
-  author_id: string | null
-  created_at: string
-  updated_at: string
-}
-
-export interface BlogArticleInput {
-  slug: string
-  title: string
-  excerpt: string
-  content: string
-  locale: 'en' | 'fr'
-  tags: string[]
-  cover_image?: string | null
-  published: boolean
-}
-
-export function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 96)
-}
+import type { BlogArticle, BlogArticleInput } from '~/types/blog'
 
 export function useBlogArticles() {
   const supabase = useSupabaseClient()
-  const config = useRuntimeConfig()
-  const isConfigured = computed(() => {
-    const sb = config.public.supabase as { url?: string; key?: string } | undefined
-    return Boolean(
-      sb?.url &&
-      sb.url !== 'https://placeholder.supabase.co' &&
-      sb?.key &&
-      sb.key !== 'placeholder-anon-key'
-    )
-  })
+  const { isConfigured } = useSupabaseStatus()
 
   async function fetchPublishedArticles(locale?: string): Promise<BlogArticle[]> {
     if (!isConfigured.value) return []

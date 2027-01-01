@@ -1,3 +1,7 @@
+---
+name: develop-nuxt-web
+description: a skill to develop a state of the art fullstack web app with scalable architecture
+---
 ## SKILL.md
 
 ---

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { marked } from 'marked'
-import type { BlogArticle } from '~/composables/useBlogArticles'
+import { renderMarkdown } from '~/utils/markdown'
+import type { BlogArticle } from '~/types/blog'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -11,7 +11,7 @@ const article = ref<BlogArticle | null>(null)
 const isLoading = ref(true)
 
 const renderedHtml = computed(() => {
-  return marked.parse(article.value?.content || '') as string
+  return renderMarkdown(article.value?.content)
 })
 
 useSeoMeta({

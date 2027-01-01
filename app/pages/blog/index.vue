@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import SectionHeading from '~/components/common/SectionHeading.vue'
-import type { BlogArticle } from '~/composables/useBlogArticles'
+import type { BlogArticle } from '~/types/blog'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()

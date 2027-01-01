@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import LocaleFlag from '~/components/common/LocaleFlag.vue'
+
 const { locale, t } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const router = useRouter()
@@ -34,7 +36,7 @@ const items = computed(() => [
       class="font-semibold text-xs tracking-wider cursor-pointer uppercase"
       :aria-label="`${t('nav.switch_lang')} ${locale}`"
     >
-      <UIcon name="i-lucide-languages" class="w-4 h-4 mr-1 text-muted" />
+      <LocaleFlag :locale="locale" class="mr-1.5" />
       {{ locale }}
     </UButton>
   </UDropdownMenu>

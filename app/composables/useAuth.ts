@@ -1,16 +1,7 @@
 export function useAuth() {
   const supabase = useSupabaseClient()
   const user = useSupabaseUser()
-  const config = useRuntimeConfig()
-  const isConfigured = computed(() => {
-    const sb = config.public.supabase as { url?: string; key?: string } | undefined
-    return Boolean(
-      sb?.url &&
-      sb.url !== 'https://placeholder.supabase.co' &&
-      sb?.key &&
-      sb.key !== 'placeholder-anon-key'
-    )
-  })
+  const { isConfigured } = useSupabaseStatus()
 
   async function initAuth() {
     if (!import.meta.client || !isConfigured.value) {

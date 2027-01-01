@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { marked } from 'marked'
-import { slugify, type BlogArticle } from '~/composables/useBlogArticles'
+import { renderMarkdown } from '~/utils/markdown'
+import { formatError, slugify } from '~/utils/blog'
+import type { BlogArticle } from '~/types/blog'
 
 definePageMeta({
   middleware: ['admin-auth']
@@ -43,7 +44,7 @@ const form = reactive({
 })
 
 const previewHtml = computed(() => {
-  return marked.parse(form.content || '') as string
+  return renderMarkdown(form.content)
 })
 
 watch(() => form.title, (newTitle) => {
@@ -51,15 +52,6 @@ watch(() => form.title, (newTitle) => {
     form.slug = slugify(newTitle)
   }
 })
-
-function formatError(err: unknown): string {
-  if (err instanceof Error) return err.message
-  if (err && typeof err === 'object' && 'message' in err) {
-    const e = err as { message?: string; details?: string; hint?: string }
-    return [e.message, e.details, e.hint].filter(Boolean).join(' — ')
-  }
-  return String(err)
-}
 
 async function loadArticles() {
   if (!isConfigured.value) {

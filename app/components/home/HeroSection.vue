@@ -73,26 +73,6 @@ const { profile, certifications } = usePortfolio()
             >
               {{ t('hero.cta_projects') }}
             </UButton>
-
-            <UButton
-              color="primary"
-              variant="soft"
-              size="lg"
-              icon="i-lucide-sparkles"
-              :to="localePath('/ai')"
-            >
-              {{ t('nav.ai_mode') }}
-            </UButton>
-
-            <UButton
-              color="primary"
-              variant="soft"
-              size="lg"
-              icon="i-lucide-gamepad-2"
-              :to="localePath('/game')"
-            >
-              {{ t('game.mode_game') }}
-            </UButton>
           </div>
 
           <!-- Social Icon Strip -->
@@ -177,27 +157,6 @@ const { profile, certifications } = usePortfolio()
               <p class="text-[11px] text-muted mt-0.5 leading-tight">{{ t('hero.certifications_stat') }}</p>
             </div>
           </div>
-
-          <!-- Mini Interactive Game Spotlight Card -->
-          <NuxtLink
-            :to="localePath('/game')"
-            class="bento-card group flex items-center justify-between gap-4 p-4 border-primary/25 bg-primary/5 hover:bg-primary/10"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                <UIcon name="i-lucide-gamepad-2" class="w-5 h-5" />
-              </div>
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-highlighted truncate">
-                  {{ t('nav.game_experience') }}
-                </p>
-                <p class="text-[11px] text-muted truncate">
-                  {{ t('game.mode_game') }}
-                </p>
-              </div>
-            </div>
-            <UIcon name="i-lucide-arrow-right" class="w-4 h-4 text-primary shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-          </NuxtLink>
         </div>
       </div>
     </UContainer>

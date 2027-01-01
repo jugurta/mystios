@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import ColorSelector from './ColorSelector.vue'
-import ThemeSelector from './ThemeSelector.vue'
-import LanguageSelector from './LanguageSelector.vue'
+import PreferencesMenu from './PreferencesMenu.vue'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -26,6 +24,33 @@ const navLinks = computed(() => [
   { id: 'articles', label: t('nav.articles'), to: localePath({ path: '/', hash: '#articles' }), isGame: false, isAi: false },
   { id: 'ai', label: t('nav.ai_mode'), to: localePath('/ai'), isGame: false, isAi: true },
   { id: 'game', label: t('nav.game_experience'), to: localePath('/game'), isGame: true, isAi: false },
+  { id: 'contact', label: t('nav.contact'), to: localePath({ path: '/', hash: '#contact' }), isGame: false, isAi: false }
+])
+
+const PROFILE_SECTION_IDS = ['about', 'experience', 'skills', 'certifications']
+
+const isProfileActive = computed(() => PROFILE_SECTION_IDS.includes(activeSection.value))
+const isInteractiveActive = computed(() => route.path.endsWith('/ai') || route.path.endsWith('/game'))
+
+const profileMenuItems = computed(() => [
+  [
+    { id: 'about', label: t('nav.about'), icon: 'i-lucide-user', to: localePath({ path: '/', hash: '#about' }) },
+    { id: 'experience', label: t('nav.experience'), icon: 'i-lucide-briefcase', to: localePath({ path: '/', hash: '#experience' }) },
+    { id: 'skills', label: t('nav.skills'), icon: 'i-lucide-code-2', to: localePath({ path: '/', hash: '#skills' }) },
+    { id: 'certifications', label: t('nav.certifications'), icon: 'i-lucide-award', to: localePath({ path: '/', hash: '#certifications' }) }
+  ]
+])
+
+const interactiveMenuItems = computed(() => [
+  [
+    { id: 'ai', label: t('nav.ai_mode'), icon: 'i-lucide-sparkles', to: localePath('/ai') },
+    { id: 'game', label: t('nav.game_experience'), icon: 'i-lucide-gamepad-2', to: localePath('/game') }
+  ]
+])
+
+const primaryDesktopLinks = computed(() => [
+  { id: 'projects', label: t('nav.projects'), to: localePath('/projects'), isGame: false, isAi: false },
+  { id: 'articles', label: t('nav.articles'), to: localePath({ path: '/', hash: '#articles' }), isGame: false, isAi: false },
   { id: 'contact', label: t('nav.contact'), to: localePath({ path: '/', hash: '#contact' }), isGame: false, isAi: false }
 ])
 
@@ -136,35 +161,51 @@ function closeMobileMenu() {
 
       <!-- Desktop Navigation Menu -->
       <nav :aria-label="t('nav.navigation')" class="hidden lg:flex items-center gap-1">
-        <template v-for="link in navLinks" :key="link.to">
-          <NuxtLink
-            v-if="link.isGame || link.isAi"
-            :to="link.to"
-            :aria-current="isLinkActive(link) ? 'page' : undefined"
+        <UDropdownMenu :items="profileMenuItems">
+          <button
+            type="button"
             :class="[
-              'ml-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 border',
-              isLinkActive(link)
-                ? 'bg-primary text-white border-primary shadow-sm shadow-primary/30'
-                : 'bg-primary/10 text-primary border-primary/25 hover:bg-primary/20 hover:border-primary/50'
-            ]"
-          >
-            <UIcon :name="link.isAi ? 'i-lucide-sparkles' : 'i-lucide-gamepad-2'" class="w-3.5 h-3.5" />
-            <span>{{ link.label }}</span>
-          </NuxtLink>
-          <NuxtLink
-            v-else
-            :to="link.to"
-            :aria-current="isLinkActive(link) ? 'page' : undefined"
-            :class="[
-              'px-2.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200',
-              isLinkActive(link)
+              'inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+              isProfileActive
                 ? 'bg-primary/10 text-primary font-semibold'
                 : 'text-muted hover:text-highlighted hover:bg-muted/70'
             ]"
           >
-            {{ link.label }}
-          </NuxtLink>
-        </template>
+            <span>{{ t('nav.profile') }}</span>
+            <UIcon name="i-lucide-chevron-down" class="w-3.5 h-3.5 opacity-70" />
+          </button>
+        </UDropdownMenu>
+
+        <NuxtLink
+          v-for="link in primaryDesktopLinks"
+          :key="link.to"
+          :to="link.to"
+          :aria-current="isLinkActive(link) ? 'page' : undefined"
+          :class="[
+            'px-2.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200',
+            isLinkActive(link)
+              ? 'bg-primary/10 text-primary font-semibold'
+              : 'text-muted hover:text-highlighted hover:bg-muted/70'
+          ]"
+        >
+          {{ link.label }}
+        </NuxtLink>
+
+        <UDropdownMenu :items="interactiveMenuItems">
+          <button
+            type="button"
+            :class="[
+              'ml-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 border cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+              isInteractiveActive
+                ? 'bg-primary text-white border-primary shadow-sm shadow-primary/30'
+                : 'bg-primary/10 text-primary border-primary/25 hover:bg-primary/20 hover:border-primary/50'
+            ]"
+          >
+            <UIcon name="i-lucide-sparkles" class="w-3.5 h-3.5" />
+            <span>{{ t('nav.interactive') }}</span>
+            <UIcon name="i-lucide-chevron-down" class="w-3 h-3 opacity-80" />
+          </button>
+        </UDropdownMenu>
       </nav>
 
       <!-- Utility Controls & Actions -->
@@ -216,9 +257,7 @@ function closeMobileMenu() {
           </kbd>
         </UButton>
 
-        <LanguageSelector />
-        <ColorSelector />
-        <ThemeSelector />
+        <PreferencesMenu />
 
         <div class="h-4 w-px bg-default mx-1 hidden sm:block" />
 
