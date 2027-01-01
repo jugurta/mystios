@@ -6,6 +6,32 @@ const { t } = useI18n()
 const CommandPalette = defineAsyncComponent(() => import('~/components/layout/CommandPalette.vue'))
 const FloatingAssistant = defineAsyncComponent(() => import('~/components/ai/FloatingAssistant.vue'))
 const isCommandOpen = useState<boolean>('command-palette-open', () => false)
+const shouldLoadAssistant = ref(false)
+
+let assistantTimer: ReturnType<typeof setTimeout> | null = null
+let assistantIdleId: number | null = null
+
+function loadAssistant() {
+  if (shouldLoadAssistant.value) return
+  shouldLoadAssistant.value = true
+  cleanupAssistantTriggers()
+}
+
+function cleanupAssistantTriggers() {
+  if (assistantTimer !== null) {
+    clearTimeout(assistantTimer)
+    assistantTimer = null
+  }
+  if (assistantIdleId !== null && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+    window.cancelIdleCallback(assistantIdleId)
+    assistantIdleId = null
+  }
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('pointerdown', loadAssistant)
+    window.removeEventListener('keydown', loadAssistant)
+    window.removeEventListener('scroll', loadAssistant)
+  }
+}
 
 function handleCommandShortcut(e: KeyboardEvent) {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -16,10 +42,19 @@ function handleCommandShortcut(e: KeyboardEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', handleCommandShortcut)
+  window.addEventListener('pointerdown', loadAssistant, { once: true, passive: true })
+  window.addEventListener('keydown', loadAssistant, { once: true, passive: true })
+  window.addEventListener('scroll', loadAssistant, { once: true, passive: true })
+  if ('requestIdleCallback' in window) {
+    assistantIdleId = window.requestIdleCallback(loadAssistant, { timeout: 2500 })
+  } else {
+    assistantTimer = setTimeout(loadAssistant, 1800)
+  }
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleCommandShortcut)
+  cleanupAssistantTriggers()
 })
 </script>
 
@@ -39,7 +74,7 @@ onUnmounted(() => {
     <ClientOnly>
       <CommandPalette v-if="isCommandOpen" />
       <div class="print:hidden">
-        <FloatingAssistant />
+        <FloatingAssistant v-if="shouldLoadAssistant" />
       </div>
     </ClientOnly>
   </div>

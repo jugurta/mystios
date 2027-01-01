@@ -7,6 +7,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const { isAsleep, wakeUp } = useFloatingAssistant()
+const { user } = useAuth()
 const isCommandOpen = useState<boolean>('command-palette-open', () => false)
 const isMobileMenuOpen = ref(false)
 
@@ -168,6 +169,18 @@ function closeMobileMenu() {
 
       <!-- Utility Controls & Actions -->
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <ClientOnly>
+          <NuxtLink
+            v-if="user?.email"
+            :to="localePath('/admin')"
+            class="hidden md:inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[11px] font-mono font-medium text-primary hover:bg-primary/20 transition-colors max-w-[180px]"
+            :title="user.email"
+          >
+            <UIcon name="i-lucide-mail" class="w-3 h-3 shrink-0" />
+            <span class="truncate">{{ user.email }}</span>
+          </NuxtLink>
+        </ClientOnly>
+
         <Transition name="nap">
           <button
             v-if="isAsleep"

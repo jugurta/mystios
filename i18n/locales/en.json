@@ -485,5 +485,45 @@
         }
       }
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Technical articles, architecture notes, and lessons learned.",
+    "empty": "No published articles yet. Check back soon!",
+    "back_to_blog": "Back to Blog",
+    "read_more": "Read article",
+    "all_locales": "All languages",
+    "published_on": "Published on",
+    "not_found": "Article not found or not published yet."
+  },
+  "admin": {
+    "login_title": "Admin Console",
+    "login_subtitle": "Sign in with your Supabase account to manage blog articles.",
+    "email": "Email",
+    "password": "Password",
+    "sign_in": "Sign In",
+    "sign_out": "Sign Out",
+    "not_configured": "Supabase is not configured. Set SUPABASE_URL and SUPABASE_KEY in your environment.",
+    "dashboard_title": "Articles Management",
+    "new_article": "New Article",
+    "edit_article": "Edit Article",
+    "create_article": "Create Article",
+    "save_changes": "Save Changes",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirm_delete": "Are you sure you want to delete this article?",
+    "status_published": "Published",
+    "status_draft": "Draft",
+    "field_title": "Title",
+    "field_slug": "Slug",
+    "field_locale": "Language",
+    "field_excerpt": "Excerpt",
+    "field_tags": "Tags (comma-separated)",
+    "field_cover": "Cover image URL (optional)",
+    "field_content": "Content (Markdown)",
+    "field_published": "Published",
+    "tab_write": "Write",
+    "tab_preview": "Preview",
+    "no_articles": "No articles yet. Click \"New Article\" to write your first post."
   }
 }

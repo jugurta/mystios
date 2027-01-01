@@ -8,14 +8,21 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/ui',
     '@nuxtjs/i18n',
+    '@nuxtjs/supabase',
     ...(process.env.VITEST ? ['@nuxt/test-utils/module'] : [])
   ],
+  supabase: {
+    url: process.env.SUPABASE_URL || 'https://placeholder.supabase.co',
+    key: process.env.SUPABASE_KEY || 'placeholder-anon-key',
+    redirect: false
+  },
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
     public: {
       plausibleDomain: '',
       umamiWebsiteId: '',
-      umamiSrc: 'https://cloud.umami.is/script.js'
+      umamiSrc: 'https://cloud.umami.is/script.js',
+      supabaseConfigured: Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_KEY)
     }
   },
   icon: {
@@ -67,6 +74,13 @@ export default defineNuxtConfig({
         'lucide:timer',
         'lucide:trophy',
         'lucide:x',
+        'lucide:pen-line',
+        'lucide:plus',
+        'lucide:pencil',
+        'lucide:eye',
+        'lucide:log-out',
+        'lucide:lock',
+        'lucide:book-open',
         'simple-icons:github',
         'simple-icons:linkedin',
         'simple-icons:medium'
