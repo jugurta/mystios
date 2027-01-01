@@ -31,6 +31,7 @@ useSeoMeta({
   <div class="relative">
     <HeroSection />
     <LazyHomeAboutSection hydrate-on-visible />
+    <LazyHomeServicesSection hydrate-on-visible />
     <LazyHomeExperienceSection hydrate-on-visible />
     <LazyHomeProjectsSection hydrate-on-visible />
     <LazyHomeSkillsSection hydrate-on-visible />

@@ -271,6 +271,33 @@
     "legal_notice": "Mentions légales",
     "agent_mode": "Mode Agent"
   },
+  "services": {
+    "badge": "Services",
+    "title": "Mes services",
+    "subtitle": "De l'idée à la mise en production, je conçois et développe des solutions sur mesure adaptées à vos besoins et préférences.",
+    "cta": "Discuter de votre projet",
+    "web": {
+      "title": "Applications web sur mesure",
+      "desc": "Je conçois et développe des applications web complètes from scratch, pensées selon vos préférences visuelles, fonctionnelles et techniques.",
+      "tag1": "Sur mesure",
+      "tag2": "UI / UX moderne",
+      "tag3": "Full-stack"
+    },
+    "android": {
+      "title": "Applications mobiles Android",
+      "desc": "Développement d'applications Android fiables, fluides et intuitives, de la maquette initiale jusqu'au déploiement.",
+      "tag1": "Android",
+      "tag2": "Performance",
+      "tag3": "Expérience mobile"
+    },
+    "domotics": {
+      "title": "Systèmes domotiques",
+      "desc": "Conception et intégration de systèmes domotiques pour automatiser, piloter et optimiser votre habitat ou vos espaces connectés.",
+      "tag1": "Automatisation",
+      "tag2": "IoT & capteurs",
+      "tag3": "Smart Home"
+    }
+  },
   "agent": {
     "badge": "Mode Agent",
     "title": "Conçu pour les humains et les agents IA",

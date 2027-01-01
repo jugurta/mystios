@@ -271,6 +271,33 @@
     "legal_notice": "Legal Notice",
     "agent_mode": "Agent Mode"
   },
+  "services": {
+    "badge": "Services",
+    "title": "My Services",
+    "subtitle": "From idea to production, I design and build custom solutions tailored to your goals and preferences.",
+    "cta": "Discuss your project",
+    "web": {
+      "title": "Custom Web Applications",
+      "desc": "I design and build full web applications from scratch, tailored to your visual, functional, and technical preferences.",
+      "tag1": "From scratch",
+      "tag2": "Modern UI / UX",
+      "tag3": "Full-stack"
+    },
+    "android": {
+      "title": "Android Mobile Apps",
+      "desc": "Development of reliable, smooth, and intuitive Android applications, from early prototype to store release.",
+      "tag1": "Android",
+      "tag2": "Performance",
+      "tag3": "Mobile UX"
+    },
+    "domotics": {
+      "title": "Domotic Systems",
+      "desc": "Design and integration of smart-home and domotic systems to automate, monitor, and control your connected spaces.",
+      "tag1": "Automation",
+      "tag2": "IoT & sensors",
+      "tag3": "Smart Home"
+    }
+  },
   "agent": {
     "badge": "Agent Mode",
     "title": "Built for Humans & AI Agents",
