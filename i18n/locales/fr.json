@@ -81,6 +81,8 @@
     "subtitle": "Une solide expérience dans la conception d'architectures stratégiques et la livraison de plateformes critiques à fort trafic.",
     "current": "Actuel",
     "filter_all": "Tout",
+    "prev_slide": "Expérience précédente",
+    "next_slide": "Expérience suivante",
     "filtered_by": "Filtré par",
     "clear_filter": "Effacer le filtre",
     "no_matches": "Aucun résultat pour cette technologie.",

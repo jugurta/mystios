@@ -4,6 +4,8 @@ export interface ExperienceItem {
   company: string
   location: string
   period: string
+  yearLabel: string
+  logo?: string
   current?: boolean
   descriptionKey: string
   achievementsKeys: string[]
@@ -18,6 +20,8 @@ export const experiencesData: ExperienceItem[] = [
     company: 'KIABI · via MYSTIOS',
     location: 'Lezennes, France',
     period: '03-2026 — Present',
+    yearLabel: '2026',
+    logo: '/images/companies/kiabi.png',
     current: true,
     descriptionKey: 'exp.kiabi.desc',
     achievementsKeys: [
@@ -44,6 +48,8 @@ export const experiencesData: ExperienceItem[] = [
     company: 'Decathlon · via MYSTIOS',
     location: 'Lille, France',
     period: '10-2024 — 03-2026',
+    yearLabel: '2024–2026',
+    logo: '/images/companies/decathlon.png',
     descriptionKey: 'exp.decathlon.desc',
     achievementsKeys: [
       'exp.decathlon.ach1',
@@ -70,6 +76,8 @@ export const experiencesData: ExperienceItem[] = [
     company: 'Leroy Merlin · via MYSTIOS',
     location: 'Lezennes, France',
     period: '10-2023 — 10-2024',
+    yearLabel: '2023–2024',
+    logo: '/images/companies/leroymerlin.png',
     descriptionKey: 'exp.leroymerlin.desc',
     achievementsKeys: [
       'exp.leroymerlin.ach1',
@@ -96,6 +104,8 @@ export const experiencesData: ExperienceItem[] = [
     company: 'Adeo (Adeo Productions / Adeo Services) · via SII & Unis',
     location: 'Lille, France',
     period: '01-2020 — 10-2023',
+    yearLabel: '2020–2023',
+    logo: '/images/companies/adeo.png',
     descriptionKey: 'exp.adeo.desc',
     achievementsKeys: [
       'exp.adeo.ach1',
@@ -123,6 +133,8 @@ export const experiencesData: ExperienceItem[] = [
     company: 'SpikeeLabs',
     location: 'Rennes, France',
     period: '09-2018 — 01-2020',
+    yearLabel: '2018–2020',
+    logo: '/images/companies/spikeelabs.png',
     descriptionKey: 'exp.spikeelabs.desc',
     achievementsKeys: [
       'exp.spikeelabs.ach1',
@@ -147,6 +159,8 @@ export const experiencesData: ExperienceItem[] = [
     company: 'Sopra Steria',
     location: 'Rennes, France',
     period: '03-2018 — 09-2018',
+    yearLabel: '2018',
+    logo: '/images/companies/soprasteria.png',
     descriptionKey: 'exp.consulting.desc',
     achievementsKeys: [
       'exp.consulting.ach1',

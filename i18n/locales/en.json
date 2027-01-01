@@ -81,6 +81,8 @@
     "subtitle": "Proven track record of architecting mission-critical platforms and delivering high-throughput production systems.",
     "current": "Current",
     "filter_all": "All",
+    "prev_slide": "Previous experience",
+    "next_slide": "Next experience",
     "filtered_by": "Filtered by",
     "clear_filter": "Clear filter",
     "no_matches": "No matching entries for this technology.",

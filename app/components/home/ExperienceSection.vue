@@ -10,19 +10,107 @@ const quickFilters = ['Java', 'Spring Boot', 'WebFlux', 'Kafka', 'PostgreSQL', '
 const filteredExperiences = computed(() =>
   experiences.filter(item => matchesTech(item.technologies))
 )
+
+const carouselRef = ref<HTMLElement | null>(null)
+const activeIndex = ref(0)
+const canScrollPrev = ref(false)
+const canScrollNext = ref(true)
+
+function updateCarouselState() {
+  const el = carouselRef.value
+  if (!el) return
+  canScrollPrev.value = el.scrollLeft > 4
+  canScrollNext.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+
+  const firstSlide = el.querySelector('li')
+  if (firstSlide) {
+    const slideWidth = firstSlide.getBoundingClientRect().width + 24
+    if (slideWidth > 0) {
+      activeIndex.value = Math.min(
+        Math.max(0, filteredExperiences.value.length - 1),
+        Math.max(0, Math.round(el.scrollLeft / slideWidth))
+      )
+    }
+  }
+}
+
+function scrollToSlide(index: number) {
+  const el = carouselRef.value
+  if (!el) return
+  const slides = el.querySelectorAll('li')
+  const target = slides[index]
+  if (target) {
+    el.scrollTo({ left: target.offsetLeft, behavior: 'smooth' })
+  }
+  activeIndex.value = index
+}
+
+function scrollPrev() {
+  scrollToSlide(Math.max(0, activeIndex.value - 1))
+}
+
+function scrollNext() {
+  scrollToSlide(Math.min(filteredExperiences.value.length - 1, activeIndex.value + 1))
+}
+
+watch(filteredExperiences, () => {
+  nextTick(() => {
+    if (carouselRef.value) carouselRef.value.scrollLeft = 0
+    activeIndex.value = 0
+    updateCarouselState()
+  })
+})
+
+onMounted(() => {
+  updateCarouselState()
+  window.addEventListener('resize', updateCarouselState)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', updateCarouselState)
+})
 </script>
 
 <template>
   <section id="experience" class="py-20 border-b border-default bg-muted/20 scroll-mt-16">
     <UContainer>
-      <SectionHeading
-        :badge="t('exp.badge')"
-        :title="t('exp.title')"
-        :subtitle="t('exp.subtitle')"
-      />
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
+        <SectionHeading
+          :badge="t('exp.badge')"
+          :title="t('exp.title')"
+          :subtitle="t('exp.subtitle')"
+          class="mb-0!"
+        />
+
+        <div
+          v-if="filteredExperiences.length > 1"
+          class="flex items-center gap-2 shrink-0"
+        >
+          <UButton
+            color="neutral"
+            variant="outline"
+            size="sm"
+            icon="i-lucide-chevron-left"
+            :disabled="!canScrollPrev"
+            :aria-label="t('exp.prev_slide')"
+            class="project-pane-btn ring-0 h-10 w-10 justify-center cursor-pointer disabled:opacity-40"
+            @click="scrollPrev"
+          />
+          <UButton
+            color="neutral"
+            variant="outline"
+            size="sm"
+            icon="i-lucide-chevron-right"
+            :disabled="!canScrollNext"
+            :aria-label="t('exp.next_slide')"
+            class="project-pane-btn ring-0 h-10 w-10 justify-center cursor-pointer disabled:opacity-40"
+            @click="scrollNext"
+          />
+        </div>
+      </div>
 
       <!-- Shared Career & Projects Tech Filter Bar -->
-      <div class="flex flex-wrap items-center gap-2 mb-8">
+      <div class="flex flex-wrap items-center gap-2 mb-6">
         <button
           type="button"
           :class="[
@@ -62,24 +150,71 @@ const filteredExperiences = computed(() =>
         </button>
       </div>
 
-      <div class="relative space-y-8 before:absolute before:inset-0 before:left-3.5 sm:before:left-5 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary/60 before:via-default before:to-default">
-        <div
+      <!-- Year-by-Year Timeline Rail -->
+      <div
+        v-if="filteredExperiences.length > 0"
+        class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"
+        role="tablist"
+      >
+        <button
+          v-for="(item, idx) in filteredExperiences"
+          :key="item.id"
+          type="button"
+          role="tab"
+          :aria-selected="activeIndex === idx"
+          class="flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-mono transition-all duration-200 cursor-pointer"
+          :class="activeIndex === idx
+            ? 'border-primary bg-primary/10 text-primary font-semibold shadow-xs'
+            : 'border-default bg-default/75 text-muted hover:text-highlighted hover:border-primary/40'"
+          @click="scrollToSlide(idx)"
+        >
+          <img
+            v-if="item.logo"
+            :src="item.logo"
+            :alt="item.company"
+            width="20"
+            height="20"
+            class="h-5 w-5 rounded-full bg-white object-contain p-0.5 border border-default/50"
+          />
+          <span>{{ item.yearLabel }}</span>
+        </button>
+      </div>
+
+      <!-- Year-by-Year Carousel -->
+      <ul
+        v-if="filteredExperiences.length > 0"
+        ref="carouselRef"
+        class="relative flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2"
+        @scroll.passive="updateCarouselState"
+      >
+        <li
           v-for="item in filteredExperiences"
           :key="item.id"
-          class="relative flex items-start gap-4 sm:gap-6"
+          class="w-full lg:w-[calc(50%-0.75rem)] shrink-0 snap-start flex"
         >
-          <!-- Timeline Node Marker -->
-          <div class="relative z-10 flex h-7 w-7 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-default shadow-xs mt-1">
-            <span v-if="item.current" class="animate-ping absolute inline-flex h-4 w-4 rounded-full bg-primary opacity-40" />
-            <span class="relative h-2.5 w-2.5 rounded-full bg-primary" />
-          </div>
+          <article class="project-pane flex h-full w-full flex-col p-6 sm:p-7">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-default/60 bg-white p-1.5 shadow-xs">
+                <img
+                  v-if="item.logo"
+                  :src="item.logo"
+                  :alt="item.company"
+                  width="40"
+                  height="40"
+                  class="h-full w-full object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <UIcon v-else name="i-lucide-building-2" class="h-6 w-6 text-primary" />
+                <span
+                  v-if="item.current"
+                  class="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-white"
+                />
+              </div>
 
-          <!-- Experience Card -->
-          <div class="bento-card flex-1 p-6 sm:p-8 shadow-xs">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-              <div>
+              <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h3 class="text-base sm:text-lg font-bold text-highlighted">
+                  <h3 class="text-base sm:text-lg font-bold tracking-tight text-highlighted">
                     {{ t(item.roleKey) }}
                   </h3>
                   <UBadge
@@ -101,20 +236,21 @@ const filteredExperiences = computed(() =>
                     {{ item.badge }}
                   </UBadge>
                 </div>
+
                 <p class="text-xs sm:text-sm font-semibold text-primary mt-0.5">
                   {{ item.company }}
                 </p>
-              </div>
 
-              <div class="flex items-center gap-3 text-xs text-muted font-mono shrink-0">
-                <span class="flex items-center gap-1">
-                  <UIcon name="i-lucide-calendar" class="w-3.5 h-3.5" />
-                  {{ item.period }}
-                </span>
-                <span class="flex items-center gap-1">
-                  <UIcon name="i-lucide-map-pin" class="w-3.5 h-3.5" />
-                  {{ item.location }}
-                </span>
+                <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted font-mono">
+                  <span class="flex items-center gap-1">
+                    <UIcon name="i-lucide-calendar" class="w-3.5 h-3.5" />
+                    {{ item.period }}
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <UIcon name="i-lucide-map-pin" class="w-3.5 h-3.5" />
+                    {{ item.location }}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -135,7 +271,7 @@ const filteredExperiences = computed(() =>
             </div>
 
             <!-- Interactive Tech Stack Badges -->
-            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-default">
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-4 border-t border-default/60">
               <button
                 v-for="tech in item.technologies"
                 :key="tech"
@@ -153,16 +289,32 @@ const filteredExperiences = computed(() =>
                 </UBadge>
               </button>
             </div>
-          </div>
-        </div>
-      </div>
+          </article>
+        </li>
+      </ul>
 
       <p
-        v-if="filteredExperiences.length === 0"
+        v-else
         class="text-sm text-muted text-center py-10 font-mono"
       >
         {{ t('exp.no_matches') }}
       </p>
+
+      <!-- Pagination Dots -->
+      <div
+        v-if="filteredExperiences.length > 1"
+        class="mt-6 flex items-center justify-center gap-2"
+      >
+        <button
+          v-for="(item, idx) in filteredExperiences"
+          :key="item.id"
+          type="button"
+          :aria-label="`${item.yearLabel} — ${item.company}`"
+          class="h-2 rounded-full transition-all duration-300 cursor-pointer"
+          :class="activeIndex === idx ? 'w-6 bg-primary' : 'w-2 bg-muted/60 hover:bg-muted'"
+          @click="scrollToSlide(idx)"
+        />
+      </div>
     </UContainer>
   </section>
 </template>
