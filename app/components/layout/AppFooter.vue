@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const localePath = useLocalePath()
 const currentYear = new Date().getFullYear()
 
 function scrollToTop() {
@@ -68,9 +69,18 @@ function scrollToTop() {
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-        <p>
-          © {{ currentYear }} Jugurtha AIT OUFELLA. {{ t('footer.rights') }}
-        </p>
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+          <p>
+            © {{ currentYear }} Jugurtha AIT OUFELLA. {{ t('footer.rights') }}
+          </p>
+          <span aria-hidden="true">·</span>
+          <NuxtLink
+            :to="localePath('/mentions-legales')"
+            class="hover:text-highlighted underline-offset-4 hover:underline transition-colors"
+          >
+            {{ t('footer.legal_notice') }}
+          </NuxtLink>
+        </div>
         <p class="font-mono">
           {{ t('footer.built_with') }}
         </p>

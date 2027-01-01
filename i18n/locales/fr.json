@@ -259,7 +259,49 @@
     "rights": "Tous droits réservés.",
     "tagline": "Lead Développeur Backend & Software Craftsman spécialisé en Java, Spring Boot 3, Architectures Réactives et Systèmes Cloud.",
     "built_with": "Conçu avec Nuxt 4, Nuxt UI v4 & Tailwind CSS.",
-    "back_to_top": "Haut de page"
+    "back_to_top": "Haut de page",
+    "legal_notice": "Mentions légales"
+  },
+  "legal": {
+    "badge": "Informations légales",
+    "title": "Mentions légales",
+    "subtitle": "Informations réglementaires relatives à l'éditeur, à l'hébergement et à l'utilisation de ce site conformément à la loi n° 2004-575 du 21 juin 2004 (LCEN).",
+    "last_updated": "Dernière mise à jour : janvier 2027",
+    "publisher": {
+      "title": "Éditeur du site",
+      "company_label": "Raison sociale",
+      "legal_form_label": "Forme juridique",
+      "legal_form_value": "Société à responsabilité limitée (SARL)",
+      "address_label": "Siège social",
+      "siren_label": "SIREN",
+      "siret_label": "SIRET (siège)",
+      "rcs_label": "RCS",
+      "ape_label": "Code NAF / APE",
+      "ape_value": "62.02A — Conseil en systèmes et logiciels informatiques",
+      "vat_label": "TVA intracommunautaire",
+      "director_label": "Directeur de la publication",
+      "director_value": "Jugurtha AIT OUFELLA (Gérant)",
+      "email_label": "Email de contact",
+      "pappers_link": "Consulter la fiche officielle sur Pappers"
+    },
+    "hosting": {
+      "title": "Hébergement",
+      "provider_label": "Hébergeur",
+      "address_label": "Adresse",
+      "website_label": "Site web"
+    },
+    "intellectual_property": {
+      "title": "Propriété intellectuelle",
+      "body": "L'ensemble du contenu de ce site (textes, visuels, schémas d'architecture, code source présenté, marques et logos) est la propriété exclusive de MYSTIOS / Jugurtha AIT OUFELLA, sauf mention contraire. Toute reproduction, représentation, modification ou adaptation, totale ou partielle, est interdite sans autorisation écrite préalable."
+    },
+    "privacy": {
+      "title": "Données personnelles & cookies",
+      "body": "Ce site ne dépose aucun cookie publicitaire ni traceur tiers invasif. Les mesures d'audience éventuelles sont réalisées de manière agrégée et anonyme. Les échanges effectués via l'adresse email de contact sont strictement utilisés pour répondre à votre demande. Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification et de suppression de vos données en écrivant à l'adresse de contact indiquée ci-dessus."
+    },
+    "liability": {
+      "title": "Limitation de responsabilité",
+      "body": "MYSTIOS s'efforce d'assurer l'exactitude et la mise à jour des informations publiées sur ce site, mais ne saurait garantir l'absence d'erreurs ou d'omissions. Les liens hypertextes vers des sites tiers sont fournis à titre informatif et n'engagent pas la responsabilité de l'éditeur."
+    }
   },
   "game": {
     "mode_game": "Jeu 2D",

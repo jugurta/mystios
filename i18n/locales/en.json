@@ -259,7 +259,49 @@
     "rights": "All rights reserved.",
     "tagline": "Lead Backend Engineer & Software Craftsman specializing in Java, Spring Boot 3, Reactive Architecture, and Cloud Systems.",
     "built_with": "Built with Nuxt 4, Nuxt UI v4 & Tailwind CSS.",
-    "back_to_top": "Back to top"
+    "back_to_top": "Back to top",
+    "legal_notice": "Legal Notice"
+  },
+  "legal": {
+    "badge": "Legal Information",
+    "title": "Legal Notice",
+    "subtitle": "Regulatory disclosures regarding the publisher, hosting provider, and terms of use for this website in accordance with French law No. 2004-575 of June 21, 2004 (LCEN).",
+    "last_updated": "Last updated: January 2027",
+    "publisher": {
+      "title": "Publisher",
+      "company_label": "Company name",
+      "legal_form_label": "Legal form",
+      "legal_form_value": "Limited liability company (SARL)",
+      "address_label": "Registered office",
+      "siren_label": "SIREN",
+      "siret_label": "SIRET (head office)",
+      "rcs_label": "Trade Register (RCS)",
+      "ape_label": "NAF / APE code",
+      "ape_value": "62.02A — Computer systems and software consultancy",
+      "vat_label": "Intra-community VAT",
+      "director_label": "Publication director",
+      "director_value": "Jugurtha AIT OUFELLA (Managing Director)",
+      "email_label": "Contact email",
+      "pappers_link": "View official record on Pappers"
+    },
+    "hosting": {
+      "title": "Hosting",
+      "provider_label": "Provider",
+      "address_label": "Address",
+      "website_label": "Website"
+    },
+    "intellectual_property": {
+      "title": "Intellectual Property",
+      "body": "All content on this website (texts, visuals, architecture diagrams, showcased source code, trademarks, and logos) is the exclusive property of MYSTIOS / Jugurtha AIT OUFELLA unless otherwise stated. Any reproduction, representation, modification, or adaptation, in whole or in part, is prohibited without prior written consent."
+    },
+    "privacy": {
+      "title": "Personal Data & Cookies",
+      "body": "This website does not use advertising cookies or intrusive third-party trackers. Any audience measurement is aggregated and anonymous. Messages sent via the contact email are used strictly to respond to your inquiry. In accordance with the GDPR, you have the right to access, rectify, or delete your personal data by writing to the contact email listed above."
+    },
+    "liability": {
+      "title": "Limitation of Liability",
+      "body": "MYSTIOS strives to keep the information published on this website accurate and up to date, but cannot guarantee it is free of errors or omissions. External links to third-party websites are provided for informational purposes only and do not engage the publisher's liability."
+    }
   },
   "game": {
     "mode_game": "2D Game",
