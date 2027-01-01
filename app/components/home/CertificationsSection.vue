@@ -28,6 +28,8 @@ const { certifications } = usePortfolio()
               <img
                 :src="cert.badgeImage"
                 :alt="cert.title"
+                width="72"
+                height="72"
                 class="max-h-full max-w-full object-contain"
                 loading="lazy"
                 decoding="async"

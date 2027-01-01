@@ -10,6 +10,17 @@ import ContactSection from '~/components/home/ContactSection.vue'
 
 const { t } = useI18n()
 
+useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      href: '/images/avatar.webp',
+      fetchpriority: 'high'
+    }
+  ]
+})
+
 useSeoMeta({
   title: () => t('hero.title'),
   description: () => t('hero.subtitle'),

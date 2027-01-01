@@ -33,6 +33,7 @@ function onInternalCardClick() {
 
 // Drag & position state
 const rootEl = ref<HTMLElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
 const dragX = ref(0)
 const dragY = ref(0)
 const isDragging = ref(false)
@@ -169,6 +170,13 @@ watch(isOpen, (val) => {
     showGreeting.value = false
     updatePlacement()
     scrollToBottom()
+    nextTick(() => {
+      panelRef.value?.focus()
+    })
+  } else {
+    nextTick(() => {
+      rootEl.value?.querySelector<HTMLButtonElement>('.guide-trigger, button[aria-expanded]')?.focus()
+    })
   }
 })
 
@@ -223,11 +231,16 @@ onBeforeUnmount(() => {
           isUpperHalf ? 'under' : 'over',
           isLeftHalf ? 'align-left' : 'align-right'
         ]"
-        class="rounded-2xl border border-default bg-default/95 backdrop-blur-xl shadow-lg px-3.5 py-2 text-xs font-medium text-highlighted cursor-pointer"
-        @click="toggle"
+        class="rounded-2xl border border-default bg-default/95 backdrop-blur-xl shadow-lg px-3.5 py-2 text-xs font-medium text-highlighted"
       >
         <div class="flex items-center gap-2">
-          <span>{{ t('ai.floating.greeting') }}</span>
+          <button
+            type="button"
+            class="text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-primary rounded"
+            @click="toggle"
+          >
+            {{ t('ai.floating.greeting') }}
+          </button>
           <button
             type="button"
             class="text-muted hover:text-highlighted transition-colors -mr-1 p-0.5 cursor-pointer"
@@ -244,6 +257,8 @@ onBeforeUnmount(() => {
     <Transition name="guide-pop">
       <div
         v-if="isOpen"
+        ref="panelRef"
+        tabindex="-1"
         role="dialog"
         :aria-label="t('ai.title')"
         :class="[
@@ -259,6 +274,8 @@ onBeforeUnmount(() => {
             <img
               src="/images/avatar.webp"
               alt="Jugurtha AIT OUFELLA"
+              width="32"
+              height="32"
               class="h-8 w-8 rounded-xl border border-default bg-default object-contain p-0.5 shrink-0"
             />
             <div class="min-w-0">
@@ -328,7 +345,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Panel Body -->
-        <div ref="scrollContainer" class="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 min-h-[14rem]">
+        <div ref="scrollContainer" aria-live="polite" aria-relevant="additions" class="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 min-h-[14rem]">
           <!-- Welcome State -->
           <div v-if="messages.length === 0" class="space-y-3 py-1">
             <div class="text-center space-y-1">

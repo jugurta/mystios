@@ -116,6 +116,8 @@ const ariaSummary = computed(() =>
       <img
         :src="props.avatarSrc"
         :alt="props.avatarAlt"
+        width="320"
+        height="320"
         :class="[
           'object-contain filter drop-shadow-md transition-all duration-300',
           showPolygon
@@ -176,7 +178,9 @@ const ariaSummary = computed(() =>
       <g
         v-for="(v, i) in vertexPoints"
         :key="v.key"
-        class="cursor-pointer"
+        tabindex="0"
+        :aria-label="v.lines.join(' ')"
+        class="cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--ui-primary)]"
         @mouseenter="activeIndex = i"
         @mouseleave="activeIndex = null"
         @focus="activeIndex = i"

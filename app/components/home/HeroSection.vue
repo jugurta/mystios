@@ -20,7 +20,7 @@ const { profile, certifications } = usePortfolio()
           <!-- Availability Badge -->
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-default bg-default/80 backdrop-blur-md shadow-xs">
             <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
               <span class="relative inline-flex rounded-full h-2 w-2 bg-primary" />
             </span>
             <span class="text-xs font-medium text-highlighted">

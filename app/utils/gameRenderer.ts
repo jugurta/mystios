@@ -70,6 +70,8 @@ const parsedPalettes: ParsedPalette[] = gameZones.map(z => ({
 export function getBlendedPalette(centerX: number): ZonePalette {
   const idx = gameZones.findIndex(z => centerX >= z.startX && centerX < z.endX)
   const currentIdx = idx === -1 ? gameZones.length - 1 : idx
+  ensureZoneBackgroundLoaded(currentIdx)
+  ensureZoneBackgroundLoaded(currentIdx + 1)
   const z = gameZones[currentIdx]!
   const transitionWidth = 220
 
@@ -129,15 +131,20 @@ function getLabelWidth(ctx: CanvasRenderingContext2D, label: string): number {
 // Client-only background image cache
 const bgImageCache = new Map<string, HTMLImageElement>()
 
-export function preloadZoneBackgrounds() {
+function ensureZoneBackgroundLoaded(index: number) {
   if (typeof Image === 'undefined') return
-  for (let i = 0; i < gameZones.length; i++) {
-    const src = gameZones[i]!.backgroundImage
-    if (!src || bgImageCache.has(src)) continue
-    const img = new Image()
-    img.src = src
-    bgImageCache.set(src, img)
-  }
+  const zone = gameZones[index]
+  const src = zone?.backgroundImage
+  if (!src || bgImageCache.has(src)) return
+  const img = new Image()
+  img.decoding = 'async'
+  img.src = src
+  bgImageCache.set(src, img)
+}
+
+export function preloadZoneBackgrounds() {
+  ensureZoneBackgroundLoaded(0)
+  ensureZoneBackgroundLoaded(1)
 }
 
 // Client-only hero sprite cache
@@ -222,6 +229,8 @@ export function drawZoneBackground(
 ): boolean {
   const idx = gameZones.findIndex(z => centerX >= z.startX && centerX < z.endX)
   const currentIdx = idx === -1 ? gameZones.length - 1 : idx
+  ensureZoneBackgroundLoaded(currentIdx)
+  ensureZoneBackgroundLoaded(currentIdx + 1)
   const z = gameZones[currentIdx]!
   const currentImg = z.backgroundImage ? bgImageCache.get(z.backgroundImage) : undefined
   const drewCurrent = currentImg ? drawCoverImage(ctx, currentImg, visibleWorldW, GROUND_Y, cameraX, 1) : false

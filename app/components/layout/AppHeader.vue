@@ -118,7 +118,7 @@ function closeMobileMenu() {
 
     <UContainer class="flex h-16 items-center justify-between gap-2">
       <!-- Logo & Personal Brand -->
-      <NuxtLink :to="localePath('/')" class="group flex items-center gap-2.5 focus:outline-none shrink-0">
+      <NuxtLink :to="localePath('/')" class="group flex items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shrink-0">
         <div class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-default bg-muted/80 font-bold text-sm tracking-wider transition-all duration-200 group-hover:border-primary group-hover:shadow-sm group-hover:shadow-primary/20">
           <span class="text-highlighted">JAO</span>
           <span class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-default" />
@@ -134,11 +134,12 @@ function closeMobileMenu() {
       </NuxtLink>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="hidden lg:flex items-center gap-1">
+      <nav :aria-label="t('nav.navigation')" class="hidden lg:flex items-center gap-1">
         <template v-for="link in navLinks" :key="link.to">
           <NuxtLink
             v-if="link.isGame || link.isAi"
             :to="link.to"
+            :aria-current="isLinkActive(link) ? 'page' : undefined"
             :class="[
               'ml-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 border',
               isLinkActive(link)
@@ -152,6 +153,7 @@ function closeMobileMenu() {
           <NuxtLink
             v-else
             :to="link.to"
+            :aria-current="isLinkActive(link) ? 'page' : undefined"
             :class="[
               'px-2.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200',
               isLinkActive(link)
@@ -178,6 +180,8 @@ function closeMobileMenu() {
             <img
               src="/images/avatar.webp"
               alt="AI Assistant sleeping"
+              width="28"
+              height="28"
               class="w-7 h-7 rounded-lg object-contain border border-default bg-muted/60 p-0.5"
             />
             <i aria-hidden="true">Z</i>
@@ -249,11 +253,12 @@ function closeMobileMenu() {
             </div>
 
             <!-- Mobile Nav Links -->
-            <nav class="flex flex-col space-y-1">
+            <nav :aria-label="`${t('nav.navigation')} (mobile)`" class="flex flex-col space-y-1">
               <NuxtLink
                 v-for="link in navLinks"
                 :key="link.to"
                 :to="link.to"
+                :aria-current="isLinkActive(link) ? 'page' : undefined"
                 :class="[
                   'flex items-center gap-2 px-3 py-2.5 text-sm font-medium rounded-xl transition-colors',
                   link.isGame || link.isAi
