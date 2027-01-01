@@ -194,10 +194,10 @@ function closeMobileMenu() {
           variant="outline"
           size="xs"
           icon="i-lucide-search"
-          :aria-label="t('nav.search')"
           class="cursor-pointer gap-1.5"
           @click="isCommandOpen = true"
         >
+          <span class="sr-only">{{ t('nav.search') }} </span>
           <kbd class="hidden sm:inline-flex items-center font-mono text-[10px] text-muted">
             Ctrl K
           </kbd>

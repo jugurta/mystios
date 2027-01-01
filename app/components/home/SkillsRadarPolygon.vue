@@ -99,7 +99,6 @@ const ariaSummary = computed(() =>
       type="button"
       class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-default bg-default/90 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono font-semibold text-highlighted shadow-xs hover:border-primary/60 hover:text-primary transition-colors cursor-pointer"
       :aria-pressed="showPolygon"
-      :aria-label="t('hero.radar.toggle_aria')"
       @click="showPolygon = !showPolygon"
     >
       <UIcon :name="showPolygon ? 'i-lucide-layers' : 'i-lucide-sparkles'" class="w-3 h-3 text-primary" />

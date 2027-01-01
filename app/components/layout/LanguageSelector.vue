@@ -32,7 +32,7 @@ const items = computed(() => [
       variant="ghost"
       size="sm"
       class="font-semibold text-xs tracking-wider cursor-pointer uppercase"
-      :aria-label="t('nav.switch_lang')"
+      :aria-label="`${t('nav.switch_lang')} ${locale}`"
     >
       <UIcon name="i-lucide-languages" class="w-4 h-4 mr-1 text-muted" />
       {{ locale }}

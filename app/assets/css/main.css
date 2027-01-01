@@ -2,6 +2,15 @@
 @import "@nuxt/ui";
 
 @layer base {
+  :root {
+    --ui-primary: var(--ui-color-primary-800);
+    --ui-text-muted: var(--ui-color-neutral-600);
+  }
+
+  .dark {
+    --ui-primary: var(--ui-color-primary-400);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
