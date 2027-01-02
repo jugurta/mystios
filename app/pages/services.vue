@@ -121,7 +121,7 @@ useSeoMeta({
           :aria-selected="activeFilter === service.id"
           class="shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer"
           :class="activeFilter === service.id
-            ? 'border-primary bg-primary text-white shadow-xs font-semibold'
+            ? 'border-primary bg-primary text-inverted shadow-xs font-semibold'
             : 'border-default bg-default/80 text-muted hover:border-primary/50 hover:text-highlighted'"
           @click="activeFilter = service.id"
         >
@@ -135,7 +135,7 @@ useSeoMeta({
           :aria-selected="activeFilter === 'all'"
           class="shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-mono font-medium transition-all cursor-pointer"
           :class="activeFilter === 'all'
-            ? 'border-primary bg-primary text-white shadow-xs font-semibold'
+            ? 'border-primary bg-primary text-inverted shadow-xs font-semibold'
             : 'border-default bg-muted/40 text-muted hover:border-primary/50 hover:text-highlighted'"
           @click="activeFilter = 'all'"
         >

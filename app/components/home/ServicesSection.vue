@@ -29,7 +29,7 @@ function handleRequestService(serviceId: ServiceId) {
 </script>
 
 <template>
-  <section id="services" class="py-12 sm:py-20 border-b border-default bg-default scroll-mt-16">
+  <section id="services" class="section-auto py-12 sm:py-20 border-b border-default bg-default scroll-mt-16">
     <UContainer>
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
         <SectionHeading
@@ -143,7 +143,7 @@ function handleRequestService(serviceId: ServiceId) {
       </ul>
 
       <!-- Mobile Carousel Pagination Dots -->
-      <div class="mt-4 flex items-center justify-center gap-2 md:hidden" role="tablist">
+      <div class="mt-3 flex items-center justify-center gap-0.5 md:hidden" role="tablist">
         <button
           v-for="(service, idx) in companyServicesData"
           :key="service.id"
@@ -151,10 +151,14 @@ function handleRequestService(serviceId: ServiceId) {
           role="tab"
           :aria-selected="activeIndex === idx"
           :aria-label="t(service.titleKey)"
-          class="h-2 rounded-full transition-all duration-300 cursor-pointer"
-          :class="activeIndex === idx ? 'w-6 bg-primary' : 'w-2 bg-muted/60 hover:bg-muted'"
+          class="inline-flex h-6 min-w-6 items-center justify-center px-1 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           @click="scrollToSlide(idx)"
-        />
+        >
+          <span
+            class="block h-2 rounded-full transition-all duration-300"
+            :class="activeIndex === idx ? 'w-6 bg-primary' : 'w-2 bg-muted/60 hover:bg-muted'"
+          />
+        </button>
       </div>
     </UContainer>
   </section>

@@ -76,7 +76,7 @@ useSeoMeta({
           :aria-selected="activeTab === 'skills'"
           class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
           :class="activeTab === 'skills'
-            ? 'bg-primary text-white shadow-xs'
+            ? 'bg-primary text-inverted shadow-xs'
             : 'text-muted hover:text-highlighted'"
           @click="activeTab = 'skills'"
         >
@@ -89,7 +89,7 @@ useSeoMeta({
           :aria-selected="activeTab === 'certifications'"
           class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
           :class="activeTab === 'certifications'
-            ? 'bg-primary text-white shadow-xs'
+            ? 'bg-primary text-inverted shadow-xs'
             : 'text-muted hover:text-highlighted'"
           @click="activeTab = 'certifications'"
         >
@@ -97,7 +97,7 @@ useSeoMeta({
           <span>{{ t('pages.skills.tab_certifications') }}</span>
           <span
             class="rounded-full px-1.5 py-0.5 text-[10px] font-mono"
-            :class="activeTab === 'certifications' ? 'bg-white/20 text-white' : 'bg-muted text-muted'"
+            :class="activeTab === 'certifications' ? 'bg-inverted/15 text-inverted' : 'bg-muted text-muted'"
           >
             {{ certifications.length }}
           </span>

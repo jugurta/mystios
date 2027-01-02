@@ -25,40 +25,40 @@ function scrollToTop() {
           <p class="text-xs text-muted max-w-md">
             {{ t('footer.tagline') }}
           </p>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-mono text-muted pt-1">
-            <NuxtLink :to="localePath('/')" class="hover:text-primary transition-colors">
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs font-mono text-muted pt-1">
+            <NuxtLink :to="localePath('/')" class="inline-flex min-h-6 items-center py-0.5 hover:text-primary transition-colors">
               {{ t('nav.company') }}
             </NuxtLink>
             <span aria-hidden="true">·</span>
-            <NuxtLink :to="localePath('/services')" class="hover:text-primary transition-colors">
+            <NuxtLink :to="localePath('/services')" class="inline-flex min-h-6 items-center py-0.5 hover:text-primary transition-colors">
               {{ t('nav.services') }}
             </NuxtLink>
             <span aria-hidden="true">·</span>
-            <NuxtLink :to="localePath('/projects')" class="hover:text-primary transition-colors">
+            <NuxtLink :to="localePath('/projects')" class="inline-flex min-h-6 items-center py-0.5 hover:text-primary transition-colors">
               {{ t('nav.projects') }}
             </NuxtLink>
             <span aria-hidden="true">·</span>
-            <NuxtLink :to="localePath('/experience')" class="hover:text-primary transition-colors">
+            <NuxtLink :to="localePath('/experience')" class="inline-flex min-h-6 items-center py-0.5 hover:text-primary transition-colors">
               {{ t('nav.experience') }}
             </NuxtLink>
             <span aria-hidden="true">·</span>
-            <NuxtLink :to="localePath('/skills')" class="hover:text-primary transition-colors">
+            <NuxtLink :to="localePath('/skills')" class="inline-flex min-h-6 items-center py-0.5 hover:text-primary transition-colors">
               {{ t('nav.skills') }}
             </NuxtLink>
             <span aria-hidden="true">·</span>
-            <NuxtLink :to="localePath('/blog')" class="hover:text-primary transition-colors">
+            <NuxtLink :to="localePath('/blog')" class="inline-flex min-h-6 items-center py-0.5 hover:text-primary transition-colors">
               {{ t('nav.blog') }}
             </NuxtLink>
             <span aria-hidden="true">·</span>
-            <NuxtLink :to="localePath('/architecture')" class="hover:text-primary transition-colors">
+            <NuxtLink :to="localePath('/architecture')" class="inline-flex min-h-6 items-center py-0.5 hover:text-primary transition-colors">
               {{ t('nav.architecture') }}
             </NuxtLink>
             <span aria-hidden="true">·</span>
-            <NuxtLink :to="localePath('/cv')" class="hover:text-primary transition-colors">
+            <NuxtLink :to="localePath('/cv')" class="inline-flex min-h-6 items-center py-0.5 hover:text-primary transition-colors">
               {{ t('nav.cv') }}
             </NuxtLink>
             <span aria-hidden="true">·</span>
-            <NuxtLink :to="localePath('/contact')" class="hover:text-primary transition-colors">
+            <NuxtLink :to="localePath('/contact')" class="inline-flex min-h-6 items-center py-0.5 hover:text-primary transition-colors">
               {{ t('nav.contact') }}
             </NuxtLink>
           </div>

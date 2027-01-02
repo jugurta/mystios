@@ -9,6 +9,7 @@
 
   .dark {
     --ui-primary: var(--ui-color-primary-400);
+    --ui-text-muted: var(--ui-color-neutral-400);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -25,15 +26,20 @@
   }
 
   .bento-card {
-    @apply rounded-2xl border border-default bg-default/75 backdrop-blur-md transition-all duration-300 ease-out hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5;
+    @apply rounded-2xl border border-default bg-default/95 transition-all duration-300 ease-out hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5;
   }
 
   .project-pane {
-    @apply rounded-[1.5rem] bg-default/75 dark:bg-default/65 backdrop-blur-md ring-1 ring-inset ring-black/5 dark:ring-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6),0_12px_32px_-12px_rgba(15,23,42,0.12)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:ring-primary/40;
+    @apply rounded-[1.5rem] bg-default/95 dark:bg-default/90 ring-1 ring-inset ring-black/5 dark:ring-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6),0_12px_32px_-12px_rgba(15,23,42,0.12)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:ring-primary/40;
   }
 
   .project-pane-btn {
-    @apply rounded-full bg-default/80 dark:bg-elevated/80 backdrop-blur-sm ring-1 ring-inset ring-black/10 dark:ring-white/12 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),0_4px_12px_-4px_rgba(15,23,42,0.12)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_4px_12px_-4px_rgba(0,0,0,0.4)] transition-all duration-200 hover:bg-elevated active:scale-[0.98];
+    @apply rounded-full bg-default/95 dark:bg-elevated/95 ring-1 ring-inset ring-black/10 dark:ring-white/12 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),0_4px_12px_-4px_rgba(15,23,42,0.12)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_4px_12px_-4px_rgba(0,0,0,0.4)] transition-all duration-200 hover:bg-elevated active:scale-[0.98];
+  }
+
+  .section-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
   }
 
   .no-scrollbar {
@@ -46,9 +52,12 @@
   }
 }
 
-@keyframes flow-dash {
-  to {
-    stroke-dashoffset: -24;
+@keyframes flow-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
@@ -93,7 +102,7 @@
 
 @keyframes slide-dot {
   0% {
-    left: 6%;
+    transform: translateX(6%);
     opacity: 0;
   }
   12% {
@@ -103,25 +112,23 @@
     opacity: 1;
   }
   100% {
-    left: 92%;
+    transform: translateX(92%);
     opacity: 0;
   }
 }
 
 @keyframes helmet-glow-pulse {
   0%, 100% {
-    opacity: 0.78;
-    filter: brightness(0.96);
+    opacity: 0.72;
   }
   50% {
     opacity: 1;
-    filter: brightness(1.18);
   }
 }
 
 .anim-flow-dash {
   stroke-dasharray: 6 6;
-  animation: flow-dash 1.2s linear infinite;
+  animation: flow-pulse 2.4s ease-in-out infinite;
 }
 
 .anim-float {

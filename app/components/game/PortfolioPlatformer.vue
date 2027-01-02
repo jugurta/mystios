@@ -891,7 +891,7 @@ onUnmounted(() => {
       <button
         type="button"
         aria-label="Jump"
-        class="pointer-events-auto h-12 px-5 rounded-2xl bg-primary text-white font-mono text-xs font-bold shadow-md active:scale-95 flex items-center gap-1.5"
+        class="pointer-events-auto h-12 px-5 rounded-2xl bg-primary text-inverted font-mono text-xs font-bold shadow-md active:scale-95 flex items-center gap-1.5"
         @pointerdown.prevent="triggerJump"
       >
         <UIcon name="i-lucide-arrow-up" class="w-4 h-4" />

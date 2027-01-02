@@ -90,10 +90,11 @@ function selectSide(next: SiteMode) {
     >
       <div class="relative h-8 w-8 sm:h-10 sm:w-10 shrink-0 rounded-xl overflow-hidden border border-default bg-muted/60">
         <img
-          src="/images/avatar.webp"
+          src="/images/avatar-sm.webp"
           alt="Jugurtha AIT OUFELLA"
           width="40"
           height="40"
+          decoding="async"
           class="h-full w-full object-cover"
         >
       </div>

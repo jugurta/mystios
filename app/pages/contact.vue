@@ -78,7 +78,7 @@ useSeoMeta({
           :aria-selected="activeTab === 'company'"
           class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
           :class="activeTab === 'company'
-            ? 'bg-primary text-white shadow-xs'
+            ? 'bg-primary text-inverted shadow-xs'
             : 'text-muted hover:text-highlighted'"
           @click="selectTab('company')"
         >
@@ -91,7 +91,7 @@ useSeoMeta({
           :aria-selected="activeTab === 'developer'"
           class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
           :class="activeTab === 'developer'
-            ? 'bg-primary text-white shadow-xs'
+            ? 'bg-primary text-inverted shadow-xs'
             : 'text-muted hover:text-highlighted'"
           @click="selectTab('developer')"
         >

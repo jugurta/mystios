@@ -21,7 +21,7 @@ export const experiencesData: ExperienceItem[] = [
     location: 'Lezennes, France',
     period: '03-2026 — Present',
     yearLabel: '2026',
-    logo: '/images/companies/kiabi.png',
+    logo: '/images/companies/kiabi.webp',
     current: true,
     descriptionKey: 'exp.kiabi.desc',
     achievementsKeys: [
@@ -49,7 +49,7 @@ export const experiencesData: ExperienceItem[] = [
     location: 'Lille, France',
     period: '10-2024 — 03-2026',
     yearLabel: '2024–2026',
-    logo: '/images/companies/decathlon.png',
+    logo: '/images/companies/decathlon.webp',
     descriptionKey: 'exp.decathlon.desc',
     achievementsKeys: [
       'exp.decathlon.ach1',
@@ -77,7 +77,7 @@ export const experiencesData: ExperienceItem[] = [
     location: 'Lezennes, France',
     period: '10-2023 — 10-2024',
     yearLabel: '2023–2024',
-    logo: '/images/companies/leroymerlin.png',
+    logo: '/images/companies/leroymerlin.webp',
     descriptionKey: 'exp.leroymerlin.desc',
     achievementsKeys: [
       'exp.leroymerlin.ach1',
@@ -105,7 +105,7 @@ export const experiencesData: ExperienceItem[] = [
     location: 'Lille, France',
     period: '01-2020 — 10-2023',
     yearLabel: '2020–2023',
-    logo: '/images/companies/adeo.png',
+    logo: '/images/companies/adeo.webp',
     descriptionKey: 'exp.adeo.desc',
     achievementsKeys: [
       'exp.adeo.ach1',
@@ -134,7 +134,7 @@ export const experiencesData: ExperienceItem[] = [
     location: 'Rennes, France',
     period: '09-2018 — 01-2020',
     yearLabel: '2018–2020',
-    logo: '/images/companies/spikeelabs.png',
+    logo: '/images/companies/spikeelabs.webp',
     descriptionKey: 'exp.spikeelabs.desc',
     achievementsKeys: [
       'exp.spikeelabs.ach1',
@@ -160,7 +160,7 @@ export const experiencesData: ExperienceItem[] = [
     location: 'Rennes, France',
     period: '03-2018 — 09-2018',
     yearLabel: '2018',
-    logo: '/images/companies/soprasteria.png',
+    logo: '/images/companies/soprasteria.webp',
     descriptionKey: 'exp.consulting.desc',
     achievementsKeys: [
       'exp.consulting.ach1',

@@ -211,10 +211,11 @@ function closeMobileMenu() {
             class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-default bg-muted/80 transition-all duration-200 group-hover:border-primary group-hover:shadow-sm group-hover:shadow-primary/20"
           >
             <img
-              src="/images/avatar.webp"
+              src="/images/avatar-sm.webp"
               alt="Jugurtha AIT OUFELLA"
               width="36"
               height="36"
+              decoding="async"
               class="h-full w-full rounded-xl object-cover"
             >
             <span class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-default" />
@@ -250,7 +251,7 @@ function closeMobileMenu() {
             :aria-pressed="isCompany"
             class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition-all duration-150 cursor-pointer"
             :class="isCompany
-              ? 'bg-primary text-white shadow-xs'
+              ? 'bg-primary text-inverted shadow-xs'
               : 'text-muted hover:text-highlighted'"
             @click="switchSide('company')"
           >
@@ -263,7 +264,7 @@ function closeMobileMenu() {
             :aria-pressed="!isCompany"
             class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition-all duration-150 cursor-pointer"
             :class="!isCompany
-              ? 'bg-primary text-white shadow-xs'
+              ? 'bg-primary text-inverted shadow-xs'
               : 'text-muted hover:text-highlighted'"
             @click="switchSide('developer')"
           >
@@ -312,7 +313,7 @@ function closeMobileMenu() {
               :class="[
                 'ml-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 border cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                 isInteractiveActive
-                  ? 'bg-primary text-white border-primary shadow-sm shadow-primary/30'
+                  ? 'bg-primary text-inverted border-primary shadow-sm shadow-primary/30'
                   : 'bg-primary/10 text-primary border-primary/25 hover:bg-primary/20 hover:border-primary/50'
               ]"
             >
@@ -378,10 +379,11 @@ function closeMobileMenu() {
             @click="wakeUp"
           >
             <img
-              src="/images/avatar.webp"
+              src="/images/avatar-sm.webp"
               alt="AI Assistant sleeping"
               width="28"
               height="28"
+              decoding="async"
               class="w-7 h-7 rounded-lg object-contain border border-default bg-muted/60 p-0.5"
             >
             <i aria-hidden="true">Z</i>
@@ -443,10 +445,11 @@ function closeMobileMenu() {
                 <BrandMark v-if="isCompany" size="sm" />
                 <div v-else class="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-default bg-muted">
                   <img
-                    src="/images/avatar.webp"
+                    src="/images/avatar-sm.webp"
                     alt="Jugurtha AIT OUFELLA"
                     width="32"
                     height="32"
+                    decoding="async"
                     class="h-full w-full object-cover"
                   >
                 </div>
@@ -459,7 +462,7 @@ function closeMobileMenu() {
               <button
                 type="button"
                 class="inline-flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-all cursor-pointer"
-                :class="isCompany ? 'bg-primary text-white shadow-xs' : 'text-muted'"
+                :class="isCompany ? 'bg-primary text-inverted shadow-xs' : 'text-muted'"
                 @click="switchSide('company'); closeMobileMenu()"
               >
                 <UIcon name="i-lucide-building-2" class="w-3.5 h-3.5" />
@@ -468,7 +471,7 @@ function closeMobileMenu() {
               <button
                 type="button"
                 class="inline-flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-all cursor-pointer"
-                :class="!isCompany ? 'bg-primary text-white shadow-xs' : 'text-muted'"
+                :class="!isCompany ? 'bg-primary text-inverted shadow-xs' : 'text-muted'"
                 @click="switchSide('developer'); closeMobileMenu()"
               >
                 <UIcon name="i-lucide-code-2" class="w-3.5 h-3.5" />

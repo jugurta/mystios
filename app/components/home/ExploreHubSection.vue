@@ -121,7 +121,7 @@ function onCardClick(card: HubCard) {
 </script>
 
 <template>
-  <section id="explore" class="py-12 sm:py-20 bg-muted/15 scroll-mt-16">
+  <section id="explore" class="section-auto py-12 sm:py-20 bg-muted/15 scroll-mt-16">
     <UContainer class="space-y-8 sm:space-y-10">
       <SectionHeading
         :badge="t('pages.hub.badge')"

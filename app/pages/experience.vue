@@ -89,7 +89,7 @@ useSeoMeta({
           :aria-selected="activeTab === 'career'"
           class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
           :class="activeTab === 'career'
-            ? 'bg-primary text-white shadow-xs'
+            ? 'bg-primary text-inverted shadow-xs'
             : 'text-muted hover:text-highlighted'"
           @click="activeTab = 'career'"
         >
@@ -102,7 +102,7 @@ useSeoMeta({
           :aria-selected="activeTab === 'about'"
           class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
           :class="activeTab === 'about'
-            ? 'bg-primary text-white shadow-xs'
+            ? 'bg-primary text-inverted shadow-xs'
             : 'text-muted hover:text-highlighted'"
           @click="activeTab = 'about'"
         >

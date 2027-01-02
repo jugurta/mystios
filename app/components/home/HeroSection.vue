@@ -16,10 +16,10 @@ function switchToCompany() {
 
 <template>
   <section class="relative py-8 sm:py-18 lg:py-24 overflow-hidden border-b border-default bg-default">
-    <!-- Subtle Dot Grid & Ambient Glows -->
+    <!-- Subtle Dot Grid & Ambient Glows (GPU-free radial gradients) -->
     <div class="bg-dot-grid absolute inset-0 text-muted/40 pointer-events-none [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_60%,transparent_100%)]" />
-    <div class="absolute -top-24 left-1/4 w-[480px] h-[360px] bg-primary/12 rounded-full blur-3xl pointer-events-none" />
-    <div class="absolute bottom-0 right-1/4 w-[380px] h-[280px] bg-primary/8 rounded-full blur-3xl pointer-events-none" />
+    <div class="absolute -top-24 left-1/4 w-[480px] h-[360px] rounded-full pointer-events-none [background:radial-gradient(closest-side,color-mix(in_srgb,var(--ui-primary)_14%,transparent),transparent)]" />
+    <div class="absolute bottom-0 right-1/4 w-[380px] h-[280px] rounded-full pointer-events-none [background:radial-gradient(closest-side,color-mix(in_srgb,var(--ui-primary)_10%,transparent),transparent)]" />
 
     <UContainer class="relative">
       <DualModeBanner />

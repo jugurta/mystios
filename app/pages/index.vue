@@ -17,16 +17,18 @@ watch(() => route.query.mode, (val) => {
   else setMode('company')
 })
 
-useHead({
-  link: [
-    {
-      rel: 'preload',
-      as: 'image',
-      href: '/images/avatar.webp',
-      fetchpriority: 'high'
-    }
-  ]
-})
+useHead(() => ({
+  link: !isCompany.value
+    ? [
+        {
+          rel: 'preload',
+          as: 'image',
+          href: '/images/avatar.webp',
+          fetchpriority: 'high'
+        }
+      ]
+    : []
+}))
 
 useSeoMeta({
   title: () => isCompany.value ? t('company.hero.eyebrow') : t('hero.title'),

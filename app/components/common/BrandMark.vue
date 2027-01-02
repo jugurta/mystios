@@ -30,33 +30,37 @@ const customSurfaceMode = computed<'light' | 'dark' | null>(() => {
 
     <img
       v-if="customSurfaceMode === 'light'"
-      src="/images/mystios-logo-black.svg"
+      src="/images/mystios-mark-black.webp"
       alt="MYSTIOS"
       width="40"
       height="36"
+      decoding="async"
       class="relative z-10 h-full w-full object-contain"
     >
     <img
       v-else-if="customSurfaceMode === 'dark'"
-      src="/images/mystios-logo-white.svg"
+      src="/images/mystios-mark-white.webp"
       alt="MYSTIOS"
       width="40"
       height="36"
+      decoding="async"
       class="relative z-10 h-full w-full object-contain"
     >
     <template v-else>
       <img
-        src="/images/mystios-logo-black.svg"
+        src="/images/mystios-mark-black.webp"
         alt="MYSTIOS"
         width="40"
         height="36"
+        decoding="async"
         class="relative z-10 h-full w-full object-contain block dark:hidden"
       >
       <img
-        src="/images/mystios-logo-white.svg"
+        src="/images/mystios-mark-white.webp"
         alt="MYSTIOS"
         width="40"
         height="36"
+        decoding="async"
         class="relative z-10 h-full w-full object-contain hidden dark:block"
       >
     </template>

@@ -36,7 +36,7 @@ function handleSelectProject(project: ProjectItem) {
 </script>
 
 <template>
-  <section id="projects" class="py-12 sm:py-20 border-b border-default bg-default scroll-mt-16">
+  <section id="projects" class="section-auto py-12 sm:py-20 border-b border-default bg-default scroll-mt-16">
     <UContainer>
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
         <SectionHeading
@@ -130,7 +130,7 @@ function handleSelectProject(project: ProjectItem) {
 
         <div
           v-if="displayedProjects.length > 1"
-          class="flex items-center gap-2"
+          class="flex items-center gap-0.5"
           role="tablist"
         >
           <button
@@ -140,10 +140,14 @@ function handleSelectProject(project: ProjectItem) {
             role="tab"
             :aria-selected="activeIndex === idx"
             :aria-label="project.title"
-            class="h-2 rounded-full transition-all duration-300 cursor-pointer"
-            :class="activeIndex === idx ? 'w-6 bg-primary' : 'w-2 bg-muted/60 hover:bg-muted'"
+            class="inline-flex h-6 min-w-6 items-center justify-center px-1 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             @click="scrollToSlide(idx)"
-          />
+          >
+            <span
+              class="block h-2 rounded-full transition-all duration-300"
+              :class="activeIndex === idx ? 'w-6 bg-primary' : 'w-2 bg-muted/60 hover:bg-muted'"
+            />
+          </button>
         </div>
       </div>
 

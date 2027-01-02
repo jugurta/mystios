@@ -39,7 +39,7 @@ const {
 </script>
 
 <template>
-  <section id="process" class="py-12 sm:py-20 border-b border-default bg-muted/15 scroll-mt-16">
+  <section id="process" class="section-auto py-12 sm:py-20 border-b border-default bg-muted/15 scroll-mt-16">
     <UContainer>
       <SectionHeading
         :badge="t('company.process.badge')"
@@ -58,7 +58,7 @@ const {
           :aria-label="`${step.num} — ${step.title}`"
           class="flex-1 rounded-full border py-1.5 text-center font-mono text-xs font-bold transition-all cursor-pointer"
           :class="activeIndex === idx
-            ? 'border-primary bg-primary text-white shadow-xs'
+            ? 'border-primary bg-primary text-inverted shadow-xs'
             : 'border-default bg-default/80 text-muted'"
           @click="scrollToSlide(idx)"
         >

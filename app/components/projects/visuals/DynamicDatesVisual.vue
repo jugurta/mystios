@@ -9,7 +9,9 @@
 
       <div class="relative h-2 rounded-full bg-muted/60 overflow-hidden">
         <div class="absolute inset-y-0 left-0 w-2/3 rounded-full bg-primary/30" />
-        <span class="anim-slide-dot absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_8px_var(--ui-primary)]" />
+        <div class="anim-slide-dot absolute inset-0 flex items-center pointer-events-none">
+          <span class="h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_8px_var(--ui-primary)]" />
+        </div>
       </div>
 
       <div class="mt-5 grid grid-cols-2 gap-2.5">

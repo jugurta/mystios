@@ -160,42 +160,42 @@ export const clientReferencesData: ClientReference[] = [
   {
     id: 'kiabi',
     name: 'KIABI',
-    logo: '/images/companies/kiabi.png',
+    logo: '/images/companies/kiabi.webp',
     sectorKey: 'company.clients.kiabi',
     period: '2026 — Present'
   },
   {
     id: 'decathlon',
     name: 'Decathlon',
-    logo: '/images/companies/decathlon.png',
+    logo: '/images/companies/decathlon.webp',
     sectorKey: 'company.clients.decathlon',
     period: '2024 — 2026'
   },
   {
     id: 'leroymerlin',
     name: 'Leroy Merlin',
-    logo: '/images/companies/leroymerlin.png',
+    logo: '/images/companies/leroymerlin.webp',
     sectorKey: 'company.clients.leroymerlin',
     period: '2023 — 2024'
   },
   {
     id: 'adeo',
     name: 'Adeo',
-    logo: '/images/companies/adeo.png',
+    logo: '/images/companies/adeo.webp',
     sectorKey: 'company.clients.adeo',
     period: '2020 — 2023'
   },
   {
     id: 'spikeelabs',
     name: 'SpikeeLabs',
-    logo: '/images/companies/spikeelabs.png',
+    logo: '/images/companies/spikeelabs.webp',
     sectorKey: 'company.clients.spikeelabs',
     period: '2018 — 2020'
   },
   {
     id: 'soprasteria',
     name: 'Sopra Steria',
-    logo: '/images/companies/soprasteria.png',
+    logo: '/images/companies/soprasteria.webp',
     sectorKey: 'company.clients.soprasteria',
     period: '2018'
   }

@@ -38,7 +38,7 @@ const filteredGroups = computed(() => {
           :class="[
             'shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 border cursor-pointer',
             activeGroupId === 'all'
-              ? 'bg-primary text-white border-primary shadow-sm shadow-primary/25'
+              ? 'bg-primary text-inverted border-primary shadow-sm shadow-primary/25'
               : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
           ]"
           @click="activeGroupId = 'all'"
@@ -54,7 +54,7 @@ const filteredGroups = computed(() => {
           :class="[
             'shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 border cursor-pointer',
             activeGroupId === group.id
-              ? 'bg-primary text-white border-primary shadow-sm shadow-primary/25'
+              ? 'bg-primary text-inverted border-primary shadow-sm shadow-primary/25'
               : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
           ]"
           @click="activeGroupId = group.id"

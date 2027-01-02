@@ -117,7 +117,7 @@ async function copySnippet() {
                   :class="[
                     'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors',
                     activeLayer.id === layer.id
-                      ? 'bg-primary text-white'
+                      ? 'bg-primary text-inverted'
                       : 'bg-primary/10 text-primary'
                   ]"
                 >
@@ -171,7 +171,7 @@ async function copySnippet() {
       <div class="lg:col-span-7 bento-card p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-default">
           <div class="flex items-center gap-3">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-sm shadow-primary/25">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-inverted shadow-sm shadow-primary/25">
               <UIcon :name="activeLayer.icon" class="w-5 h-5" />
             </div>
             <div>

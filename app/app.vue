@@ -47,6 +47,13 @@ const analyticsScripts = computed(() => {
   return scripts
 })
 
+const showVercelAnalytics = ref(false)
+
+onMounted(() => {
+  const host = window.location.hostname
+  showVercelAnalytics.value = host !== 'localhost' && host !== '127.0.0.1'
+})
+
 useHead(() => ({
   htmlAttrs: {
     lang: head.value.htmlAttrs?.lang,
@@ -70,7 +77,7 @@ useHead(() => ({
       <NuxtPage />
     </NuxtLayout>
     <ClientOnly>
-      <Analytics />
+      <Analytics v-if="showVercelAnalytics" />
     </ClientOnly>
   </UApp>
 </template>

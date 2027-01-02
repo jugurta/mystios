@@ -18,10 +18,10 @@ function quickInquire(serviceId: ServiceId) {
 
 <template>
   <section class="relative py-8 sm:py-16 lg:py-22 overflow-hidden border-b border-default bg-default">
-    <!-- Subtle Dot Grid & Ambient Glows -->
+    <!-- Subtle Dot Grid & Ambient Glows (GPU-free radial gradients) -->
     <div class="bg-dot-grid absolute inset-0 text-muted/40 pointer-events-none [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_60%,transparent_100%)]" />
-    <div class="absolute -top-24 left-1/4 w-[480px] h-[360px] bg-primary/12 rounded-full blur-3xl pointer-events-none" />
-    <div class="absolute bottom-0 right-1/4 w-[380px] h-[280px] bg-primary/8 rounded-full blur-3xl pointer-events-none" />
+    <div class="absolute -top-24 left-1/4 w-[480px] h-[360px] rounded-full pointer-events-none [background:radial-gradient(closest-side,color-mix(in_srgb,var(--ui-primary)_14%,transparent),transparent)]" />
+    <div class="absolute bottom-0 right-1/4 w-[380px] h-[280px] rounded-full pointer-events-none [background:radial-gradient(closest-side,color-mix(in_srgb,var(--ui-primary)_10%,transparent),transparent)]" />
 
     <UContainer class="relative">
       <DualModeBanner />
@@ -102,12 +102,12 @@ function quickInquire(serviceId: ServiceId) {
                 </span>
               </div>
 
-              <div class="inline-flex rounded-full border border-default bg-muted/50 p-0.5 text-[10px] font-mono">
+              <div class="inline-flex rounded-full border border-default bg-muted/50 p-0.5 text-[11px] font-mono">
                 <button
                   type="button"
                   :aria-pressed="activeCardTab === 'emblem'"
-                  class="px-2 py-0.5 rounded-full transition-colors cursor-pointer"
-                  :class="activeCardTab === 'emblem' ? 'bg-primary text-white font-semibold' : 'text-muted hover:text-highlighted'"
+                  class="px-2.5 py-1 rounded-full transition-colors cursor-pointer"
+                  :class="activeCardTab === 'emblem' ? 'bg-primary text-inverted font-semibold' : 'text-muted hover:text-highlighted'"
                   @click="activeCardTab = 'emblem'"
                 >
                   {{ t('company.hero.bento.tab_emblem') }}
@@ -115,8 +115,8 @@ function quickInquire(serviceId: ServiceId) {
                 <button
                   type="button"
                   :aria-pressed="activeCardTab === 'blueprint'"
-                  class="px-2 py-0.5 rounded-full transition-colors cursor-pointer"
-                  :class="activeCardTab === 'blueprint' ? 'bg-primary text-white font-semibold' : 'text-muted hover:text-highlighted'"
+                  class="px-2.5 py-1 rounded-full transition-colors cursor-pointer"
+                  :class="activeCardTab === 'blueprint' ? 'bg-primary text-inverted font-semibold' : 'text-muted hover:text-highlighted'"
                   @click="activeCardTab = 'blueprint'"
                 >
                   {{ t('company.hero.bento.tab_blueprint') }}
@@ -124,8 +124,8 @@ function quickInquire(serviceId: ServiceId) {
                 <button
                   type="button"
                   :aria-pressed="activeCardTab === 'pillars'"
-                  class="px-2 py-0.5 rounded-full transition-colors cursor-pointer"
-                  :class="activeCardTab === 'pillars' ? 'bg-primary text-white font-semibold' : 'text-muted hover:text-highlighted'"
+                  class="px-2.5 py-1 rounded-full transition-colors cursor-pointer"
+                  :class="activeCardTab === 'pillars' ? 'bg-primary text-inverted font-semibold' : 'text-muted hover:text-highlighted'"
                   @click="activeCardTab = 'pillars'"
                 >
                   {{ t('company.hero.bento.tab_pillars') }}
@@ -140,7 +140,7 @@ function quickInquire(serviceId: ServiceId) {
             >
               <div class="bg-dot-grid absolute inset-0 opacity-35 text-muted pointer-events-none" />
               <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div class="h-44 w-44 rounded-full bg-primary/10 blur-3xl" />
+                <div class="h-44 w-44 rounded-full [background:radial-gradient(closest-side,color-mix(in_srgb,var(--ui-primary)_16%,transparent),transparent)]" />
               </div>
 
               <div class="relative z-10 w-full max-w-[205px] sm:max-w-[270px]">

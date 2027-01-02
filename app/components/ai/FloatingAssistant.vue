@@ -272,10 +272,11 @@ onBeforeUnmount(() => {
         <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-default/80 bg-muted/30 shrink-0">
           <div class="flex items-center gap-2.5 min-w-0">
             <img
-              src="/images/avatar.webp"
+              src="/images/avatar-sm.webp"
               alt="Jugurtha AIT OUFELLA"
               width="32"
               height="32"
+              decoding="async"
               class="h-8 w-8 rounded-xl border border-default bg-default object-contain p-0.5 shrink-0"
             />
             <div class="min-w-0">
@@ -399,7 +400,7 @@ onBeforeUnmount(() => {
                   :class="[
                     'rounded-2xl px-3 py-2 text-xs leading-relaxed shadow-xs',
                     msg.role === 'user'
-                      ? 'bg-primary text-white rounded-tr-sm'
+                      ? 'bg-primary text-inverted rounded-tr-sm'
                       : 'bg-muted/50 border border-default text-default rounded-tl-sm'
                   ]"
                 >
@@ -563,14 +564,17 @@ onBeforeUnmount(() => {
       @pointerup="onPointerUp"
       @pointercancel="onPointerCancel"
     >
-      <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl border border-default bg-default/90 backdrop-blur-md shadow-xl p-1.5 transition-shadow hover:shadow-2xl">
+      <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-3xl border border-default bg-default/95 shadow-xl p-1.5 transition-shadow hover:shadow-2xl">
         <img
-          src="/images/avatar.webp"
+          src="/images/avatar-sm.webp"
           alt="AI Assistant"
+          width="64"
+          height="64"
+          decoding="async"
           class="w-full h-full object-contain rounded-2xl pointer-events-none select-none"
           draggable="false"
         />
-        <span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-white shadow-md ring-2 ring-default">
+        <span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-inverted shadow-md ring-2 ring-default">
           <UIcon :name="isOpen ? 'i-lucide-x' : 'i-lucide-sparkles'" class="w-3.5 h-3.5" />
         </span>
       </div>

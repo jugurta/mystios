@@ -81,7 +81,7 @@ const {
             :class="[
               'shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono transition-all border cursor-pointer',
               !activeTech
-                ? 'bg-primary text-white border-primary shadow-sm'
+                ? 'bg-primary text-inverted border-primary shadow-sm'
                 : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
             ]"
             @click="clearTechFilter"
@@ -96,7 +96,7 @@ const {
             :class="[
               'shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono transition-all border cursor-pointer',
               activeTech?.toLowerCase() === tech.toLowerCase()
-                ? 'bg-primary text-white border-primary shadow-sm'
+                ? 'bg-primary text-inverted border-primary shadow-sm'
                 : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
             ]"
             @click="setTechFilter(tech)"
@@ -202,17 +202,21 @@ const {
       <!-- Pagination Dots -->
       <div
         v-if="filteredExperiences.length > 1"
-        class="mt-6 flex items-center justify-center gap-2"
+        class="mt-5 flex items-center justify-center gap-0.5"
       >
         <button
           v-for="(item, idx) in filteredExperiences"
           :key="item.id"
           type="button"
           :aria-label="`${item.yearLabel} — ${item.company}`"
-          class="h-2 rounded-full transition-all duration-300 cursor-pointer"
-          :class="activeIndex === idx ? 'w-6 bg-primary' : 'w-2 bg-muted/60 hover:bg-muted'"
+          class="inline-flex h-6 min-w-6 items-center justify-center px-1 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           @click="scrollToSlide(idx)"
-        />
+        >
+          <span
+            class="block h-2 rounded-full transition-all duration-300"
+            :class="activeIndex === idx ? 'w-6 bg-primary' : 'w-2 bg-muted/60 hover:bg-muted'"
+          />
+        </button>
       </div>
     </SectionContainer>
   </section>

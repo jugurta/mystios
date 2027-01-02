@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
               alt="Jugurtha AIT OUFELLA"
               class="h-20 w-20 rounded-2xl border border-default bg-muted/40 object-contain p-1.5 shadow-sm"
             />
-            <span class="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-primary text-white shadow-sm ring-2 ring-default">
+            <span class="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-primary text-inverted shadow-sm ring-2 ring-default">
               <UIcon name="i-lucide-sparkles" class="w-3.5 h-3.5" />
             </span>
           </div>
@@ -164,7 +164,7 @@ onBeforeUnmount(() => {
                 :class="[
                   'rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-xs',
                   msg.role === 'user'
-                    ? 'bg-primary text-white rounded-tr-sm'
+                    ? 'bg-primary text-inverted rounded-tr-sm'
                     : 'bg-muted/50 border border-default text-default rounded-tl-sm'
                 ]"
               >

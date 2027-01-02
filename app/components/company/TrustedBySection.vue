@@ -5,7 +5,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section class="py-8 sm:py-12 border-b border-default bg-muted/20">
+  <section class="section-auto py-8 sm:py-12 border-b border-default bg-muted/20">
     <UContainer>
       <div class="mb-5 sm:mb-8">
         <p class="text-xs font-mono font-bold uppercase tracking-wider text-primary">
