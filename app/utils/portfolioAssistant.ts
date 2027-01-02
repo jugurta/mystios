@@ -1,4 +1,5 @@
 import { profileData } from '~/data/profile'
+import { companyServicesData } from '~/data/company'
 import { experiencesData, type ExperienceItem } from '~/data/experience'
 import { projectsData, type ProjectItem } from '~/data/projects'
 import { skillsData } from '~/data/skills'
@@ -230,6 +231,27 @@ export function generateAssistantReply(
       followUps: fr
         ? ['Montre-moi ses projets clés', 'Quelles certifications possède-t-il ?']
         : ['Show me his key projects', 'Which certifications does he hold?']
+    }
+  }
+
+  // 4b. MYSTIOS Company & Services overview
+  if (/(services?|offres?|prestations?|studio|company|entreprise|custom website|mobile app|site web|application mobile)/.test(q) && !/(contact|email|mail|hire|recruit|recrut|linkedin|github)/.test(q)) {
+    const cards: AssistantCard[] = companyServicesData.map(service => ({
+      title: t(service.titleKey),
+      subtitle: 'MYSTIOS',
+      description: t(service.shortDescKey),
+      badges: service.tags,
+      url: `/services#service-${service.id}`,
+      external: false
+    }))
+    return {
+      text: fr
+        ? `Via **MYSTIOS** (SARL), nous proposons **${companyServicesData.length} services d'ingénierie sur mesure** : sites & apps web, applications mobiles, développement intégrant l'IA, déploiement CI/CD, ingénierie cloud et architecture logicielle.`
+        : `Through **MYSTIOS** (SARL), we deliver **${companyServicesData.length} core engineering services**: custom websites & web apps, custom mobile apps, AI-integrated development, CI/CD deployment, cloud infrastructure, and software architecture.`,
+      cards,
+      followUps: fr
+        ? ['Comment le contacter ?', 'Montre-moi ses projets clés', 'Quelles certifications possède-t-il ?']
+        : ['How can I hire him?', 'Show me his key projects', 'Which certifications does he hold?']
     }
   }
 

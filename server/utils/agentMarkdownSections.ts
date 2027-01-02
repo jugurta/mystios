@@ -1,4 +1,5 @@
 import { profileData } from '../../app/data/profile'
+import { companyServicesData } from '../../app/data/company'
 import { projectsData } from '../../app/data/projects'
 import { experiencesData } from '../../app/data/experience'
 import { skillsData } from '../../app/data/skills'
@@ -38,6 +39,24 @@ export function renderAboutSection(locale: AgentLocale, t: (key: string) => stri
     locale === 'fr' ? `- **Devise :** ${profileData.quote}` : `- **Motto:** ${profileData.quote}`,
     locale === 'fr' ? `- **Fun fact :** ${profileData.funFact}` : `- **Fun fact:** ${profileData.funFact}`
   ].join('\n')
+}
+
+export function renderServicesSection(locale: AgentLocale, t: (key: string) => string): string {
+  const lines: string[] = [
+    locale === 'fr' ? '# Services MYSTIOS' : '# MYSTIOS Company Services',
+    '',
+    t('services.subtitle'),
+    ''
+  ]
+
+  for (const service of companyServicesData) {
+    lines.push(`## ${t(service.titleKey)}`)
+    lines.push('', t(service.shortDescKey), '')
+    lines.push(...service.deliverablesKeys.map(k => `- ${t(k)}`))
+    lines.push('', `**Stack:** ${service.stack.join(', ')}`, '')
+  }
+
+  return lines.join('\n').trimEnd()
 }
 
 export function renderExperienceSection(locale: AgentLocale, t: (key: string) => string): string {

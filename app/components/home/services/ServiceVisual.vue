@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import type { ServiceId } from '~/data/company'
 import WebAppServiceVisual from '~/components/home/services/WebAppServiceVisual.vue'
 import AndroidServiceVisual from '~/components/home/services/AndroidServiceVisual.vue'
 import DomoticsServiceVisual from '~/components/home/services/DomoticsServiceVisual.vue'
+import AiServiceVisual from '~/components/home/services/AiServiceVisual.vue'
+import DeploymentServiceVisual from '~/components/home/services/DeploymentServiceVisual.vue'
+import CloudServiceVisual from '~/components/home/services/CloudServiceVisual.vue'
+import ArchitectureServiceVisual from '~/components/home/services/ArchitectureServiceVisual.vue'
 
 defineProps<{
-  serviceId: 'web' | 'android' | 'domotics'
+  serviceId: ServiceId | 'android' | 'domotics'
   title: string
 }>()
 </script>
@@ -20,7 +25,11 @@ defineProps<{
     <div class="absolute -bottom-8 -left-8 h-24 w-24 rounded-full bg-primary/10 blur-2xl pointer-events-none" />
 
     <WebAppServiceVisual v-if="serviceId === 'web'" />
-    <AndroidServiceVisual v-else-if="serviceId === 'android'" />
+    <AndroidServiceVisual v-else-if="serviceId === 'mobile' || serviceId === 'android'" />
+    <AiServiceVisual v-else-if="serviceId === 'ai'" />
+    <DeploymentServiceVisual v-else-if="serviceId === 'deployment'" />
+    <CloudServiceVisual v-else-if="serviceId === 'cloud'" />
+    <ArchitectureServiceVisual v-else-if="serviceId === 'architecture'" />
     <DomoticsServiceVisual v-else />
   </div>
 </template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import BrandMark from '~/components/common/BrandMark.vue'
+
 const { t } = useI18n()
 const localePath = useLocalePath()
 const currentYear = new Date().getFullYear()
@@ -12,16 +14,38 @@ function scrollToTop() {
   <footer class="border-t border-default bg-muted/20 py-12 transition-colors print:hidden">
     <UContainer class="space-y-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-default">
-        <div class="space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-base text-highlighted">Jugurtha AIT OUFELLA</span>
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <BrandMark size="sm" />
+            <span class="font-extrabold text-base tracking-tight text-highlighted">MYSTIOS</span>
             <UBadge color="primary" variant="subtle" size="sm" class="font-mono text-[11px]">
-              MYSTIOS
+              Jugurtha AIT OUFELLA
             </UBadge>
           </div>
           <p class="text-xs text-muted max-w-md">
             {{ t('footer.tagline') }}
           </p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-muted pt-1">
+            <NuxtLink :to="localePath('/')" class="hover:text-primary transition-colors">
+              {{ t('nav.company') }}
+            </NuxtLink>
+            <span aria-hidden="true">·</span>
+            <NuxtLink :to="localePath('/services')" class="hover:text-primary transition-colors">
+              {{ t('nav.services') }}
+            </NuxtLink>
+            <span aria-hidden="true">·</span>
+            <NuxtLink :to="localePath('/developer')" class="hover:text-primary transition-colors">
+              {{ t('mode.developer') }}
+            </NuxtLink>
+            <span aria-hidden="true">·</span>
+            <NuxtLink :to="localePath('/architecture')" class="hover:text-primary transition-colors">
+              {{ t('nav.architecture') }}
+            </NuxtLink>
+            <span aria-hidden="true">·</span>
+            <NuxtLink :to="localePath('/cv')" class="hover:text-primary transition-colors">
+              {{ t('nav.cv') }}
+            </NuxtLink>
+          </div>
         </div>
 
         <!-- Social Media Badges -->
@@ -71,7 +95,7 @@ function scrollToTop() {
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
           <p>
-            © {{ currentYear }} Jugurtha AIT OUFELLA. {{ t('footer.rights') }}
+            © {{ currentYear }} MYSTIOS · Jugurtha AIT OUFELLA. {{ t('footer.rights') }}
           </p>
           <span aria-hidden="true">·</span>
           <NuxtLink

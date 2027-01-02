@@ -81,6 +81,23 @@ export default defineNuxtConfig({
         'lucide:log-out',
         'lucide:lock',
         'lucide:book-open',
+        'lucide:globe',
+        'lucide:smartphone',
+        'lucide:rocket',
+        'lucide:git-branch',
+        'lucide:workflow',
+        'lucide:zap',
+        'lucide:hexagon',
+        'lucide:building-2',
+        'lucide:activity',
+        'lucide:briefcase',
+        'lucide:award',
+        'lucide:arrow-up-right',
+        'lucide:sliders-horizontal',
+        'lucide:chevron-down',
+        'lucide:chevron-left',
+        'lucide:chevron-right',
+        'lucide:user',
         'simple-icons:github',
         'simple-icons:linkedin',
         'simple-icons:medium'
@@ -89,18 +106,18 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      titleTemplate: '%s · Jugurtha AIT OUFELLA',
-      title: 'Jugurtha AIT OUFELLA · Senior Software Engineer & AI Augmented Engineer',
+      titleTemplate: '%s · MYSTIOS · Jugurtha AIT OUFELLA',
+      title: 'MYSTIOS · Software Engineering Studio & Jugurtha AIT OUFELLA',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Personal developer portfolio of Jugurtha AIT OUFELLA, Senior Backend & Lead Software Engineer specializing in Java, Spring Boot, Reactive Systems, and Cloud Architecture.' },
-        { property: 'og:site_name', content: 'Jugurtha AIT OUFELLA' },
+        { name: 'description', content: 'MYSTIOS Software Engineering Studio & Developer Portfolio of Jugurtha AIT OUFELLA — Custom Websites, Mobile Apps, AI-Integrated Development, Deployment, Cloud & Software Architecture.' },
+        { property: 'og:site_name', content: 'MYSTIOS' },
         { property: 'og:type', content: 'website' }
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/images/avatar.png' },
-        { rel: 'apple-touch-icon', href: '/images/avatar.png' },
+        { rel: 'icon', type: 'image/png', href: '/images/mystios-icon-black.png' },
+        { rel: 'apple-touch-icon', href: '/images/mystios-icon-black.png' },
         { rel: 'alternate', type: 'text/markdown', href: '/llms.txt', title: 'LLMs.txt' }
       ]
     }
@@ -159,6 +176,12 @@ export default defineNuxtConfig({
         '/',
         '/en',
         '/fr',
+        '/en/company',
+        '/fr/company',
+        '/en/developer',
+        '/fr/developer',
+        '/en/services',
+        '/fr/services',
         '/en/projects',
         '/fr/projects',
         '/en/game',

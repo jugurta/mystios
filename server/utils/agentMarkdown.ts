@@ -8,6 +8,7 @@ import {
   renderHeader,
   renderLegalSection,
   renderProjectsSection,
+  renderServicesSection,
   renderSkillsSection
 } from './agentMarkdownSections'
 
@@ -29,7 +30,26 @@ export function resolveTranslation(locale: AgentLocale, key: string): string {
     }
     current = current[part]
   }
-  return typeof current === 'string' ? current : key
+  if (typeof current === 'string') {
+    return current
+  }
+  if (typeof current === 'function') {
+    try {
+      const rendered = current({
+        normalize: (items: unknown[]) => items.join(''),
+        interpolate: (val: unknown) => String(val ?? ''),
+        literal: (val: string) => val
+      })
+      if (typeof rendered === 'string') return rendered
+    } catch {
+      // fall through
+    }
+  }
+  if (current && typeof current === 'object') {
+    if (typeof current.loc?.source === 'string') return current.loc.source
+    if (typeof current.b?.s === 'string') return current.b.s
+  }
+  return key
 }
 
 export function renderLlmsTxt(locale: AgentLocale = 'en'): string {
@@ -50,6 +70,7 @@ export function renderLlmsTxt(locale: AgentLocale = 'en'): string {
     locale === 'fr' ? '## Pages Markdown pour agents' : '## Markdown Pages for Agents',
     '',
     `- [Full Portfolio (${locale.toUpperCase()})](${SITE_URL}/llms-full.txt${langQuery}): ${locale === 'fr' ? 'Version complète en un seul fichier Markdown.' : 'Complete single-file Markdown export.'}`,
+    `- [${locale === 'fr' ? 'Services MYSTIOS' : 'MYSTIOS Company Services'}](${SITE_URL}/raw/services.md${langQuery})`,
     `- [${locale === 'fr' ? 'À propos' : 'About'}](${SITE_URL}/raw/about.md${langQuery})`,
     `- [${locale === 'fr' ? 'Projets' : 'Projects'}](${SITE_URL}/raw/projects.md${langQuery})`,
     `- [${locale === 'fr' ? 'Expérience' : 'Experience'}](${SITE_URL}/raw/experience.md${langQuery})`,
@@ -69,6 +90,8 @@ export function renderLlmsFullTxt(locale: AgentLocale = 'en'): string {
   const t = (key: string) => resolveTranslation(locale, key)
   return [
     renderAboutSection(locale, t),
+    '', '---', '',
+    renderServicesSection(locale, t),
     '', '---', '',
     renderExperienceSection(locale, t),
     '', '---', '',
@@ -90,6 +113,9 @@ export function renderRawPage(slug: string, locale: AgentLocale = 'en'): string 
       return renderLlmsTxt(locale)
     case 'about':
       return renderAboutSection(locale, t)
+    case 'services':
+    case 'company':
+      return renderServicesSection(locale, t)
     case 'projects':
       return renderProjectsSection(locale, t)
     case 'experience':

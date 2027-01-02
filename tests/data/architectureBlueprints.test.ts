@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { architectureBlueprintsData } from '~/data/architectureBlueprints'
 
 describe('architectureBlueprintsData', () => {
-  it('defines 3 blueprints with unique IDs', () => {
-    expect(architectureBlueprintsData).toHaveLength(3)
+  it('defines 4 blueprints with unique IDs', () => {
+    expect(architectureBlueprintsData).toHaveLength(4)
     const ids = architectureBlueprintsData.map(b => b.id)
     expect(new Set(ids).size).toBe(ids.length)
   })

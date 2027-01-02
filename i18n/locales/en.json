@@ -27,8 +27,24 @@
     "profile": "Profile",
     "interactive": "Interactive",
     "preferences": "Preferences",
-    "portfolio_description": "Jugurtha AIT OUFELLA Portfolio",
-    "skip_to_content": "Skip to main content"
+    "portfolio_description": "Jugurtha AIT OUFELLA · MYSTIOS",
+    "skip_to_content": "Skip to main content",
+    "services": "Services",
+    "company": "MYSTIOS Company",
+    "process": "Process",
+    "architecture": "Architecture",
+    "founder": "Founder"
+  },
+  "mode": {
+    "developer": "Developer",
+    "developer_sub": "Jugurtha AIT OUFELLA · Portfolio, Career, Game & AI",
+    "company": "MYSTIOS",
+    "company_sub": "Software Studio · Web, Mobile, AI, Cloud & Architecture",
+    "switch_aria": "Switch between Developer Portfolio and MYSTIOS Company views",
+    "viewing_developer": "Developer Portfolio",
+    "viewing_company": "MYSTIOS Company Studio",
+    "flip_to_company": "Switch to MYSTIOS Company",
+    "flip_to_developer": "Switch to Developer Portfolio"
   },
   "hero": {
     "greeting": "Hi There! 👋",
@@ -272,13 +288,16 @@
     "agent_mode": "Agent Mode"
   },
   "services": {
-    "badge": "Services",
-    "title": "My Services",
-    "subtitle": "From idea to production, I design and build custom solutions tailored to your goals and preferences.",
+    "badge": "MYSTIOS Services",
+    "title": "End-to-End Engineering Services",
+    "subtitle": "Six specialized disciplines delivered through MYSTIOS—from custom websites and mobile apps to AI integration, CI/CD deployment, cloud infrastructure, and resilient software architecture.",
     "cta": "Discuss your project",
+    "view_all": "Explore All Services in Detail",
+    "inquire_this": "Request this service",
+    "specs": "Specs",
     "web": {
-      "title": "Custom Web Applications",
-      "desc": "I design and build full web applications from scratch, tailored to your visual, functional, and technical preferences.",
+      "title": "Custom Websites & Web Apps",
+      "desc": "Bespoke web platforms, SaaS products, e-commerce funnels, and high-converting company sites crafted from scratch for speed, SEO, and maintainability.",
       "tag1": "From scratch",
       "tag2": "Modern UI / UX",
       "tag3": "Full-stack"
@@ -414,11 +433,14 @@
     }
   },
   "command": {
-    "placeholder": "Jump to a section, page, or action...",
+    "placeholder": "Jump to a section, service, mode, or action...",
     "empty": "No matching commands.",
     "group_navigation": "Navigation",
+    "group_company": "MYSTIOS Company & Services",
     "group_modes": "Interactive Modes & CV",
     "group_preferences": "Preferences",
+    "switch_to_company": "Switch to MYSTIOS Company View",
+    "switch_to_developer": "Switch to Developer Portfolio View",
     "switch_to_fr": "Switch language to Français",
     "switch_to_en": "Switch language to English",
     "theme_light": "Switch to Light mode",
@@ -491,6 +513,48 @@
           "r2": "Verify adapter behavior against real engines via Testcontainers.",
           "r3": "Block accidental domain-to-infrastructure imports with ArchUnit tests.",
           "tradeoff": "ArchUnit rules fail fast in CI and take seconds to run, preventing architectural erosion across large multi-developer teams."
+        }
+      }
+    },
+    "ai": {
+      "title": "AI-Integrated RAG & Agent Pipeline",
+      "subtitle": "Production LLM orchestration with policy guardrails, hybrid retrieval, tool calling, and automated evals.",
+      "layers": {
+        "gateway": {
+          "name": "AI Gateway & Guardrails",
+          "role": "Policy · PII Redaction · Streaming",
+          "summary": "Protects user data and budgets at the edge by redacting PII, enforcing tenant rate limits, validating prompt policies, and streaming SSE responses.",
+          "r1": "Strip sensitive PII before payloads ever leave your VPC or hit external models.",
+          "r2": "Enforce per-tenant token quotas, timeouts, and prompt-injection checks.",
+          "r3": "Stream incremental responses over SSE for sub-second perceived latency.",
+          "tradeoff": "Adding an input/output policy layer introduces ~30–60ms overhead, a small price for enterprise security and predictable spend."
+        },
+        "orchestrator": {
+          "name": "Agent & Tool Orchestrator",
+          "role": "Model Routing · MCP · Typed Schemas",
+          "summary": "Routes tasks between fast and reasoning models, binds typed MCP/API tools, and enforces strict JSON schema validation on model outputs.",
+          "r1": "Route simple classification to lightweight models and complex reasoning to frontier models.",
+          "r2": "Expose domain APIs via bounded, permission-checked tool definitions.",
+          "r3": "Cap agent step loops and validate every output against strict schemas.",
+          "tradeoff": "Bounded workflows with typed tools sacrifice open-ended autonomy in exchange for reliability and deterministic failure modes."
+        },
+        "retrieval": {
+          "name": "Hybrid Knowledge Retrieval",
+          "role": "pgvector · BM25 · Tenant ACLs",
+          "summary": "Combines dense embeddings with keyword search and strict tenant-level access control filters so models only cite authorized, up-to-date facts.",
+          "r1": "Filter chunks by tenant ID and user role inside the database query itself.",
+          "r2": "Blend semantic vector similarity with BM25 lexical matching and reranking.",
+          "r3": "Return explicit source citations alongside every retrieved passage.",
+          "tradeoff": "PostgreSQL + pgvector simplifies ops for millions of chunks; billion-scale corpora may later warrant a dedicated vector cluster."
+        },
+        "evals": {
+          "name": "Continuous Evals & Telemetry",
+          "role": "Golden Datasets · CI Quality Gates",
+          "summary": "Treats prompts and retrieval pipelines like production code—gating merges on groundedness, accuracy, latency, and token-cost regressions.",
+          "r1": "Run golden-dataset regression suites on every prompt or model version bump.",
+          "r2": "Measure faithfulness, answer relevance, P95 latency, and cost per request.",
+          "r3": "Feed anonymized user feedback into new regression test cases.",
+          "tradeoff": "Curating golden datasets takes upfront domain effort, but eliminates guesswork when upgrading models or tweaking chunking."
         }
       }
     },
@@ -618,5 +682,189 @@
     "tab_write": "Write",
     "tab_preview": "Preview",
     "no_articles": "No articles yet. Click \"New Article\" to write your first post."
+  },
+  "company": {
+    "tagline_short": "Engineering Studio · Web, Mobile, AI & Cloud",
+    "hero": {
+      "status": "Accepting new client projects",
+      "location": "Lille & Paris · Remote",
+      "eyebrow": "MYSTIOS · Software Engineering Studio",
+      "title": "We engineer custom web, mobile, AI & cloud systems built to scale.",
+      "subtitle": "MYSTIOS partners with startups, scale-ups, and enterprise teams to design, build, and deploy custom websites, mobile apps, AI-integrated workflows, cloud infrastructure, and resilient software architecture.",
+      "cta_primary": "Start a Project",
+      "cta_secondary": "Explore All 6 Services",
+      "cta_blueprints": "Architecture Blueprints",
+      "stat_years": "Years of Production Craft",
+      "stat_pillars": "Core Engineering Pillars",
+      "stat_certs": "Verified Certifications",
+      "bento": {
+        "label": "MYSTIOS STUDIO",
+        "live": "PRODUCTION READY",
+        "tab_emblem": "Emblem",
+        "tab_blueprint": "Stack",
+        "tab_pillars": "6 Pillars",
+        "edge_title": "Web & Mobile",
+        "edge_sub": "Nuxt · React · Kotlin",
+        "ai_title": "AI & Agents",
+        "ai_sub": "RAG · LLM · MCP",
+        "core_title": "Clean Core",
+        "core_sub": "Java 21 · Spring · Kafka",
+        "cloud_title": "Cloud & CI/CD",
+        "cloud_sub": "GCP · Terraform · K8s",
+        "footer_left": "SARL · SIREN 999 336 241",
+        "footer_right": "France & Remote"
+      }
+    },
+    "clients": {
+      "eyebrow": "Proven Enterprise Track Record",
+      "subtitle": "Production systems delivered across Europe's leading retail, logistics, and telecom engineering teams.",
+      "kiabi": "E-Commerce & Checkout",
+      "decathlon": "Supply Chain & Logistics",
+      "leroymerlin": "Tech Lead · Energy Platform",
+      "adeo": "Procurement & Catalog APIs",
+      "spikeelabs": "Cloud-Native Billing",
+      "soprasteria": "Enterprise Integration"
+    },
+    "services": {
+      "deliverables_label": "Key Deliverables",
+      "use_cases_label": "Ideal For",
+      "stack_label": "Core Stack",
+      "page_badge": "MYSTIOS Capabilities",
+      "page_title": "Engineering Services Designed for Velocity & Longevity",
+      "page_subtitle": "Whether you need a turnkey digital product built from scratch or senior architectural leadership for an existing platform, MYSTIOS delivers clean, tested, production-ready software.",
+      "cta_banner_title": "Not sure which mix of services fits your roadmap?",
+      "cta_banner_desc": "Book a technical scoping exchange. We translate your business goals into a clear architecture, realistic milestones, and transparent execution plan.",
+      "cta_banner_btn": "Scope Your Project",
+      "web": {
+        "long": "We design and engineer complete web applications tailored to your brand identity and business logic—never bloated templates. From accessible, lightning-fast frontends in Nuxt/Vue or React to robust PostgreSQL-backed APIs, every product ships with clean code and high Core Web Vitals.",
+        "d1": "Custom responsive UI/UX with dark/light theming and WCAG accessibility",
+        "d2": "Full-stack architecture with typed APIs, authentication, and database modeling",
+        "d3": "Technical SEO, internationalization (i18n), and sub-second page performance",
+        "d4": "Automated end-to-end tests and clean codebase handover",
+        "u1": "B2B SaaS portals and internal operational dashboards",
+        "u2": "High-traffic e-commerce checkout and customer journeys",
+        "u3": "Premium corporate websites engineered for conversion and speed"
+      },
+      "mobile": {
+        "title": "Custom Mobile Applications",
+        "short": "Smooth, reliable native Android and cross-platform mobile apps engineered from early prototype to store release and ongoing evolution.",
+        "long": "Mobile users notice latency immediately. We craft fluid, intuitive mobile experiences with modern architectures (Kotlin, Jetpack Compose, or cross-platform stacks), offline-capable synchronization, secure API integration, and automated release tracks.",
+        "d1": "Native Android (Kotlin / Jetpack Compose) and cross-platform mobile builds",
+        "d2": "Offline-first local caching, push notifications, and real-time sync",
+        "d3": "Secure backend integration (OAuth2/JWT, REST & GraphQL APIs)",
+        "d4": "Store packaging, automated signing, and CI/CD release pipelines",
+        "u1": "Customer-facing companion apps and consumer mobile products",
+        "u2": "Field-operations, retail, and logistics mobile tools",
+        "u3": "MVP mobile apps ready to validate traction and scale cleanly"
+      },
+      "ai": {
+        "title": "AI-Integrated Development",
+        "short": "Pragmatic AI features wired directly into your products and workflows: LLM agents, RAG knowledge search, tool-calling copilots, and evaluation pipelines.",
+        "long": "We move past toy demos to build dependable, auditable AI capabilities embedded in your real software. From private RAG systems over your company data to autonomous tool-using agents and structured extraction pipelines, we engineer AI with strict guardrails, latency budgets, and automated evaluations.",
+        "d1": "Custom AI copilots, chatbots, and multi-step LLM agent workflows",
+        "d2": "Private RAG pipelines with vector search, hybrid retrieval, and ACL filtering",
+        "d3": "MCP / function-calling integrations connecting LLMs to your APIs and data",
+        "d4": "Automated eval suites, prompt versioning, PII redaction, and cost tracking",
+        "u1": "Intelligent document processing, search, and customer support automation",
+        "u2": "Internal engineering or operations copilots connected to business tools",
+        "u3": "AI-augmented product features backed by measurable accuracy gates"
+      },
+      "deployment": {
+        "title": "Deployment & CI/CD Automation",
+        "short": "Industrialized delivery pipelines with automated testing, SonarQube quality gates, Docker containerization, and zero-downtime releases.",
+        "long": "Shipping should be boring, fast, and reversible. MYSTIOS builds reliable CI/CD workflows that test every commit, enforce architecture and code-quality standards automatically, containerize workloads cleanly, and deploy smoothly across staging and production.",
+        "d1": "GitLab CI / GitHub Actions pipelines with automated build, test, and release",
+        "d2": "Quality gates: TDD/BDD suites, SonarQube analysis, and ArchUnit rules",
+        "d3": "Hardened multi-stage Docker images and automated database migrations (Liquibase)",
+        "d4": "Zero-downtime rolling deployments, preview environments, and rollback runbooks",
+        "u1": "Teams bottlenecked by manual, fragile, or slow release processes",
+        "u2": "Greenfield products needing production-grade DevOps from day one",
+        "u3": "Regulated or high-traffic systems requiring strict non-regression checks"
+      },
+      "cloud": {
+        "title": "Cloud Engineering & Infrastructure",
+        "short": "Reproducible cloud foundations on GCP & AWS powered by Terraform IaC, Kubernetes orchestration, least-privilege IAM, and real-time observability.",
+        "long": "Backed by Google Cloud and HashiCorp Terraform certifications, we architect resilient, cost-aware cloud infrastructure as versioned code. No click-ops drift—every network, cluster, managed database, secret, and alert is auditable and repeatable across environments.",
+        "d1": "Modular Terraform Infrastructure as Code with locked remote state",
+        "d2": "Kubernetes (GKE) & serverless container deployments with autoscaling",
+        "d3": "Managed Cloud SQL, Redis, Pub/Sub, and Secret Manager hardening",
+        "d4": "Full observability with Datadog APM, OpenTelemetry, SLOs, and alerting",
+        "u1": "Startups scaling from single-server setups to resilient cloud architectures",
+        "u2": "Cloud migrations, IaC standardization, and security/IAM hardening",
+        "u3": "High-availability production platforms needing visibility and cost control"
+      },
+      "architecture": {
+        "title": "Software Architecture & Advisory",
+        "short": "Clean & Hexagonal Architecture, Domain-Driven Design, event-driven Kafka platforms, reactive Spring WebFlux APIs, and senior Tech Lead framing.",
+        "long": "Great architecture protects your engineering velocity years after launch. Drawing on 8+ years architecting critical retail and logistics systems at KIABI, Decathlon, Leroy Merlin, and Adeo, MYSTIOS helps you choose the right stack, decouple legacy monoliths, and establish durable craftsmanship standards.",
+        "d1": "Hexagonal & Clean Architecture foundations with strict domain isolation",
+        "d2": "Event-driven & reactive systems with Apache Kafka, Spring WebFlux, and Redis",
+        "d3": "Contract-first API design (OpenAPI, AsyncAPI, GraphQL) and ADR documentation",
+        "d4": "Technical audits, legacy modernization roadmaps, and team mentoring",
+        "u1": "Complex business domains requiring long-term maintainability",
+        "u2": "High-throughput APIs and real-time data/event streaming pipelines",
+        "u3": "Engineering teams seeking a seasoned Tech Lead or Principal Architect"
+      }
+    },
+    "process": {
+      "badge": "How We Deliver",
+      "title": "A Disciplined Path from Concept to Production",
+      "subtitle": "Transparent milestones, continuous demos, and automated quality gates ensure zero surprises from kickoff to launch.",
+      "s1_num": "01",
+      "s1_title": "Discovery & Architecture",
+      "s1_desc": "We align on business goals, user journeys, and technical constraints—producing a pragmatic architecture blueprint, API contracts, and a clear delivery roadmap.",
+      "s2_num": "02",
+      "s2_title": "AI-Augmented Iterative Build",
+      "s2_desc": "Short, demonstrable sprints combining Software Craftsmanship (TDD, Clean Architecture) with AI-augmented workflows for rapid, high-precision execution.",
+      "s3_num": "03",
+      "s3_title": "Automated QA & Deployment",
+      "s3_desc": "Every change passes automated test suites, static quality gates, containerized builds, and Infrastructure-as-Code verification before reaching production.",
+      "s4_num": "04",
+      "s4_title": "Observability & Scale",
+      "s4_desc": "We launch with telemetry, SLO alerting, performance baselines, and clear documentation—empowering your team for seamless evolution or ongoing partnership."
+    },
+    "founder": {
+      "badge": "Founder & Developer Side",
+      "title": "Senior Craftsmanship, Direct Execution—No Middle Layers",
+      "lead": "MYSTIOS was founded by Jugurtha AIT OUFELLA, Senior Software Engineer, Tech Lead, and AI-Augmented Architect with over 8 years of hands-on production delivery.",
+      "p1": "Holding a Master's Degree in Computer Science (University of West Brittany) and 9 industry certifications across Google Cloud, Terraform, APIs, Data, and DevOps, Jugurtha has led and delivered mission-critical systems for KIABI, Decathlon, Leroy Merlin, Adeo, and SpikeeLabs.",
+      "p2": "When you partner with MYSTIOS, you work directly with the engineer architecting and building your system—and you can explore his full developer career, interactive 2D game, AI assistant, and printable CV right here on the same site.",
+      "role": "Founder & Principal Software Engineer",
+      "education_label": "M.Sc. Computer Science · UBO (2016–2018)",
+      "pillar_1": "Hexagonal & Clean Architecture",
+      "pillar_2": "TDD / BDD & Quality Gates",
+      "pillar_3": "AI-Augmented Delivery",
+      "pillar_4": "Cloud-Native & Terraform IaC",
+      "open_developer": "Open Developer Portfolio",
+      "open_cv": "Printable CV",
+      "open_ai": "Ask AI Assistant",
+      "open_game": "2D Career Game",
+      "arch_banner_badge": "Interactive Blueprints",
+      "arch_banner_title": "Explore Our Production Architecture Blueprints",
+      "arch_banner_desc": "Inspect how MYSTIOS structures Hexagonal domains, AI RAG & Agent pipelines, Reactive WebFlux + Kafka streams, and GCP/Terraform infrastructure—layer by layer with code snippets.",
+      "arch_banner_cta": "Open Blueprint Explorer"
+    },
+    "contact": {
+      "badge": "Start a Project with MYSTIOS",
+      "title": "Let's Build Your Next System",
+      "subtitle": "Select the services you need—custom website, mobile app, AI integration, deployment, cloud, or architecture—and we will reply within 24 hours.",
+      "hq_label": "Registered HQ: Paris 15e · Studio: Lille & Remote",
+      "models_label": "Engagement Models",
+      "model_1": "Turnkey Fixed-Scope Product Build",
+      "model_2": "Embedded Senior / Tech Lead Consulting",
+      "model_3": "Architecture, AI & Cloud Advisory / Audit",
+      "services_select_label": "Which services are you interested in?",
+      "timeline_label": "Target Timeline",
+      "timelines": {
+        "asap": "Immediate (< 1 month)",
+        "quarter": "1 – 3 months",
+        "flexible": "3+ months / Flexible"
+      },
+      "form_company": "Company / Organization",
+      "form_company_placeholder": "Acme Corp (optional)",
+      "send_button": "Send Project Brief via Email",
+      "copy_brief_button": "Copy Formatted Brief",
+      "brief_copied": "Project brief copied to clipboard!"
+    }
   }
 }

@@ -150,6 +150,105 @@ public class PostgresOrderAdapter implements OrderRepositoryPort {
     ]
   },
   {
+    id: 'ai-agentic',
+    titleKey: 'arch.ai.title',
+    subtitleKey: 'arch.ai.subtitle',
+    badge: 'AI · RAG & Agents',
+    icon: 'i-lucide-sparkles',
+    layers: [
+      {
+        id: 'gateway',
+        nameKey: 'arch.ai.layers.gateway.name',
+        roleKey: 'arch.ai.layers.gateway.role',
+        summaryKey: 'arch.ai.layers.gateway.summary',
+        responsibilitiesKeys: [
+          'arch.ai.layers.gateway.r1',
+          'arch.ai.layers.gateway.r2',
+          'arch.ai.layers.gateway.r3'
+        ],
+        tradeoffKey: 'arch.ai.layers.gateway.tradeoff',
+        tech: ['Structured Outputs', 'PII Redaction', 'Rate Limits', 'SSE Streaming'],
+        icon: 'i-lucide-shield-check',
+        connections: ['orchestrator'],
+        codeLang: 'typescript',
+        codeSnippet: `export async function handleCopilotRequest(input: UserQuery, tenantId: string) {
+  const sanitized = redactPII(input.prompt)
+  const decision = await policyGuard.verify(sanitized, tenantId)
+  if (!decision.allowed) throw new PolicyViolationError(decision.reason)
+
+  return orchestrator.streamAnswer({ query: sanitized, tenantId })
+}`
+      },
+      {
+        id: 'orchestrator',
+        nameKey: 'arch.ai.layers.orchestrator.name',
+        roleKey: 'arch.ai.layers.orchestrator.role',
+        summaryKey: 'arch.ai.layers.orchestrator.summary',
+        responsibilitiesKeys: [
+          'arch.ai.layers.orchestrator.r1',
+          'arch.ai.layers.orchestrator.r2',
+          'arch.ai.layers.orchestrator.r3'
+        ],
+        tradeoffKey: 'arch.ai.layers.orchestrator.tradeoff',
+        tech: ['Tool Calling / MCP', 'Multi-Model Routing', 'Retries', 'Typed Schemas'],
+        icon: 'i-lucide-bot',
+        connections: ['gateway', 'retrieval', 'evals'],
+        codeLang: 'typescript',
+        codeSnippet: `const result = await llm.generate({
+  model: complexity === 'high' ? 'pro-reasoning' : 'fast-flash',
+  system: buildSystemPrompt(tenantContext),
+  tools: [searchOrdersTool, createTicketTool],
+  responseSchema: CopilotActionSchema,
+  maxSteps: 4
+})`
+      },
+      {
+        id: 'retrieval',
+        nameKey: 'arch.ai.layers.retrieval.name',
+        roleKey: 'arch.ai.layers.retrieval.role',
+        summaryKey: 'arch.ai.layers.retrieval.summary',
+        responsibilitiesKeys: [
+          'arch.ai.layers.retrieval.r1',
+          'arch.ai.layers.retrieval.r2',
+          'arch.ai.layers.retrieval.r3'
+        ],
+        tradeoffKey: 'arch.ai.layers.retrieval.tradeoff',
+        tech: ['pgvector / Qdrant', 'Hybrid BM25 + Dense', 'Reranking', 'ACL Filtering'],
+        icon: 'i-lucide-database',
+        connections: ['orchestrator'],
+        codeLang: 'sql',
+        codeSnippet: `SELECT id, content, source_url,
+       1 - (embedding <=> $1::vector) AS score
+FROM knowledge_chunks
+WHERE tenant_id = $2
+  AND access_scope = ANY($3)
+ORDER BY embedding <=> $1::vector
+LIMIT 8;`
+      },
+      {
+        id: 'evals',
+        nameKey: 'arch.ai.layers.evals.name',
+        roleKey: 'arch.ai.layers.evals.role',
+        summaryKey: 'arch.ai.layers.evals.summary',
+        responsibilitiesKeys: [
+          'arch.ai.layers.evals.r1',
+          'arch.ai.layers.evals.r2',
+          'arch.ai.layers.evals.r3'
+        ],
+        tradeoffKey: 'arch.ai.layers.evals.tradeoff',
+        tech: ['Golden Datasets', 'Groundedness Checks', 'Cost Telemetry', 'CI Gates'],
+        icon: 'i-lucide-activity',
+        connections: ['orchestrator'],
+        codeLang: 'yaml',
+        codeSnippet: `ai_eval_gate:
+  stage: verify
+  script:
+    - npm run evals:rag -- --dataset golden-v2.jsonl
+    - npm run evals:assert -- --min-faithfulness 0.92 --max-p95-ms 1800`
+      }
+    ]
+  },
+  {
     id: 'reactive-kafka',
     titleKey: 'arch.reactive.title',
     subtitleKey: 'arch.reactive.subtitle',

@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import SkillsRadarPolygon from '~/components/home/SkillsRadarPolygon.vue'
+import DualModeBanner from '~/components/common/DualModeBanner.vue'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { profile, certifications } = usePortfolio()
+const { setMode } = useSiteMode()
+const router = useRouter()
+
+function switchToCompany() {
+  setMode('company')
+  router.push(localePath('/'))
+}
 </script>
 
 <template>
@@ -14,6 +22,8 @@ const { profile, certifications } = usePortfolio()
     <div class="absolute bottom-0 right-1/4 w-[380px] h-[280px] bg-primary/8 rounded-full blur-3xl pointer-events-none" />
 
     <UContainer class="relative">
+      <DualModeBanner />
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Left Column: Copy & Actions -->
         <div class="lg:col-span-7 space-y-6 text-left">
@@ -72,6 +82,16 @@ const { profile, certifications } = usePortfolio()
               class="bg-default/80 backdrop-blur-sm"
             >
               {{ t('hero.cta_projects') }}
+            </UButton>
+            <UButton
+              color="neutral"
+              variant="ghost"
+              size="md"
+              icon="i-lucide-building-2"
+              class="rounded-full font-mono text-xs cursor-pointer"
+              @click="switchToCompany"
+            >
+              {{ t('mode.flip_to_company') }}
             </UButton>
           </div>
 
