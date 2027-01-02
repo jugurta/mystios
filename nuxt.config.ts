@@ -116,7 +116,7 @@ export default defineNuxtConfig({
         { property: 'og:type', content: 'website' }
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/images/mystios-icon-black.png' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/images/mystios-logo-black.svg' },
         { rel: 'apple-touch-icon', href: '/images/mystios-icon-black.png' },
         { rel: 'alternate', type: 'text/markdown', href: '/llms.txt', title: 'LLMs.txt' }
       ]

@@ -108,6 +108,17 @@
   }
 }
 
+@keyframes helmet-glow-pulse {
+  0%, 100% {
+    opacity: 0.78;
+    filter: brightness(0.96);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.18);
+  }
+}
+
 .anim-flow-dash {
   stroke-dasharray: 6 6;
   animation: flow-dash 1.2s linear infinite;
@@ -138,6 +149,10 @@
   animation: slide-dot 3s ease-in-out infinite;
 }
 
+.anim-helmet-glow {
+  animation: helmet-glow-pulse 3.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-flow-dash,
   .anim-float,
@@ -145,7 +160,8 @@
   .anim-pulse-ring,
   .anim-bar-meter,
   .anim-orbit,
-  .anim-slide-dot {
+  .anim-slide-dot,
+  .anim-helmet-glow {
     animation: none;
   }
 }
