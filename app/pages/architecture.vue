@@ -19,22 +19,23 @@ useSeoMeta({
 </script>
 
 <template>
-  <section class="py-12 sm:py-20 bg-default min-h-[80vh]">
+  <section class="py-10 sm:py-16 bg-default min-h-[80vh]">
     <UContainer>
-      <div class="mb-8">
+      <div class="mb-6">
         <UButton
           color="neutral"
           variant="ghost"
           size="sm"
           icon="i-lucide-arrow-left"
           :to="localePath('/')"
-          class="cursor-pointer"
+          class="rounded-full cursor-pointer"
         >
           {{ t('arch.back_home') }}
         </UButton>
       </div>
 
       <SectionHeading
+        as="h1"
         :badge="t('arch.badge')"
         :title="t('arch.title')"
         :subtitle="t('arch.subtitle')"

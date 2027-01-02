@@ -49,7 +49,7 @@ function experienceToCard(exp: ExperienceItem, t: (key: string) => string): Assi
     subtitle: `${exp.period} · ${exp.location}`,
     description: t(exp.descriptionKey),
     badges: exp.technologies.slice(0, 6),
-    url: '/#experience',
+    url: '/experience',
     external: false
   }
 }
@@ -270,8 +270,8 @@ export function generateAssistantReply(
         },
         {
           title: fr ? 'Formulaire de contact' : 'Contact Form',
-          subtitle: '/#contact',
-          url: '/#contact',
+          subtitle: '/contact',
+          url: '/contact',
           external: false
         },
         {
@@ -398,7 +398,7 @@ export function generateAssistantReply(
     const cards: AssistantCard[] = skillsData.map(g => ({
       title: t(g.titleKey),
       badges: g.skills.map(s => s.name),
-      url: g.id === 'architecture' ? '/architecture' : '/#skills',
+      url: g.id === 'architecture' ? '/architecture' : '/skills',
       external: false
     }))
     return {

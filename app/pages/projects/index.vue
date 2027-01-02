@@ -47,37 +47,38 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="py-16 sm:py-24">
+  <div class="py-10 sm:py-16">
     <UContainer>
       <!-- Breadcrumb / Back Navigation -->
-      <div class="mb-8">
+      <div class="mb-6">
         <UButton
           color="neutral"
           variant="ghost"
           size="sm"
           icon="i-lucide-arrow-left"
           :to="localePath('/')"
-          class="cursor-pointer"
+          class="rounded-full cursor-pointer"
         >
           {{ t('nav.home') }}
         </UButton>
       </div>
 
       <SectionHeading
+        as="h1"
         :badge="t('projects.badge')"
         :title="t('projects.view_archive')"
         :subtitle="t('projects.subtitle')"
       />
 
       <!-- Category Filter Tabs -->
-      <div class="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-default">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap mb-8 pb-4 border-b border-default">
         <UButton
           v-for="cat in categories"
           :key="cat.id"
           :color="activeCategory === cat.id ? 'primary' : 'neutral'"
           :variant="activeCategory === cat.id ? 'solid' : 'ghost'"
           size="sm"
-          class="rounded-full cursor-pointer text-xs font-mono"
+          class="shrink-0 rounded-full cursor-pointer text-xs font-mono"
           @click="activeCategory = (cat.id as any)"
         >
           {{ cat.label }}
@@ -85,7 +86,7 @@ useSeoMeta({
       </div>
 
       <!-- Projects Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
         <ProjectCard
           v-for="project in filteredProjects"
           :key="project.id"

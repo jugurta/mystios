@@ -5,15 +5,58 @@ import { companyServicesData, type ServiceId } from '~/data/company'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+const route = useRoute()
 const { selectOnlyService } = useServiceInquiry()
 const { setMode } = useSiteMode()
 
 setMode('company')
 
+function parseHashToService(hash: string): ServiceId | 'all' {
+  const match = hash.replace('#service-', '') as ServiceId
+  if (companyServicesData.some(s => s.id === match)) {
+    return match
+  }
+  return 'web'
+}
+
+const activeFilter = ref<ServiceId | 'all'>(parseHashToService(route.hash))
+
+watch(() => route.hash, (hash) => {
+  if (hash.startsWith('#service-')) {
+    activeFilter.value = parseHashToService(hash)
+  }
+})
+
+const displayedServices = computed(() => {
+  if (activeFilter.value === 'all') return companyServicesData
+  return companyServicesData.filter(s => s.id === activeFilter.value)
+})
+
+const activeServiceIndex = computed(() => {
+  if (activeFilter.value === 'all') return -1
+  return companyServicesData.findIndex(s => s.id === activeFilter.value)
+})
+
+function goToPrevService() {
+  if (activeServiceIndex.value <= 0) {
+    activeFilter.value = companyServicesData[companyServicesData.length - 1]!.id
+  } else {
+    activeFilter.value = companyServicesData[activeServiceIndex.value - 1]!.id
+  }
+}
+
+function goToNextService() {
+  if (activeServiceIndex.value < 0 || activeServiceIndex.value >= companyServicesData.length - 1) {
+    activeFilter.value = companyServicesData[0]!.id
+  } else {
+    activeFilter.value = companyServicesData[activeServiceIndex.value + 1]!.id
+  }
+}
+
 function requestService(id: ServiceId) {
   selectOnlyService(id)
   setMode('company')
-  navigateTo(localePath({ path: '/company', hash: '#contact' }))
+  navigateTo(localePath('/contact'))
 }
 
 useSeoMeta({
@@ -27,10 +70,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="py-16 sm:py-24">
-    <UContainer class="space-y-12">
+  <div class="py-10 sm:py-16">
+    <UContainer class="space-y-8 sm:space-y-10">
       <div>
-        <div class="flex flex-wrap items-center gap-2 mb-6">
+        <div class="flex flex-wrap items-center gap-2 mb-5">
           <UButton
             color="neutral"
             variant="ghost"
@@ -41,7 +84,7 @@ useSeoMeta({
           >
             {{ t('nav.company') }}
           </UButton>
-          <span class="text-muted text-xs">·</span>
+          <span class="text-muted text-xs" aria-hidden="true">·</span>
           <UButton
             color="neutral"
             variant="ghost"
@@ -56,6 +99,7 @@ useSeoMeta({
         </div>
 
         <SectionHeading
+          as="h1"
           :badge="t('company.services.page_badge')"
           :title="t('company.services.page_title')"
           :subtitle="t('company.services.page_subtitle')"
@@ -63,28 +107,51 @@ useSeoMeta({
         />
       </div>
 
-      <!-- Quick Service Jump Pills -->
-      <div class="flex flex-wrap gap-2">
-        <a
+      <!-- Interactive Service Selector Tabs -->
+      <div
+        role="tablist"
+        :aria-label="t('nav.services')"
+        class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap"
+      >
+        <button
           v-for="service in companyServicesData"
           :key="service.id"
-          :href="`#service-${service.id}`"
-          class="inline-flex items-center gap-1.5 rounded-full border border-default bg-default/80 px-3.5 py-1.5 text-xs font-medium text-muted hover:border-primary/50 hover:text-primary transition-colors"
+          type="button"
+          role="tab"
+          :aria-selected="activeFilter === service.id"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer"
+          :class="activeFilter === service.id
+            ? 'border-primary bg-primary text-white shadow-xs font-semibold'
+            : 'border-default bg-default/80 text-muted hover:border-primary/50 hover:text-highlighted'"
+          @click="activeFilter = service.id"
         >
-          <UIcon :name="service.icon" class="w-3.5 h-3.5 text-primary" />
+          <UIcon :name="service.icon" class="w-3.5 h-3.5" />
           <span>{{ t(service.titleKey) }}</span>
-        </a>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="activeFilter === 'all'"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-mono font-medium transition-all cursor-pointer"
+          :class="activeFilter === 'all'
+            ? 'border-primary bg-primary text-white shadow-xs font-semibold'
+            : 'border-default bg-muted/40 text-muted hover:border-primary/50 hover:text-highlighted'"
+          @click="activeFilter = 'all'"
+        >
+          <span>{{ t('pages.services.tab_all') }}</span>
+        </button>
       </div>
 
-      <!-- Detailed 6 Service Panes -->
-      <div class="space-y-8">
+      <!-- Detailed Service Pane(s) -->
+      <div class="space-y-6 sm:space-y-8">
         <section
-          v-for="service in companyServicesData"
+          v-for="service in displayedServices"
           :id="`service-${service.id}`"
           :key="service.id"
           class="project-pane p-5 sm:p-8 scroll-mt-24"
         >
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div class="lg:col-span-5 space-y-4">
               <ServiceVisual
                 :service-id="service.id"
@@ -110,7 +177,7 @@ useSeoMeta({
               </div>
             </div>
 
-            <div class="lg:col-span-7 space-y-5">
+            <div class="lg:col-span-7 space-y-4 sm:space-y-5">
               <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <UIcon :name="service.icon" class="w-5 h-5" />
@@ -124,7 +191,7 @@ useSeoMeta({
                 {{ t(service.longDescKey) }}
               </p>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-1">
                 <div class="rounded-xl border border-default bg-muted/25 p-4 space-y-2.5">
                   <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-highlighted">
                     {{ t('company.services.deliverables_label') }}
@@ -158,7 +225,7 @@ useSeoMeta({
                 </div>
               </div>
 
-              <div class="pt-2">
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
                 <UButton
                   color="primary"
                   variant="solid"
@@ -169,6 +236,30 @@ useSeoMeta({
                 >
                   {{ t('services.inquire_this') }}
                 </UButton>
+
+                <div v-if="activeFilter !== 'all'" class="flex items-center gap-2">
+                  <UButton
+                    color="neutral"
+                    variant="outline"
+                    size="xs"
+                    icon="i-lucide-chevron-left"
+                    :aria-label="t('pages.services.prev')"
+                    class="rounded-full cursor-pointer"
+                    @click="goToPrevService"
+                  />
+                  <span class="text-xs font-mono text-muted">
+                    {{ activeServiceIndex + 1 }} / {{ companyServicesData.length }}
+                  </span>
+                  <UButton
+                    color="neutral"
+                    variant="outline"
+                    size="xs"
+                    icon="i-lucide-chevron-right"
+                    :aria-label="t('pages.services.next')"
+                    class="rounded-full cursor-pointer"
+                    @click="goToNextService"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -176,12 +267,12 @@ useSeoMeta({
       </div>
 
       <!-- Bottom Scoping CTA Banner -->
-      <div class="bento-card p-6 sm:p-8 bg-muted/25 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
-          <h2 class="text-xl font-bold text-highlighted">
+      <div class="bento-card p-5 sm:p-8 bg-muted/25 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <h2 class="text-lg sm:text-xl font-bold text-highlighted">
             {{ t('company.services.cta_banner_title') }}
           </h2>
-          <p class="text-sm text-muted leading-relaxed">
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
             {{ t('company.services.cta_banner_desc') }}
           </p>
         </div>
@@ -191,7 +282,7 @@ useSeoMeta({
           variant="solid"
           size="lg"
           icon="i-lucide-mail"
-          :to="localePath({ path: '/company', hash: '#contact' })"
+          :to="localePath('/contact')"
           class="rounded-full shrink-0 self-start md:self-center"
         >
           {{ t('company.services.cta_banner_btn') }}

@@ -12,13 +12,17 @@ export function useHorizontalCarousel<T>(items: Ref<T[]> | ComputedRef<T[]>) {
     canScrollPrev.value = el.scrollLeft > 4
     canScrollNext.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
 
-    const firstSlide = el.querySelector('li')
+    const slides = el.querySelectorAll('li')
+    const firstSlide = slides[0]
     if (firstSlide) {
-      const slideWidth = firstSlide.getBoundingClientRect().width + 24
-      if (slideWidth > 0) {
+      const secondSlide = slides[1]
+      const slideStep = secondSlide
+        ? secondSlide.offsetLeft - firstSlide.offsetLeft
+        : firstSlide.getBoundingClientRect().width + 16
+      if (slideStep > 0) {
         activeIndex.value = Math.min(
           Math.max(0, items.value.length - 1),
-          Math.max(0, Math.round(el.scrollLeft / slideWidth))
+          Math.max(0, Math.round(el.scrollLeft / slideStep))
         )
       }
     }

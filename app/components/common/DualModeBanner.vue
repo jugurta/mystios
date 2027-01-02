@@ -35,7 +35,7 @@ function selectSide(next: SiteMode) {
   <div
     role="group"
     :aria-label="t('mode.switch_aria')"
-    class="mb-10 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl"
+    class="mb-6 sm:mb-10 grid grid-cols-2 gap-2 sm:gap-3 max-w-3xl"
   >
     <!-- MYSTIOS Company Side (FIRST / LEFT / DEFAULT) -->
     <button
@@ -43,34 +43,35 @@ function selectSide(next: SiteMode) {
       data-testid="dual-mode-company"
       :aria-pressed="mode === 'company'"
       :class="[
-        'group flex items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+        'group flex items-center gap-2 sm:gap-3.5 rounded-2xl border p-2.5 sm:p-3.5 text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
         mode === 'company'
           ? 'border-primary bg-primary/10 shadow-sm shadow-primary/15 ring-1 ring-primary/25'
           : 'border-default bg-default/75 backdrop-blur-md hover:border-primary/40 hover:bg-muted/40'
       ]"
       @click="selectSide('company')"
     >
-      <BrandMark size="md" />
+      <BrandMark size="sm" class="sm:hidden" />
+      <BrandMark size="md" class="hidden sm:inline-flex" />
       <div class="min-w-0 flex-1">
-        <div class="flex items-center gap-2">
-          <span class="text-xs sm:text-sm font-bold text-highlighted">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span class="text-xs sm:text-sm font-bold text-highlighted truncate">
             {{ t('mode.company') }}
           </span>
-          <UBadge color="primary" variant="subtle" size="xs" class="font-mono text-[9px]">
+          <UBadge color="primary" variant="subtle" size="xs" class="hidden sm:inline-flex font-mono text-[9px]">
             STUDIO
           </UBadge>
           <span
             v-if="mode === 'company'"
-            class="inline-flex h-2 w-2 rounded-full bg-primary"
+            class="inline-flex h-2 w-2 shrink-0 rounded-full bg-primary"
           />
         </div>
-        <p class="text-[11px] font-mono text-muted truncate">
+        <p class="hidden sm:block text-[11px] font-mono text-muted truncate">
           {{ t('mode.company_sub') }}
         </p>
       </div>
       <UIcon
         name="i-lucide-building-2"
-        :class="['w-4 h-4 shrink-0 transition-colors', mode === 'company' ? 'text-primary' : 'text-muted group-hover:text-highlighted']"
+        :class="['hidden sm:block w-4 h-4 shrink-0 transition-colors', mode === 'company' ? 'text-primary' : 'text-muted group-hover:text-highlighted']"
       />
     </button>
 
@@ -80,14 +81,14 @@ function selectSide(next: SiteMode) {
       data-testid="dual-mode-developer"
       :aria-pressed="mode === 'developer'"
       :class="[
-        'group flex items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+        'group flex items-center gap-2 sm:gap-3.5 rounded-2xl border p-2.5 sm:p-3.5 text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
         mode === 'developer'
           ? 'border-primary bg-primary/10 shadow-sm shadow-primary/15 ring-1 ring-primary/25'
           : 'border-default bg-default/75 backdrop-blur-md hover:border-primary/40 hover:bg-muted/40'
       ]"
       @click="selectSide('developer')"
     >
-      <div class="relative h-10 w-10 shrink-0 rounded-xl overflow-hidden border border-default bg-muted/60">
+      <div class="relative h-8 w-8 sm:h-10 sm:w-10 shrink-0 rounded-xl overflow-hidden border border-default bg-muted/60">
         <img
           src="/images/avatar.webp"
           alt="Jugurtha AIT OUFELLA"
@@ -97,22 +98,22 @@ function selectSide(next: SiteMode) {
         >
       </div>
       <div class="min-w-0 flex-1">
-        <div class="flex items-center gap-2">
-          <span class="text-xs sm:text-sm font-bold text-highlighted">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span class="text-xs sm:text-sm font-bold text-highlighted truncate">
             {{ t('mode.developer') }}
           </span>
           <span
             v-if="mode === 'developer'"
-            class="inline-flex h-2 w-2 rounded-full bg-primary"
+            class="inline-flex h-2 w-2 shrink-0 rounded-full bg-primary"
           />
         </div>
-        <p class="text-[11px] font-mono text-muted truncate">
+        <p class="hidden sm:block text-[11px] font-mono text-muted truncate">
           {{ t('mode.developer_sub') }}
         </p>
       </div>
       <UIcon
         name="i-lucide-code-2"
-        :class="['w-4 h-4 shrink-0 transition-colors', mode === 'developer' ? 'text-primary' : 'text-muted group-hover:text-highlighted']"
+        :class="['hidden sm:block w-4 h-4 shrink-0 transition-colors', mode === 'developer' ? 'text-primary' : 'text-muted group-hover:text-highlighted']"
       />
     </button>
   </div>

@@ -54,23 +54,14 @@ useSeoMeta({
       <LazyHomeServicesSection hydrate-on-visible />
       <LazyCompanyProcessSection hydrate-on-visible />
       <LazyHomeProjectsSection hydrate-on-visible />
-      <LazyCompanyFounderBridgeSection hydrate-on-visible />
-      <LazyHomeSkillsSection hydrate-on-visible />
-      <LazyHomeCertificationsSection hydrate-on-visible />
-      <LazyCompanyContactSection hydrate-on-visible />
+      <LazyHomeExploreHubSection mode="company" hydrate-on-visible />
     </template>
 
     <!-- Developer Portfolio Side -->
     <template v-else>
       <HeroSection />
-      <LazyHomeAboutSection hydrate-on-visible />
-      <LazyHomeServicesSection hydrate-on-visible />
-      <LazyHomeExperienceSection hydrate-on-visible />
       <LazyHomeProjectsSection hydrate-on-visible />
-      <LazyHomeSkillsSection hydrate-on-visible />
-      <LazyHomeCertificationsSection hydrate-on-visible />
-      <LazyHomeArticlesSection hydrate-on-visible />
-      <LazyHomeContactSection hydrate-on-visible />
+      <LazyHomeExploreHubSection mode="developer" hydrate-on-visible />
     </template>
   </div>
 </template>

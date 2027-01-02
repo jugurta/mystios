@@ -587,6 +587,12 @@ onBeforeUnmount(() => {
   transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.2, 1);
 }
 
+@media (max-width: 1023px) {
+  .floating-guide {
+    bottom: max(4.75rem, calc(4.25rem + env(safe-area-inset-bottom)));
+  }
+}
+
 .floating-guide.dragging {
   transition: none;
 }

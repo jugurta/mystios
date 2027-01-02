@@ -36,9 +36,9 @@ function handleSelectProject(project: ProjectItem) {
 </script>
 
 <template>
-  <section id="projects" class="py-20 border-b border-default bg-default scroll-mt-16">
+  <section id="projects" class="py-12 sm:py-20 border-b border-default bg-default scroll-mt-16">
     <UContainer>
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
         <SectionHeading
           :badge="t('projects.badge')"
           :title="t('projects.title')"
@@ -93,13 +93,13 @@ function handleSelectProject(project: ProjectItem) {
       <ul
         v-if="displayedProjects.length > 0"
         ref="carouselRef"
-        class="relative flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2"
+        class="relative flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2"
         @scroll.passive="updateCarouselState"
       >
         <li
           v-for="project in displayedProjects"
           :key="project.id"
-          class="w-full lg:w-[calc(50%-0.75rem)] shrink-0 snap-start flex"
+          class="w-[88%] sm:w-full lg:w-[calc(50%-0.75rem)] shrink-0 snap-start flex"
         >
           <ProjectCard
             class="w-full"

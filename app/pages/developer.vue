@@ -19,13 +19,7 @@ useSeoMeta({
 <template>
   <div class="relative">
     <HeroSection />
-    <LazyHomeAboutSection hydrate-on-visible />
-    <LazyHomeServicesSection hydrate-on-visible />
-    <LazyHomeExperienceSection hydrate-on-visible />
     <LazyHomeProjectsSection hydrate-on-visible />
-    <LazyHomeSkillsSection hydrate-on-visible />
-    <LazyHomeCertificationsSection hydrate-on-visible />
-    <LazyHomeArticlesSection hydrate-on-visible />
-    <LazyHomeContactSection hydrate-on-visible />
+    <LazyHomeExploreHubSection mode="developer" hydrate-on-visible />
   </div>
 </template>

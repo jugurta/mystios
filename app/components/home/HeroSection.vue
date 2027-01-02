@@ -15,7 +15,7 @@ function switchToCompany() {
 </script>
 
 <template>
-  <section class="relative py-16 sm:py-24 lg:py-28 overflow-hidden border-b border-default bg-default">
+  <section class="relative py-8 sm:py-18 lg:py-24 overflow-hidden border-b border-default bg-default">
     <!-- Subtle Dot Grid & Ambient Glows -->
     <div class="bg-dot-grid absolute inset-0 text-muted/40 pointer-events-none [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_60%,transparent_100%)]" />
     <div class="absolute -top-24 left-1/4 w-[480px] h-[360px] bg-primary/12 rounded-full blur-3xl pointer-events-none" />
@@ -24,11 +24,11 @@ function switchToCompany() {
     <UContainer class="relative">
       <DualModeBanner />
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
         <!-- Left Column: Copy & Actions -->
-        <div class="lg:col-span-7 space-y-6 text-left">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
           <!-- Availability Badge -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-default bg-default/80 backdrop-blur-md shadow-xs">
+          <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-default bg-default/80 backdrop-blur-md shadow-xs">
             <span class="relative flex h-2 w-2">
               <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
               <span class="relative inline-flex rounded-full h-2 w-2 bg-primary" />
@@ -42,14 +42,14 @@ function switchToCompany() {
           </div>
 
           <!-- Headline -->
-          <div class="space-y-3">
+          <div class="space-y-2 sm:space-y-3">
             <p class="text-sm sm:text-base font-mono text-primary font-semibold">
               {{ t('hero.greeting') }} {{ t('hero.im') }}
             </p>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-highlighted leading-[1.08]">
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-highlighted leading-[1.08]">
               {{ profile.name }}
             </h1>
-            <p class="text-lg sm:text-xl font-medium text-muted">
+            <p class="text-base sm:text-xl font-medium text-muted">
               {{ t('hero.title') }}
             </p>
           </div>
@@ -60,14 +60,14 @@ function switchToCompany() {
           </p>
 
           <!-- CTAs & Outbound Links -->
-          <div class="flex flex-wrap items-center gap-3 pt-2">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
             <UButton
               color="primary"
               variant="solid"
               size="lg"
               icon="i-lucide-mail"
-              :to="localePath({ path: '/', hash: '#contact' })"
-              class="shadow-sm shadow-primary/25"
+              :to="localePath({ path: '/contact', query: { mode: 'developer' } })"
+              class="rounded-full shadow-sm shadow-primary/25"
             >
               {{ t('hero.cta_contact') }}
             </UButton>
@@ -79,7 +79,7 @@ function switchToCompany() {
               icon="i-lucide-arrow-right"
               trailing
               :to="localePath('/projects')"
-              class="bg-default/80 backdrop-blur-sm"
+              class="rounded-full bg-default/80 backdrop-blur-sm"
             >
               {{ t('hero.cta_projects') }}
             </UButton>
@@ -88,7 +88,7 @@ function switchToCompany() {
               variant="ghost"
               size="md"
               icon="i-lucide-building-2"
-              class="rounded-full font-mono text-xs cursor-pointer"
+              class="hidden sm:inline-flex rounded-full font-mono text-xs cursor-pointer"
               @click="switchToCompany"
             >
               {{ t('mode.flip_to_company') }}

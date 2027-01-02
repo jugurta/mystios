@@ -33,7 +33,13 @@
     "company": "MYSTIOS Company",
     "process": "Process",
     "architecture": "Architecture",
-    "founder": "Founder"
+    "founder": "Founder",
+    "blog": "Articles & Blog",
+    "career": "Career",
+    "mobile_bottom_nav": "Mobile quick navigation",
+    "group_main": "Pages",
+    "group_profile": "Profile & Expertise",
+    "group_interactive": "Interactive & Tools"
   },
   "mode": {
     "developer": "Developer",
@@ -295,6 +301,8 @@
     "view_all": "Explore All Services in Detail",
     "inquire_this": "Request this service",
     "specs": "Specs",
+    "prev_slide": "Previous service",
+    "next_slide": "Next service",
     "web": {
       "title": "Custom Websites & Web Apps",
       "desc": "Bespoke web platforms, SaaS products, e-commerce funnels, and high-converting company sites crafted from scratch for speed, SEO, and maintainability.",
@@ -821,7 +829,9 @@
       "s3_desc": "Every change passes automated test suites, static quality gates, containerized builds, and Infrastructure-as-Code verification before reaching production.",
       "s4_num": "04",
       "s4_title": "Observability & Scale",
-      "s4_desc": "We launch with telemetry, SLO alerting, performance baselines, and clear documentation—empowering your team for seamless evolution or ongoing partnership."
+      "s4_desc": "We launch with telemetry, SLO alerting, performance baselines, and clear documentation—empowering your team for seamless evolution or ongoing partnership.",
+      "prev_slide": "Previous step",
+      "next_slide": "Next step"
     },
     "founder": {
       "badge": "Founder & Developer Side",
@@ -865,6 +875,68 @@
       "send_button": "Send Project Brief via Email",
       "copy_brief_button": "Copy Formatted Brief",
       "brief_copied": "Project brief copied to clipboard!"
+    }
+  },
+  "pages": {
+    "experience": {
+      "badge": "Career & Profile",
+      "title": "Experience & Background",
+      "subtitle": "Over 8 years building production backend, cloud, and full-stack platforms across leading retail and tech engineering teams.",
+      "tab_career": "Career Timeline",
+      "tab_about": "About & Education"
+    },
+    "skills": {
+      "badge": "Expertise & Credentials",
+      "title": "Skills & Certifications",
+      "subtitle": "Production-proven technical stack across backend, cloud, AI, and frontend—backed by 9 industry certifications.",
+      "tab_skills": "Tech Stack",
+      "tab_certifications": "Certifications"
+    },
+    "contact": {
+      "badge": "Contact",
+      "title": "Let's Work Together",
+      "subtitle": "Start a custom project with MYSTIOS or reach out directly for senior consulting and architecture missions.",
+      "tab_company": "MYSTIOS Project Brief",
+      "tab_developer": "Direct Developer Contact"
+    },
+    "services": {
+      "tab_all": "All 6",
+      "prev": "Previous service",
+      "next": "Next service"
+    },
+    "blog": {
+      "filter_all": "All",
+      "filter_blog": "Blog",
+      "filter_medium": "Medium"
+    },
+    "hub": {
+      "badge": "Explore",
+      "company_title": "Dive Deeper into MYSTIOS",
+      "company_subtitle": "Dedicated pages for our capabilities, technical stack, verified credentials, and founder profile.",
+      "dev_title": "Explore My Engineering Profile",
+      "dev_subtitle": "Jump straight to career history, technical skills, published articles, interactive blueprints, or printable CV.",
+      "card_experience_title": "Career & About",
+      "card_experience_desc": "8+ years across KIABI, Decathlon, Leroy Merlin, Adeo & SpikeeLabs.",
+      "card_skills_title": "Skills & Certifications",
+      "card_skills_desc": "Java 21, Spring Boot, WebFlux, Kafka, GCP, Terraform & 9 verified badges.",
+      "card_articles_title": "Articles & Blog",
+      "card_articles_desc": "Technical guides on Spring Boot 3, OpenAPI, Terraform & Google Cloud.",
+      "card_services_title": "6 Engineering Services",
+      "card_services_desc": "Web, Mobile, AI integration, CI/CD deployment, Cloud & Architecture.",
+      "card_architecture_title": "Architecture Blueprints",
+      "card_architecture_desc": "Interactive layer-by-layer Hexagonal, AI RAG, Reactive & GCP diagrams.",
+      "card_founder_title": "Founder & Developer Side",
+      "card_founder_desc": "Meet Jugurtha AIT OUFELLA—career timeline, CV, AI assistant & 2D game.",
+      "open_page": "Open",
+      "interactive_label": "Interactive Tools"
+    },
+    "cta": {
+      "company_title": "Ready to build your next system?",
+      "company_desc": "Tell us about your website, mobile app, AI workflow, or cloud architecture—we respond within 24 hours.",
+      "company_btn": "Start a Project Brief",
+      "dev_title": "Looking for a Senior Lead Engineer?",
+      "dev_desc": "Available for freelance missions, technical leadership, and architecture consulting in Lille, Paris & remote.",
+      "dev_btn": "Open Contact Page"
     }
   }
 }

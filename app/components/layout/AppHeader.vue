@@ -22,6 +22,10 @@ const SECTION_IDS = ['about', 'services', 'process', 'experience', 'projects', '
 function switchSide(next: SiteMode) {
   setMode(next)
   const homePath = localePath('/')
+  if (route.path.endsWith('/contact')) {
+    router.replace({ query: { ...route.query, mode: next } })
+    return
+  }
   if (next === 'company') {
     if (route.path === homePath) {
       const query = { ...route.query }
@@ -34,40 +38,45 @@ function switchSide(next: SiteMode) {
     if (route.path === homePath) {
       router.replace({ query: { ...route.query, mode: 'developer' } })
     } else if (route.path.endsWith('/company') || route.path.endsWith('/services')) {
-      router.push(localePath({ path: '/', query: { mode: 'developer' } }))
+      router.push(localePath('/developer'))
     }
   }
 }
 
-const navLinks = computed(() => [
-  { id: 'company', label: t('nav.company'), to: localePath('/'), isGame: false, isAi: false },
-  { id: 'services', label: t('nav.services'), to: localePath('/services'), isGame: false, isAi: false },
-  { id: 'about', label: t('nav.about'), to: localePath({ path: '/developer', hash: '#about' }), isGame: false, isAi: false },
-  { id: 'experience', label: t('nav.experience'), to: localePath({ path: '/developer', hash: '#experience' }), isGame: false, isAi: false },
-  { id: 'projects', label: t('nav.projects'), to: localePath('/projects'), isGame: false, isAi: false },
-  { id: 'architecture', label: t('nav.architecture'), to: localePath('/architecture'), isGame: false, isAi: false },
-  { id: 'skills', label: t('nav.skills'), to: localePath({ path: '/developer', hash: '#skills' }), isGame: false, isAi: false },
-  { id: 'certifications', label: t('nav.certifications'), to: localePath({ path: '/developer', hash: '#certifications' }), isGame: false, isAi: false },
-  { id: 'articles', label: t('nav.articles'), to: localePath({ path: '/developer', hash: '#articles' }), isGame: false, isAi: false },
-  { id: 'ai', label: t('nav.ai_mode'), to: localePath('/ai'), isGame: false, isAi: true },
-  { id: 'agent', label: t('footer.agent_mode'), to: localePath('/agent'), isGame: false, isAi: false },
-  { id: 'game', label: t('nav.game_experience'), to: localePath('/game'), isGame: true, isAi: false },
-  { id: 'contact', label: t('nav.contact'), to: localePath({ path: isCompany.value ? '/' : '/developer', hash: '#contact' }), isGame: false, isAi: false }
+const mobileMainLinks = computed(() => [
+  { id: 'home', label: isCompany.value ? t('nav.company') : t('mode.developer'), icon: isCompany.value ? 'i-lucide-building-2' : 'i-lucide-home', to: localePath(isCompany.value ? '/' : '/developer'), isGame: false, isAi: false },
+  { id: 'services', label: t('nav.services'), icon: 'i-lucide-sparkles', to: localePath('/services'), isGame: false, isAi: false },
+  { id: 'projects', label: t('nav.projects'), icon: 'i-lucide-folder-kanban', to: localePath('/projects'), isGame: false, isAi: false },
+  { id: 'contact', label: t('nav.contact'), icon: 'i-lucide-mail', to: localePath(isCompany.value ? '/contact' : { path: '/contact', query: { mode: 'developer' } }), isGame: false, isAi: false }
 ])
 
-const PROFILE_SECTION_IDS = ['about', 'experience', 'skills', 'certifications']
+const mobileProfileLinks = computed(() => [
+  { id: 'experience', label: t('pages.experience.title'), icon: 'i-lucide-briefcase', to: localePath('/experience'), isGame: false, isAi: false },
+  { id: 'skills', label: t('pages.skills.title'), icon: 'i-lucide-award', to: localePath('/skills'), isGame: false, isAi: false },
+  { id: 'blog', label: t('nav.blog'), icon: 'i-lucide-book-open', to: localePath('/blog'), isGame: false, isAi: false },
+  { id: 'cv', label: t('nav.cv'), icon: 'i-lucide-file-text', to: localePath('/cv'), isGame: false, isAi: false }
+])
 
-const isProfileActive = computed(() => PROFILE_SECTION_IDS.includes(activeSection.value))
+const mobileInteractiveLinks = computed(() => [
+  { id: 'architecture', label: t('nav.architecture'), icon: 'i-lucide-layers', to: localePath('/architecture'), isGame: false, isAi: false },
+  { id: 'ai', label: t('nav.ai_mode'), icon: 'i-lucide-sparkles', to: localePath('/ai'), isGame: false, isAi: true },
+  { id: 'game', label: t('nav.game_experience'), icon: 'i-lucide-gamepad-2', to: localePath('/game'), isGame: true, isAi: false },
+  { id: 'agent', label: t('footer.agent_mode'), icon: 'i-lucide-bot', to: localePath('/agent'), isGame: false, isAi: false }
+])
+
+const isProfileActive = computed(() =>
+  route.path.endsWith('/experience') || route.path.endsWith('/skills')
+)
 const isInteractiveActive = computed(() =>
-  route.path.endsWith('/ai') || route.path.endsWith('/game') || route.path.endsWith('/architecture')
+  route.path.endsWith('/ai') || route.path.endsWith('/game') || route.path.endsWith('/architecture') || route.path.endsWith('/agent')
 )
 
 const profileMenuItems = computed(() => [
   [
-    { id: 'about', label: t('nav.about'), icon: 'i-lucide-user', to: localePath({ path: '/developer', hash: '#about' }) },
-    { id: 'experience', label: t('nav.experience'), icon: 'i-lucide-briefcase', to: localePath({ path: '/developer', hash: '#experience' }) },
-    { id: 'skills', label: t('nav.skills'), icon: 'i-lucide-code-2', to: localePath({ path: '/developer', hash: '#skills' }) },
-    { id: 'certifications', label: t('nav.certifications'), icon: 'i-lucide-award', to: localePath({ path: '/developer', hash: '#certifications' }) }
+    { id: 'experience', label: t('nav.experience'), icon: 'i-lucide-briefcase', to: localePath('/experience') },
+    { id: 'about', label: t('nav.about'), icon: 'i-lucide-user', to: localePath({ path: '/experience', hash: '#about' }) },
+    { id: 'skills', label: t('nav.skills'), icon: 'i-lucide-code-2', to: localePath('/skills') },
+    { id: 'certifications', label: t('nav.certifications'), icon: 'i-lucide-award', to: localePath({ path: '/skills', hash: '#certifications' }) }
   ]
 ])
 
@@ -83,27 +92,28 @@ const interactiveMenuItems = computed(() => [
 const developerDesktopLinks = computed(() => [
   { id: 'services', label: t('nav.services'), to: localePath('/services'), isGame: false, isAi: false },
   { id: 'projects', label: t('nav.projects'), to: localePath('/projects'), isGame: false, isAi: false },
-  { id: 'articles', label: t('nav.articles'), to: localePath({ path: '/developer', hash: '#articles' }), isGame: false, isAi: false },
-  { id: 'contact', label: t('nav.contact'), to: localePath({ path: '/developer', hash: '#contact' }), isGame: false, isAi: false }
+  { id: 'blog', label: t('nav.articles'), to: localePath('/blog'), isGame: false, isAi: false },
+  { id: 'contact', label: t('nav.contact'), to: localePath({ path: '/contact', query: { mode: 'developer' } }), isGame: false, isAi: false }
 ])
 
 const companyDesktopLinks = computed(() => [
   { id: 'services', label: t('nav.services'), to: localePath('/services'), isGame: false, isAi: false },
-  { id: 'process', label: t('nav.process'), to: localePath({ path: '/', hash: '#process' }), isGame: false, isAi: false },
   { id: 'projects', label: t('nav.projects'), to: localePath('/projects'), isGame: false, isAi: false },
+  { id: 'skills', label: t('nav.skills'), to: localePath('/skills'), isGame: false, isAi: false },
   { id: 'architecture', label: t('nav.architecture'), to: localePath('/architecture'), isGame: false, isAi: false },
-  { id: 'founder', label: t('nav.founder'), to: localePath({ path: '/', hash: '#founder' }), isGame: false, isAi: false },
-  { id: 'contact', label: t('nav.contact'), to: localePath({ path: '/', hash: '#contact' }), isGame: false, isAi: false }
+  { id: 'contact', label: t('nav.contact'), to: localePath('/contact'), isGame: false, isAi: false }
 ])
 
 function isLinkActive(link: { id: string; isGame: boolean; isAi: boolean }) {
   if (link.isAi) return route.path.endsWith('/ai')
   if (link.isGame) return route.path.endsWith('/game')
-  if (link.id === 'agent') return route.path.endsWith('/agent')
-  if (link.id === 'services' && route.path.endsWith('/services')) return true
-  if (link.id === 'company' && route.path.endsWith('/company')) return true
-  if (link.id === 'architecture' && route.path.endsWith('/architecture')) return true
-  if (link.id === 'projects' && route.path.endsWith('/projects')) return true
+  if (link.id === 'home') {
+    const homePath = localePath('/')
+    return route.path === homePath || route.path === `${homePath}/` || route.path.endsWith('/company') || route.path.endsWith('/developer')
+  }
+  if (['agent', 'services', 'company', 'architecture', 'projects', 'experience', 'skills', 'blog', 'contact', 'cv'].includes(link.id)) {
+    return route.path.endsWith(`/${link.id}`)
+  }
   return activeSection.value === link.id
 }
 
@@ -429,7 +439,7 @@ function closeMobileMenu() {
         <div class="p-6 flex flex-col h-full justify-between overflow-y-auto">
           <div class="space-y-5">
             <div class="flex items-center justify-between pb-4 border-b border-default">
-              <NuxtLink :to="localePath(isCompany ? '/company' : '/')" class="flex items-center gap-2" @click="closeMobileMenu">
+              <NuxtLink :to="localePath(isCompany ? '/' : '/developer')" class="flex items-center gap-2" @click="closeMobileMenu">
                 <BrandMark v-if="isCompany" size="sm" />
                 <div v-else class="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-default bg-muted">
                   <img
@@ -466,27 +476,77 @@ function closeMobileMenu() {
               </button>
             </div>
 
-            <!-- Mobile Nav Links -->
-            <nav :aria-label="`${t('nav.navigation')} (mobile)`" class="flex flex-col space-y-1">
-              <NuxtLink
-                v-for="link in navLinks"
-                :key="link.to"
-                :to="link.to"
-                :aria-current="isLinkActive(link) ? 'page' : undefined"
-                :class="[
-                  'flex items-center gap-2 px-3 py-2.5 text-sm font-medium rounded-xl transition-colors',
-                  link.isGame || link.isAi
-                    ? 'bg-primary/10 text-primary font-semibold border border-primary/25 mt-2'
-                    : isLinkActive(link)
+            <!-- Grouped Mobile Nav Links -->
+            <nav :aria-label="`${t('nav.navigation')} (mobile)`" class="space-y-4">
+              <div class="space-y-1">
+                <p class="px-3 text-[10px] font-mono font-bold uppercase tracking-wider text-muted">
+                  {{ t('nav.group_main') }}
+                </p>
+                <NuxtLink
+                  v-for="link in mobileMainLinks"
+                  :key="link.id"
+                  :to="link.to"
+                  :aria-current="isLinkActive(link) ? 'page' : undefined"
+                  :class="[
+                    'flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-xl transition-colors',
+                    isLinkActive(link)
                       ? 'bg-primary/10 text-primary font-semibold'
                       : 'text-muted hover:text-highlighted hover:bg-muted'
-                ]"
-                @click="closeMobileMenu"
-              >
-                <UIcon v-if="link.isAi" name="i-lucide-sparkles" class="w-4 h-4" />
-                <UIcon v-else-if="link.isGame" name="i-lucide-gamepad-2" class="w-4 h-4" />
-                <span>{{ link.label }}</span>
-              </NuxtLink>
+                  ]"
+                  @click="closeMobileMenu"
+                >
+                  <UIcon :name="link.icon" class="w-4 h-4 shrink-0" />
+                  <span>{{ link.label }}</span>
+                </NuxtLink>
+              </div>
+
+              <div class="space-y-1">
+                <p class="px-3 text-[10px] font-mono font-bold uppercase tracking-wider text-muted">
+                  {{ t('nav.group_profile') }}
+                </p>
+                <NuxtLink
+                  v-for="link in mobileProfileLinks"
+                  :key="link.id"
+                  :to="link.to"
+                  :aria-current="isLinkActive(link) ? 'page' : undefined"
+                  :class="[
+                    'flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-xl transition-colors',
+                    isLinkActive(link)
+                      ? 'bg-primary/10 text-primary font-semibold'
+                      : 'text-muted hover:text-highlighted hover:bg-muted'
+                  ]"
+                  @click="closeMobileMenu"
+                >
+                  <UIcon :name="link.icon" class="w-4 h-4 shrink-0" />
+                  <span>{{ link.label }}</span>
+                </NuxtLink>
+              </div>
+
+              <div class="space-y-1">
+                <p class="px-3 text-[10px] font-mono font-bold uppercase tracking-wider text-muted">
+                  {{ t('nav.group_interactive') }}
+                </p>
+                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                  <NuxtLink
+                    v-for="link in mobileInteractiveLinks"
+                    :key="link.id"
+                    :to="link.to"
+                    :aria-current="isLinkActive(link) ? 'page' : undefined"
+                    :class="[
+                      'flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-xl border transition-colors',
+                      link.isGame || link.isAi
+                        ? 'bg-primary/10 text-primary font-semibold border-primary/25'
+                        : isLinkActive(link)
+                          ? 'bg-primary/10 text-primary font-semibold border-primary/40'
+                          : 'border-default text-muted hover:text-highlighted hover:bg-muted'
+                    ]"
+                    @click="closeMobileMenu"
+                  >
+                    <UIcon :name="link.icon" class="w-3.5 h-3.5 shrink-0" />
+                    <span class="truncate">{{ link.label }}</span>
+                  </NuxtLink>
+                </div>
+              </div>
             </nav>
           </div>
 

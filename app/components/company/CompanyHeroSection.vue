@@ -12,17 +12,12 @@ const activeCardTab = ref<'emblem' | 'blueprint' | 'pillars'>('emblem')
 
 function quickInquire(serviceId: ServiceId) {
   selectOnlyService(serviceId)
-  const el = document.getElementById('contact')
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
-  } else {
-    navigateTo(localePath({ path: '/', hash: '#contact' }))
-  }
+  navigateTo(localePath('/contact'))
 }
 </script>
 
 <template>
-  <section class="relative py-14 sm:py-20 lg:py-24 overflow-hidden border-b border-default bg-default">
+  <section class="relative py-8 sm:py-16 lg:py-22 overflow-hidden border-b border-default bg-default">
     <!-- Subtle Dot Grid & Ambient Glows -->
     <div class="bg-dot-grid absolute inset-0 text-muted/40 pointer-events-none [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_60%,transparent_100%)]" />
     <div class="absolute -top-24 left-1/4 w-[480px] h-[360px] bg-primary/12 rounded-full blur-3xl pointer-events-none" />
@@ -31,10 +26,10 @@ function quickInquire(serviceId: ServiceId) {
     <UContainer class="relative">
       <DualModeBanner />
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
         <!-- Left Column: MYSTIOS Positioning & Actions -->
-        <div class="lg:col-span-7 space-y-6 text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-default bg-default/80 backdrop-blur-md shadow-xs">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-default bg-default/80 backdrop-blur-md shadow-xs">
             <span class="relative flex h-2 w-2">
               <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
               <span class="relative inline-flex rounded-full h-2 w-2 bg-primary" />
@@ -47,11 +42,11 @@ function quickInquire(serviceId: ServiceId) {
             </span>
           </div>
 
-          <div class="space-y-3">
+          <div class="space-y-2 sm:space-y-3">
             <p class="text-xs sm:text-sm font-mono uppercase tracking-wider text-primary font-semibold">
               {{ t('company.hero.eyebrow') }}
             </p>
-            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-highlighted leading-[1.08]">
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-highlighted leading-[1.08]">
               {{ t('company.hero.title') }}
             </h1>
           </div>
@@ -60,13 +55,13 @@ function quickInquire(serviceId: ServiceId) {
             {{ t('company.hero.subtitle') }}
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-2">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
             <UButton
               color="primary"
               variant="solid"
               size="lg"
               icon="i-lucide-mail"
-              to="#contact"
+              :to="localePath('/contact')"
               class="rounded-full shadow-sm shadow-primary/25"
             >
               {{ t('company.hero.cta_primary') }}
@@ -89,7 +84,7 @@ function quickInquire(serviceId: ServiceId) {
               size="md"
               icon="i-lucide-layers"
               :to="localePath('/architecture')"
-              class="rounded-full font-mono text-xs"
+              class="hidden sm:inline-flex rounded-full font-mono text-xs"
             >
               {{ t('company.hero.cta_blueprints') }}
             </UButton>
@@ -141,14 +136,14 @@ function quickInquire(serviceId: ServiceId) {
             <!-- Tab 1 (Default): MYSTIOS Spartan + Keyboard/Mouse Emblem -->
             <div
               v-if="activeCardTab === 'emblem'"
-              class="relative rounded-xl border border-default/70 bg-gradient-to-br from-muted/50 via-default to-primary/10 px-6 py-4 overflow-hidden flex flex-col items-center justify-center min-h-[250px]"
+              class="relative rounded-xl border border-default/70 bg-gradient-to-br from-muted/50 via-default to-primary/10 px-6 py-3 sm:py-4 overflow-hidden flex flex-col items-center justify-center min-h-[195px] sm:min-h-[250px]"
             >
               <div class="bg-dot-grid absolute inset-0 opacity-35 text-muted pointer-events-none" />
               <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div class="h-44 w-44 rounded-full bg-primary/10 blur-3xl" />
               </div>
 
-              <div class="relative z-10 w-full max-w-[270px]">
+              <div class="relative z-10 w-full max-w-[205px] sm:max-w-[270px]">
                 <MystiosEmblem :animated="true" />
               </div>
             </div>

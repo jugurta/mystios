@@ -6,28 +6,32 @@ import { companyServicesData, type ServiceId } from '~/data/company'
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { selectOnlyService } = useServiceInquiry()
-const { isCompany, setMode } = useSiteMode()
+const { setMode } = useSiteMode()
+
+const servicesRef = computed(() => companyServicesData)
+
+const {
+  carouselRef,
+  activeIndex,
+  canScrollPrev,
+  canScrollNext,
+  updateCarouselState,
+  scrollToSlide,
+  scrollPrev,
+  scrollNext
+} = useHorizontalCarousel(servicesRef)
 
 function handleRequestService(serviceId: ServiceId) {
   selectOnlyService(serviceId)
-  if (!isCompany.value) {
-    setMode('company')
-  }
-  nextTick(() => {
-    const el = document.getElementById('contact')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    } else {
-      navigateTo(localePath({ path: '/company', hash: '#contact' }))
-    }
-  })
+  setMode('company')
+  navigateTo(localePath('/contact'))
 }
 </script>
 
 <template>
-  <section id="services" class="py-20 border-b border-default bg-default scroll-mt-16">
+  <section id="services" class="py-12 sm:py-20 border-b border-default bg-default scroll-mt-16">
     <UContainer>
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
         <SectionHeading
           :badge="t('services.badge')"
           :title="t('services.title')"
@@ -35,23 +39,53 @@ function handleRequestService(serviceId: ServiceId) {
           class="mb-0!"
         />
 
-        <UButton
-          color="neutral"
-          variant="outline"
-          size="sm"
-          trailing-icon="i-lucide-arrow-right"
-          :to="localePath('/services')"
-          class="project-pane-btn ring-0 shrink-0 self-start sm:self-end"
-        >
-          {{ t('services.view_all') }}
-        </UButton>
+        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+          <UButton
+            color="neutral"
+            variant="outline"
+            size="sm"
+            trailing-icon="i-lucide-arrow-right"
+            :to="localePath('/services')"
+            class="project-pane-btn ring-0"
+          >
+            {{ t('services.view_all') }}
+          </UButton>
+
+          <div class="flex items-center gap-1.5 md:hidden">
+            <UButton
+              color="neutral"
+              variant="outline"
+              size="xs"
+              icon="i-lucide-chevron-left"
+              :disabled="!canScrollPrev"
+              :aria-label="t('services.prev_slide')"
+              class="project-pane-btn ring-0 h-8 w-8 justify-center cursor-pointer disabled:opacity-40"
+              @click="scrollPrev"
+            />
+            <UButton
+              color="neutral"
+              variant="outline"
+              size="xs"
+              icon="i-lucide-chevron-right"
+              :disabled="!canScrollNext"
+              :aria-label="t('services.next_slide')"
+              class="project-pane-btn ring-0 h-8 w-8 justify-center cursor-pointer disabled:opacity-40"
+              @click="scrollNext"
+            />
+          </div>
+        </div>
       </div>
 
-      <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <!-- Mobile Horizontal Snap Carousel / Desktop Responsive Grid -->
+      <ul
+        ref="carouselRef"
+        class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0"
+        @scroll.passive="updateCarouselState"
+      >
         <li
           v-for="service in companyServicesData"
           :key="service.id"
-          class="flex"
+          class="w-[86%] sm:w-[70%] md:w-auto shrink-0 snap-start flex"
         >
           <article class="project-pane group flex h-full w-full flex-col p-2.5">
             <ServiceVisual
@@ -69,11 +103,11 @@ function handleRequestService(serviceId: ServiceId) {
                 </h3>
               </div>
 
-              <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed line-clamp-3 md:line-clamp-none">
                 {{ t(service.shortDescKey) }}
               </p>
 
-              <div class="mt-4 flex flex-wrap gap-1.5">
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 <UBadge
                   v-for="tag in service.tags"
                   :key="tag"
@@ -86,7 +120,7 @@ function handleRequestService(serviceId: ServiceId) {
                 </UBadge>
               </div>
 
-              <div class="mt-auto pt-4 border-t border-default/60 flex items-center justify-between gap-2">
+              <div class="mt-auto pt-3.5 border-t border-default/60 flex items-center justify-between gap-2">
                 <button
                   type="button"
                   class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline cursor-pointer"
@@ -107,6 +141,21 @@ function handleRequestService(serviceId: ServiceId) {
           </article>
         </li>
       </ul>
+
+      <!-- Mobile Carousel Pagination Dots -->
+      <div class="mt-4 flex items-center justify-center gap-2 md:hidden" role="tablist">
+        <button
+          v-for="(service, idx) in companyServicesData"
+          :key="service.id"
+          type="button"
+          role="tab"
+          :aria-selected="activeIndex === idx"
+          :aria-label="t(service.titleKey)"
+          class="h-2 rounded-full transition-all duration-300 cursor-pointer"
+          :class="activeIndex === idx ? 'w-6 bg-primary' : 'w-2 bg-muted/60 hover:bg-muted'"
+          @click="scrollToSlide(idx)"
+        />
+      </div>
     </UContainer>
   </section>
 </template>

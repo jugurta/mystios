@@ -47,7 +47,7 @@ const groups = computed(() => [
         onSelect: () => runAndClose(() => {
           selectOnlyService(service.id)
           setMode('company')
-          navigateTo(localePath({ path: '/company', hash: '#contact' }))
+          navigateTo(localePath('/contact'))
         })
       }))
     ]
@@ -69,7 +69,7 @@ const groups = computed(() => [
         icon: 'i-lucide-info',
         onSelect: () => runAndClose(() => {
           setMode('developer')
-          navigateTo(localePath({ path: '/developer', hash: '#about' }))
+          navigateTo(localePath({ path: '/experience', hash: '#about' }))
         })
       },
       {
@@ -77,7 +77,7 @@ const groups = computed(() => [
         icon: 'i-lucide-layout-list',
         onSelect: () => runAndClose(() => {
           setMode('developer')
-          navigateTo(localePath({ path: '/developer', hash: '#experience' }))
+          navigateTo(localePath('/experience'))
         })
       },
       {
@@ -88,31 +88,22 @@ const groups = computed(() => [
       {
         label: t('nav.skills'),
         icon: 'i-lucide-code-2',
-        onSelect: () => runAndClose(() => {
-          setMode('developer')
-          navigateTo(localePath({ path: '/developer', hash: '#skills' }))
-        })
+        onSelect: () => runAndClose(() => navigateTo(localePath('/skills')))
       },
       {
         label: t('nav.certifications'),
         icon: 'i-lucide-shield-check',
-        onSelect: () => runAndClose(() => {
-          setMode('developer')
-          navigateTo(localePath({ path: '/developer', hash: '#certifications' }))
-        })
+        onSelect: () => runAndClose(() => navigateTo(localePath({ path: '/skills', hash: '#certifications' })))
       },
       {
-        label: t('nav.articles'),
+        label: t('nav.blog'),
         icon: 'i-simple-icons-medium',
-        onSelect: () => runAndClose(() => {
-          setMode('developer')
-          navigateTo(localePath({ path: '/developer', hash: '#articles' }))
-        })
+        onSelect: () => runAndClose(() => navigateTo(localePath('/blog')))
       },
       {
         label: t('nav.contact'),
         icon: 'i-lucide-mail',
-        onSelect: () => runAndClose(() => navigateTo(localePath({ path: isCompany.value ? '/' : '/developer', hash: '#contact' })))
+        onSelect: () => runAndClose(() => navigateTo(localePath(isCompany.value ? '/contact' : { path: '/contact', query: { mode: 'developer' } })))
       }
     ]
   },

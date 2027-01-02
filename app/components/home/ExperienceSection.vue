@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import SectionHeading from '~/components/common/SectionHeading.vue'
+import SectionContainer from '~/components/common/SectionContainer.vue'
 import ExperienceCard from '~/components/home/ExperienceCard.vue'
+
+defineProps<{
+  embedded?: boolean
+}>()
 
 const { t } = useI18n()
 const { experiences } = usePortfolio()
@@ -25,9 +30,15 @@ const {
 </script>
 
 <template>
-  <section id="experience" class="py-20 border-b border-default bg-muted/20 scroll-mt-16">
-    <UContainer>
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
+  <section
+    id="experience"
+    :class="embedded ? 'scroll-mt-20' : 'py-14 sm:py-20 border-b border-default bg-muted/20 scroll-mt-16'"
+  >
+    <SectionContainer :embedded="embedded">
+      <div
+        v-if="!embedded"
+        class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8"
+      >
         <SectionHeading
           :badge="t('exp.badge')"
           :title="t('exp.title')"
@@ -62,45 +73,73 @@ const {
         </div>
       </div>
 
-      <!-- Shared Career & Projects Tech Filter Bar -->
-      <div class="flex flex-wrap items-center gap-2 mb-6">
-        <button
-          type="button"
-          :class="[
-            'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono transition-all border cursor-pointer',
-            !activeTech
-              ? 'bg-primary text-white border-primary shadow-sm'
-              : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
-          ]"
-          @click="clearTechFilter"
-        >
-          {{ t('exp.filter_all') }}
-        </button>
+      <!-- Shared Career & Projects Tech Filter Bar + Embedded Controls -->
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap min-w-0 flex-1">
+          <button
+            type="button"
+            :class="[
+              'shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono transition-all border cursor-pointer',
+              !activeTech
+                ? 'bg-primary text-white border-primary shadow-sm'
+                : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
+            ]"
+            @click="clearTechFilter"
+          >
+            {{ t('exp.filter_all') }}
+          </button>
 
-        <button
-          v-for="tech in quickFilters"
-          :key="tech"
-          type="button"
-          :class="[
-            'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono transition-all border cursor-pointer',
-            activeTech?.toLowerCase() === tech.toLowerCase()
-              ? 'bg-primary text-white border-primary shadow-sm'
-              : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
-          ]"
-          @click="setTechFilter(tech)"
-        >
-          {{ tech }}
-        </button>
+          <button
+            v-for="tech in quickFilters"
+            :key="tech"
+            type="button"
+            :class="[
+              'shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono transition-all border cursor-pointer',
+              activeTech?.toLowerCase() === tech.toLowerCase()
+                ? 'bg-primary text-white border-primary shadow-sm'
+                : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
+            ]"
+            @click="setTechFilter(tech)"
+          >
+            {{ tech }}
+          </button>
 
-        <button
-          v-if="activeTech"
-          type="button"
-          class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-mono text-primary hover:underline cursor-pointer"
-          @click="clearTechFilter"
+          <button
+            v-if="activeTech"
+            type="button"
+            class="shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-mono text-primary hover:underline cursor-pointer"
+            @click="clearTechFilter"
+          >
+            <UIcon name="i-lucide-x" class="w-3 h-3" />
+            {{ t('exp.clear_filter') }} ({{ filteredExperiences.length }})
+          </button>
+        </div>
+
+        <div
+          v-if="embedded && filteredExperiences.length > 1"
+          class="hidden sm:flex items-center gap-2 shrink-0"
         >
-          <UIcon name="i-lucide-x" class="w-3 h-3" />
-          {{ t('exp.clear_filter') }} ({{ filteredExperiences.length }})
-        </button>
+          <UButton
+            color="neutral"
+            variant="outline"
+            size="sm"
+            icon="i-lucide-chevron-left"
+            :disabled="!canScrollPrev"
+            :aria-label="t('exp.prev_slide')"
+            class="project-pane-btn ring-0 h-9 w-9 justify-center cursor-pointer disabled:opacity-40"
+            @click="scrollPrev"
+          />
+          <UButton
+            color="neutral"
+            variant="outline"
+            size="sm"
+            icon="i-lucide-chevron-right"
+            :disabled="!canScrollNext"
+            :aria-label="t('exp.next_slide')"
+            class="project-pane-btn ring-0 h-9 w-9 justify-center cursor-pointer disabled:opacity-40"
+            @click="scrollNext"
+          />
+        </div>
       </div>
 
       <!-- Year-by-Year Timeline Rail -->
@@ -175,6 +214,6 @@ const {
           @click="scrollToSlide(idx)"
         />
       </div>
-    </UContainer>
+    </SectionContainer>
   </section>
 </template>

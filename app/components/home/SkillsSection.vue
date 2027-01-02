@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import SectionHeading from '~/components/common/SectionHeading.vue'
+import SectionContainer from '~/components/common/SectionContainer.vue'
+
+defineProps<{
+  embedded?: boolean
+}>()
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -14,20 +19,24 @@ const filteredGroups = computed(() => {
 </script>
 
 <template>
-  <section id="skills" class="py-20 border-b border-default bg-muted/20 scroll-mt-16">
-    <UContainer>
+  <section
+    id="skills"
+    :class="embedded ? 'scroll-mt-20' : 'py-14 sm:py-20 border-b border-default bg-muted/20 scroll-mt-16'"
+  >
+    <SectionContainer :embedded="embedded">
       <SectionHeading
+        v-if="!embedded"
         :badge="t('skills.badge')"
         :title="t('skills.title')"
         :subtitle="t('skills.subtitle')"
       />
 
       <!-- Interactive Category Filter Pills -->
-      <div class="flex flex-wrap items-center gap-2 mb-8">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap mb-6 sm:mb-8">
         <button
           type="button"
           :class="[
-            'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 border cursor-pointer',
+            'shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 border cursor-pointer',
             activeGroupId === 'all'
               ? 'bg-primary text-white border-primary shadow-sm shadow-primary/25'
               : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
@@ -43,7 +52,7 @@ const filteredGroups = computed(() => {
           :key="group.id"
           type="button"
           :class="[
-            'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 border cursor-pointer',
+            'shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 border cursor-pointer',
             activeGroupId === group.id
               ? 'bg-primary text-white border-primary shadow-sm shadow-primary/25'
               : 'bg-default/80 text-muted border-default hover:text-highlighted hover:border-primary/40'
@@ -55,11 +64,11 @@ const filteredGroups = computed(() => {
         </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         <div
           v-for="group in filteredGroups"
           :key="group.id"
-          class="bento-card p-6 space-y-4 shadow-xs"
+          class="bento-card p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-xs"
         >
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-default">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -91,7 +100,7 @@ const filteredGroups = computed(() => {
       </div>
 
       <!-- Architecture Blueprint Explorer CTA -->
-      <div class="mt-10 rounded-2xl border border-primary/25 bg-primary/5 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div class="mt-8 sm:mt-10 rounded-2xl border border-primary/25 bg-primary/5 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
         <div class="space-y-1.5 max-w-xl">
           <div class="flex items-center gap-2 text-primary">
             <UIcon name="i-lucide-layers" class="w-4 h-4" />
@@ -117,6 +126,6 @@ const filteredGroups = computed(() => {
           {{ t('arch.cta_button') }}
         </UButton>
       </div>
-    </UContainer>
+    </SectionContainer>
   </section>
 </template>

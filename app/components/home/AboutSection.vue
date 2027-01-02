@@ -1,19 +1,27 @@
 <script setup lang="ts">
 import SectionHeading from '~/components/common/SectionHeading.vue'
+import SectionContainer from '~/components/common/SectionContainer.vue'
+
+defineProps<{
+  embedded?: boolean
+}>()
 
 const { t } = useI18n()
-const { profile } = usePortfolio()
 </script>
 
 <template>
-  <section id="about" class="py-20 border-b border-default bg-default scroll-mt-16">
-    <UContainer>
+  <section
+    id="about"
+    :class="embedded ? 'scroll-mt-20' : 'py-14 sm:py-20 border-b border-default bg-default scroll-mt-16'"
+  >
+    <SectionContainer :embedded="embedded">
       <SectionHeading
+        v-if="!embedded"
         :badge="t('about.badge')"
         :title="t('about.title')"
       />
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
         <!-- Story & Philosophy -->
         <div class="lg:col-span-7 space-y-6 text-muted leading-relaxed text-sm sm:text-base">
           <p class="font-medium text-highlighted text-base sm:text-lg">
@@ -97,6 +105,6 @@ const { profile } = usePortfolio()
           </div>
         </div>
       </div>
-    </UContainer>
+    </SectionContainer>
   </section>
 </template>

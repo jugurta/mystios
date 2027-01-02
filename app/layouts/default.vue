@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppHeader from '~/components/layout/AppHeader.vue'
 import AppFooter from '~/components/layout/AppFooter.vue'
+import MobileBottomNav from '~/components/layout/MobileBottomNav.vue'
 
 const { t } = useI18n()
 const CommandPalette = defineAsyncComponent(() => import('~/components/layout/CommandPalette.vue'))
@@ -71,6 +72,7 @@ onUnmounted(() => {
       <slot />
     </main>
     <AppFooter />
+    <MobileBottomNav />
     <ClientOnly>
       <CommandPalette v-if="isCommandOpen" />
       <div class="print:hidden">

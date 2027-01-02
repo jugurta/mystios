@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import SectionHeading from '~/components/common/SectionHeading.vue'
+import SectionContainer from '~/components/common/SectionContainer.vue'
 import { companyServicesData } from '~/data/company'
+
+defineProps<{
+  embedded?: boolean
+}>()
 
 const { t } = useI18n()
 const { profile } = usePortfolio()
@@ -78,15 +83,19 @@ function handleEmailSubmit() {
 </script>
 
 <template>
-  <section id="contact" class="py-20 bg-default scroll-mt-16">
-    <UContainer>
+  <section
+    :id="embedded ? undefined : 'contact'"
+    :class="embedded ? '' : 'py-14 sm:py-20 bg-default scroll-mt-16'"
+  >
+    <SectionContainer :embedded="embedded">
       <SectionHeading
+        v-if="!embedded"
         :badge="t('company.contact.badge')"
         :title="t('company.contact.title')"
         :subtitle="t('company.contact.subtitle')"
       />
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         <div class="lg:col-span-5 space-y-5">
           <div class="bento-card bg-muted/20 p-6 sm:p-7 space-y-6">
             <div class="space-y-2">
@@ -274,6 +283,6 @@ function handleEmailSubmit() {
           </form>
         </div>
       </div>
-    </UContainer>
+    </SectionContainer>
   </section>
 </template>

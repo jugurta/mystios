@@ -26,9 +26,6 @@ useSeoMeta({
     <LazyHomeServicesSection hydrate-on-visible />
     <LazyCompanyProcessSection hydrate-on-visible />
     <LazyHomeProjectsSection hydrate-on-visible />
-    <LazyCompanyFounderBridgeSection hydrate-on-visible />
-    <LazyHomeSkillsSection hydrate-on-visible />
-    <LazyHomeCertificationsSection hydrate-on-visible />
-    <LazyCompanyContactSection hydrate-on-visible />
+    <LazyHomeExploreHubSection mode="company" hydrate-on-visible />
   </div>
 </template>
